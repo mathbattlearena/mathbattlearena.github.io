@@ -118,7 +118,12 @@ sup{font-size:.68em;line-height:0}
 .stepper{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.8em}
 .stepper span{padding:.3em .8em;border-radius:99px;font-size:.72em;font-weight:900;background:#0c1230;color:var(--muted);border:1px solid var(--line)}
 .stepper span.on{background:var(--gold);color:#2a1a00}.stepper span.done{color:var(--green)}
-.footer-nav{display:flex;justify-content:space-between;gap:.8em;margin-top:1em;flex-wrap:wrap;position:sticky;bottom:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;padding:.6em;margin-left:-.4em;margin-right:-.4em;border-radius:1em;background:rgba(10,14,40,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 -8px 24px #0007}
+.footer-nav{display:flex;justify-content:space-between;gap:.8em;margin-top:1em;flex-wrap:wrap}
+.footer-nav.sticky{position:sticky;bottom:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;padding:.5em 0;background:linear-gradient(transparent,var(--panel-solid,#121838) 35%)}
+.pagebar{position:sticky;top:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;display:flex;align-items:center;gap:.6em;margin:calc(-1*clamp(1em,2.2vw,1.8em)) calc(-1*clamp(1em,2.2vw,1.8em)) .8em;padding:.55em clamp(1em,2.2vw,1.8em);background:rgba(12,16,44,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
+.pagebar .eyebrow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pagebar .btn{min-height:2.5em;padding:.45em 1em;font-size:.92em}
+@media (max-width:520px){.pagebar .eyebrow{display:none}.pagebar .btn.gold{margin-left:auto}}
 /* battle */
 .battle{display:grid;grid-template-rows:auto auto 1fr;gap:clamp(.4em,1vh,.8em);height:100%;min-height:0}
 .bhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
@@ -217,6 +222,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.88em}
 #panda{position:fixed;z-index:40;right:clamp(.4em,1.2vw,1em);top:calc(4em + env(safe-area-inset-top));display:flex;flex-direction:row-reverse;align-items:flex-start;gap:.4em;pointer-events:none}
 #panda .pbody{width:clamp(50px,7vh,80px);cursor:pointer;pointer-events:auto;filter:drop-shadow(0 8px 10px #0009);animation:float 3.2s ease-in-out infinite}
 #panda .pbody.react{animation:jump .6s}
+body:has(.pagebar) #panda{top:auto;bottom:calc(.8em + env(safe-area-inset-bottom));align-items:flex-end}
+body:has(.pagebar) #panda .bubble{border-radius:1.1em 1.1em .2em 1.1em;margin:0 0 .6em}
 @keyframes jump{40%{transform:translateY(-22px) rotate(-6deg)}}
 #panda .bubble{pointer-events:auto;max-width:min(72vw,380px);background:#fff;color:#1d2040;border-radius:1.1em .2em 1.1em 1.1em;margin-top:.6em;padding:.75em 2.2em .75em 1em;font-weight:700;font-size:.9em;position:relative;box-shadow:0 10px 30px #0008;animation:enter .3s;line-height:1.4}
 #panda .bubble b{color:#6d28d9}
@@ -773,7 +780,7 @@ const Screens = {
         ${Art.hero(h.id)}<div class="role">${h.role}</div><h3>${h.name}</h3><p class="muted" style="font-size:.82em;margin:.2em 0">${h.desc}</p>
         ${['atk','def','spd'].map(k=>`<div class="statline"><span>${{atk:'Serang',def:'Tahan',spd:'Cepat'}[k]}</span><i><b style="width:${h.stats[k]}%;background:${h.color}"></b></i></div>`).join('')}
         <div class="skill"><b style="color:var(--gold)">✦ ${h.skill}</b><br>${h.skillDesc}</div></div>`).join('')}</div>
-      <div class="footer-nav"><button class="btn" onclick="Screens.heroBack()">← Kembali</button>
+      <div class="footer-nav sticky"><button class="btn" onclick="Screens.heroBack()">← Kembali</button>
         <button class="btn gold big" onclick="Screens.heroNext()" ${cur?'':'disabled'}>${s.heroStep < list.length-1 ? 'Lanjut: '+esc(list[s.heroStep+1])+' →' : 'Lanjut: Pilih Arena →'}</button></div></div>`);
     Panda.screen('heroes');
   },
@@ -816,7 +823,7 @@ const Screens = {
         <div class="card" style="grid-column:1/-1"><h3>🔊 Suara & Musik</h3><div id="sndBox">${soundControls()}</div></div>
         <div class="card" style="grid-column:1/-1"><h3>🗂️ Data</h3><div class="row"><button class="btn" onclick="Screens.resetSettings()">↺ Kembalikan pengaturan default</button><button class="btn danger" onclick="Screens.resetAll()">🗑️ Hapus semua data pemain</button></div></div>
       </div>
-      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.back()">Batal</button><button class="btn gold big" onclick="Screens.saveSettings()">💾 Simpan Pengaturan</button></div></div>`);
+      <div class="footer-nav sticky"><button class="btn" onclick="UI.click();Screens.back()">Batal</button><button class="btn gold big" onclick="Screens.saveSettings()">💾 Simpan Pengaturan</button></div></div>`);
     const root = $('#main');
     root.querySelectorAll('[data-seg]').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { SFX('click'); const k = g.dataset.seg; st[k] = isNaN(b.dataset.v) ? b.dataset.v : Number(b.dataset.v); g.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); }));
     root.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { SFX('click'); const k = b.dataset.tg; st[k] = !st[k]; b.classList.toggle('on', st[k]); });
@@ -881,7 +888,8 @@ const Screens = {
   },
   unit(id, lv='Semua'){
     const w = worldById(id), u = BANK[id-1], qs = u.questions.filter(q => lv==='Semua' || q.level===lv), showKey = settings.teacherKeys;
-    UI.render(`<div class="panel"><div class="eyebrow">Unit ${id} • ${w.name}</div><h1 class="title">${w.icon} ${esc(u.subtitle)}</h1>
+    UI.render(`<div class="panel"><div class="pagebar"><button class="btn" data-back onclick="UI.click();Screens.materials()">← Semua Unit</button><div class="eyebrow">Unit ${id} • ${w.name}</div><button class="btn gold" onclick="UI.click();Screens.quickPlay(${id})">⚔️ Latihan unit ini</button></div>
+      <h1 class="title">${w.icon} ${esc(u.subtitle)}</h1>
       <div class="card"><h3>📌 Ringkasan Konsep & Rumus</h3><ul class="material">${w.summary.map(s=>`<li>${s}</li>`).join('')}</ul></div>
       <div class="row between" style="margin:1em 0 .4em"><h3 style="margin:0">🗂️ Bank Soal (${qs.length})</h3>
         <div class="row"><div class="tabs" style="margin:0">${['Semua','Easy','Medium','Hard'].map(l=>`<button class="${lv===l?'on':''}" onclick="UI.click();Screens.unit(${id},'${l}')">${l}</button>`).join('')}</div>
@@ -889,7 +897,7 @@ const Screens = {
       ${qs.map(q=>`<div class="review-item" style="border-color:${w.color}"><div class="row between"><b>${q.number}. ${fmt(q.question)}</b><span class="pill lv-${q.level}">${q.level}</span></div>
         <div class="grid g4" style="gap:.3em;margin:.4em 0">${q.options.map((o,i)=>`<span style="${showKey&&i===q.answer?'color:var(--green);font-weight:900':''}">${'ABCD'[i]}. ${fmt(o)}</span>`).join('')}</div>
         ${showKey?`<small class="muted">✅ Kunci: <b style="color:var(--green)">${'ABCD'[q.answer]}</b> — ${fmt(q.explanation)}</small>`:''}</div>`).join('')}
-      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.materials()">← Semua Unit</button><button class="btn gold" onclick="UI.click();Screens.quickPlay(${id})">⚔️ Latihan unit ini</button></div></div>`);
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.materials()">← Semua Unit</button><button class="btn" onclick="UI.click();document.getElementById('main').scrollTo({top:0,behavior:'smooth'})">⬆ Ke atas</button></div></div>`);
   },
   toggleKeys(id, lv){
     UI.click();
@@ -1246,7 +1254,7 @@ function initBackButton(){
       if (Date.now() - lastBack < 2000){ H.back(); return; }
       lastBack = Date.now(); UI.toast('Tekan <b>Kembali</b> sekali lagi untuk keluar');
     } else {
-      const b = document.querySelector('#main .footer-nav .btn');
+      const b = document.querySelector('#main [data-back]') || document.querySelector('#main .footer-nav .btn');
       if (b) b.click(); else { UI.click(); Screens.lobby(); }
     }
     H.pushState({mba:1}, '');
