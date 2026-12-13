@@ -115,13 +115,22 @@ sup{font-size:.68em;line-height:0}
 .world{display:flex;gap:.9em;align-items:center}
 .world .wic{width:3.4em;height:3.4em;border-radius:1em;display:grid;place-items:center;font-size:1.7em;flex:0 0 auto;box-shadow:inset 0 0 0 2px #ffffff22}
 .world h3{margin:0;font-size:1.02em;color:var(--gold)}.world p{margin:.15em 0 0;font-size:.8em;color:var(--muted)}
+.world>div:last-child{min-width:0;flex:1}.world h3,.world p{overflow-wrap:break-word;hyphens:auto}
+.ucard{display:flex;flex-direction:column;gap:.6em;min-width:0}
+.ucard .uhead{display:flex;align-items:center;gap:.75em;min-width:0}
+.ucard .wic{width:2.8em;height:2.8em;border-radius:.9em;display:grid;place-items:center;font-size:1.5em;flex:0 0 auto;box-shadow:inset 0 0 0 2px #ffffff22}
+.ucard .uhead>div{min-width:0}.ucard .eyebrow{font-size:.68em}
+.ucard h3{margin:.1em 0 0;font-size:1.1em;color:var(--gold);overflow-wrap:break-word}
+.ucard .usub{margin:0;font-size:.88em;color:var(--text,#e5e7ff);opacity:.85;line-height:1.4;flex:1}
+.ucard .upills{display:flex;flex-wrap:wrap;gap:.3em;align-items:center}.ucard .upills .chip{font-size:.72em;padding:.2em .6em}
 .stars{color:var(--gold);letter-spacing:.1em;font-size:.85em}
 .boss-card{background:linear-gradient(135deg,rgba(190,18,60,.35),rgba(91,33,182,.35));border-color:#fb718588}
 .stepper{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.8em}
 .stepper span{padding:.3em .8em;border-radius:99px;font-size:.72em;font-weight:900;background:#0c1230;color:var(--muted);border:1px solid var(--line)}
 .stepper span.on{background:var(--gold);color:#2a1a00}.stepper span.done{color:var(--green)}
 .footer-nav{display:flex;justify-content:space-between;gap:.8em;margin-top:1em;flex-wrap:wrap}
-.footer-nav.sticky{position:sticky;bottom:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;padding:.5em 0;background:linear-gradient(transparent,var(--panel-solid,#121838) 35%)}
+.footer-nav.sticky{position:sticky;bottom:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;padding:.8em 0 .6em;flex-wrap:nowrap;align-items:center;background:linear-gradient(rgba(18,24,56,0),#121838 30%)}
+@media (max-width:520px){.footer-nav.sticky .btn{min-height:2.9em;padding:.6em .9em;font-size:.95em;white-space:nowrap}.footer-nav.sticky .btn.big{flex:1;font-size:1em;padding:.6em .8em}}
 .pagebar{position:sticky;top:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;display:flex;align-items:center;gap:.6em;margin:calc(-1*clamp(1em,2.2vw,1.8em)) calc(-1*clamp(1em,2.2vw,1.8em)) .8em;padding:.55em clamp(1em,2.2vw,1.8em);background:rgba(12,16,44,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
 .pagebar .eyebrow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pagebar .btn{min-height:2.5em;padding:.45em 1em;font-size:.92em}
@@ -792,14 +801,15 @@ const Screens = {
 
   arena(){
     const s = setup, enabled = WORLDS.filter(w => settings.units.includes(w.id));
-    const card = (w, extra='') => `<div class="card tap ${s.world===w.id?'sel':''} ${extra}" onclick="Screens.pickWorld('${w.id}')"><span class="check">✓</span>
-      <div class="world"><div class="wic" style="background:linear-gradient(135deg,${w.color},${w.bg[1]})">${w.icon}</div><div><h3>${w.name}</h3><p>${w.short}${typeof w.id==='number'?' • Unit '+w.id:''}</p>
-      <p>👾 ${w.monster.name} ${typeof w.id==='number'?`<span class="stars">${progress.cleared[w.id]?'★':'☆'}</span>`:''}</p></div></div></div>`;
+    const card = (w, extra='') => `<div class="card tap ucard ${s.world===w.id?'sel':''} ${extra}" style="border-top:3px solid ${w.color}" onclick="Screens.pickWorld('${w.id}')"><span class="check">✓</span>
+      <div class="uhead"><div class="wic" style="background:linear-gradient(135deg,${w.color},${w.bg[1]})">${w.icon}</div><div><div class="eyebrow">${typeof w.id==='number'?'Unit '+w.id:esc(w.short)}</div><h3>${w.name}</h3></div></div>
+      <p class="usub">${typeof w.id==='number'?w.short:'Soal dari semua unit'}</p>
+      <div class="upills"><span class="chip">👾 ${w.monster.name}</span>${typeof w.id==='number'?`<span class="chip">${progress.cleared[w.id]?'★ Ditaklukkan':'☆ Belum'}</span>`:''}</div></div>`;
     UI.render(`<div class="panel">${stepper(3)}<div class="eyebrow">Langkah 4 • Pilih Arena / Dunia</div><h1 class="title">Ke mana petualanganmu?</h1>
       <p class="muted" style="margin-top:0">${settings.count} soal${s.mode!=='solo'?' per pemain/kelompok':''} • ${settings.difficulty} • ${settings.timer?settings.duration+' detik/soal':'tanpa batas waktu'} <button class="btn" style="min-height:2.2em;padding:.2em .8em;margin-left:.4em" onclick="UI.click();Screens.settings('arena')">⚙️ Ubah</button></p>
       <div class="grid g3">${enabled.map(w=>card(w)).join('')}${enabled.length>1?card(worldById('mix')):''}${card(BOSS,'boss-card')}</div>
       ${enabled.length<7?`<p class="muted" style="font-size:.8em">Sebagian unit dinonaktifkan oleh guru di Pengaturan.</p>`:''}
-      <div class="footer-nav"><button class="btn" onclick="UI.click();setup.heroStep=participants().length-1;Screens.heroes()">← Kembali</button>
+      <div class="footer-nav sticky"><button class="btn" onclick="UI.click();setup.heroStep=participants().length-1;Screens.heroes()">← Kembali</button>
       <button class="btn gold big" onclick="Screens.startBattle()" ${s.world?'':'disabled'}>⚔️ MULAI PERTARUNGAN</button></div></div>`);
     Panda.screen('arena');
   },
@@ -884,7 +894,7 @@ const Screens = {
   /* ---------------- materials & bank ---------------- */
   materials(){
     UI.render(`<div class="panel"><div class="eyebrow">Review Materi</div><h1 class="title">📚 Tujuh Dunia Matematika</h1>
-      <div class="grid g3">${WORLDS.map(w=>{ const u = BANK[w.id-1]; return `<div class="card tap" onclick="UI.click();Screens.unit(${w.id})"><div class="world"><div class="wic" style="background:linear-gradient(135deg,${w.color},${w.bg[1]})">${w.icon}</div><div><h3>Unit ${w.id} • ${w.name}</h3><p>${esc(u.subtitle)}</p><p>${u.questions.length} soal • 15 Easy • 20 Medium • 15 Hard</p></div></div></div>`; }).join('')}</div>
+      <div class="grid g3">${WORLDS.map(w=>{ const u = BANK[w.id-1]; return `<div class="card tap ucard" style="border-top:3px solid ${w.color}" onclick="UI.click();Screens.unit(${w.id})"><div class="uhead"><div class="wic" style="background:linear-gradient(135deg,${w.color},${w.bg[1]})">${w.icon}</div><div><div class="eyebrow">Unit ${w.id}</div><h3>${w.name}</h3></div></div><p class="usub">${esc(u.subtitle)}</p><div class="upills"><span class="chip">📝 ${u.questions.length} soal</span>${['Easy','Medium','Hard'].map(l=>`<span class="pill lv-${l}">${u.questions.filter(q=>q.level===l).length} ${l}</span>`).join('')}</div></div>`; }).join('')}</div>
       <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.lobby()">← Lobby</button></div></div>`);
     Panda.screen('materials');
   },
