@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1024">
+<meta name="description" content="Math Battle Arena – The Legend of Numbers: game petualangan matematika kelas VIII (350 soal, 7 unit).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3dd6'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ffd166' font-family='Arial' font-weight='900'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest"><script>window.__SW__=1</script>
+<title>Math Battle Arena – The Legend of Numbers</title>
+<style>
+:root{
+  --bg:#0b1024;--bg2:#141a3a;--panel:rgba(24,31,68,.88);--line:rgba(140,155,230,.28);
+  --gold:#ffd166;--gold2:#f4a93b;--cyan:#6ee7f9;--violet:#8b5cf6;--green:#34d399;--red:#fb7185;
+  --text:#f5f7ff;--muted:#a9b3d9;--r:20px;
+  --fs:clamp(14px,1.05vw + .55vh,20px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font:500 var(--fs)/1.45 "Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;user-select:none;-webkit-user-select:none}
+#sky{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(ellipse at 20% 0%,#3b2a8a 0,transparent 55%),
+  radial-gradient(ellipse at 90% 20%,#0f4c75 0,transparent 50%),
+  radial-gradient(ellipse at 50% 120%,#5b1d6e 0,transparent 55%),linear-gradient(#0b1024,#0a0e20)}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.1;transform:scale(.5)}}
+#app{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+input,select{font:inherit}
+.topbar{display:flex;align-items:center;gap:.6em;padding:.55em clamp(.6em,2vw,1.4em);background:rgba(8,11,28,.55);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:.5em;font-weight:900;letter-spacing:.06em;color:var(--gold);white-space:nowrap;cursor:pointer}
+.brand b{font-size:1.05em}.brand small{display:block;font-size:.55em;letter-spacing:.3em;color:var(--muted)}
+.logo{width:2.1em;height:2.1em;border-radius:.6em;display:grid;place-items:center;background:linear-gradient(135deg,#7c3aed,#2563eb);color:var(--gold);font-weight:900;box-shadow:0 0 18px #7c3aed88}
+.tb-sp{flex:1}
+.ibtn{min-width:2.6em;height:2.6em;padding:0 .7em;border-radius:.8em;background:rgba(255,255,255,.07);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-weight:800;font-size:.9em}
+.ibtn:active{transform:scale(.94)}
+.ibtn .lbl{display:inline}
+.chip{display:inline-flex;align-items:center;gap:.35em;padding:.3em .75em;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:800;font-size:.85em;white-space:nowrap}
+main{flex:1;overflow:auto;padding:clamp(.6em,2vw,1.6em);display:flex;flex-direction:column}
+main.center{align-items:center;justify-content:center}
+.screen{width:100%;max-width:1500px;margin:0 auto;animation:enter .35s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1em,2.2vw,1.8em);box-shadow:0 20px 60px #0006, inset 0 1px 0 #ffffff14}
+h1,h2,h3{margin:.1em 0 .4em;line-height:1.15}
+.title{font-size:clamp(1.6em,3.4vw,2.6em);font-weight:900;background:linear-gradient(90deg,var(--gold),#fff3c4,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:.25em;font-size:.72em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.row{display:flex;gap:.8em;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.grid{display:grid;gap:clamp(.6em,1.4vw,1.1em)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.btn{min-height:3em;padding:.7em 1.4em;border-radius:1em;font-weight:900;letter-spacing:.03em;background:rgba(255,255,255,.09);border:1px solid var(--line);transition:transform .12s,filter .12s;display:inline-flex;align-items:center;justify-content:center;gap:.5em}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn.primary{background:linear-gradient(135deg,#8b5cf6,#5b21b6);border-color:#a78bfa;box-shadow:0 8px 24px #7c3aed55}
+.btn.gold{background:linear-gradient(135deg,#ffe08a,#f4a93b);color:#2a1a00;border:0;box-shadow:0 8px 24px #f4a93b55}
+.btn.green{background:linear-gradient(135deg,#34d399,#059669);border:0}
+.btn.danger{background:linear-gradient(135deg,#fb7185,#be123c);border:0}
+.btn.big{font-size:1.15em;min-height:3.4em;padding:.8em 2em}
+.btn.block{width:100%}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:calc(var(--r) - 4px);padding:1em;position:relative;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card.tap{cursor:pointer}.card.tap:active{transform:scale(.97)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 3px #ffd16655,0 10px 30px #ffd16633}
+.card .check{position:absolute;top:.6em;right:.6em;background:var(--gold);color:#2a1a00;border-radius:99px;padding:.15em .6em;font-weight:900;font-size:.75em;display:none}
+.card.sel .check{display:block}
+.field{display:flex;flex-direction:column;gap:.35em;margin:.5em 0}
+.field label{font-weight:800;font-size:.85em;color:#cfd6f5}
+.input{background:#0c1230;border:1px solid var(--line);border-radius:.8em;color:var(--text);padding:.75em .9em;min-height:3em;width:100%;user-select:text}
+.input:focus{outline:2px solid var(--violet)}
+.seg{display:flex;flex-wrap:wrap;gap:.4em}
+.seg button{padding:.6em 1em;min-height:2.8em;border-radius:.8em;background:#0c1230;border:1px solid var(--line);font-weight:800}
+.seg button.on{background:linear-gradient(135deg,#8b5cf6,#5b21b6);border-color:#c4b5fd}
+.switch{position:relative;width:3.4em;height:1.9em;border-radius:99px;background:#2a3263;border:1px solid var(--line);flex:0 0 auto}
+.switch::after{content:"";position:absolute;top:.17em;left:.2em;width:1.45em;height:1.45em;border-radius:50%;background:#cbd5ff;transition:.2s}
+.switch.on{background:var(--green)}.switch.on::after{left:1.7em;background:#fff}
+input[type=range]{width:100%;accent-color:var(--gold);height:2em}
+.pill{display:inline-block;padding:.15em .65em;border-radius:99px;font-size:.75em;font-weight:900;letter-spacing:.04em}
+.lv-Easy{background:#064e3b;color:#6ee7b7}.lv-Medium{background:#78350f;color:#fcd34d}.lv-Hard{background:#7f1d1d;color:#fca5a5}
+sup{font-size:.68em;line-height:0}
+/* opening */
+.opening{text-align:center;display:flex;flex-direction:column;align-items:center;gap:1em}
+.opening .crest{width:clamp(130px,22vh,220px);animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px #8b5cf6aa)}
+.big-title{font-size:clamp(2.2em,6.5vw,5em);font-weight:900;line-height:1;letter-spacing:.02em;background:linear-gradient(180deg,#fff7d6,var(--gold) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6b3d00) drop-shadow(0 0 24px #f4a93b66);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.subtitle{letter-spacing:.5em;font-weight:900;color:var(--cyan);font-size:clamp(.8em,1.6vw,1.2em);animation:enter .8s .4s both}
+.tap-start{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 40px #f4a93b88}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes float{50%{transform:translateY(-12px)}}
+/* lobby */
+.lobby{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(.8em,1.6vw,1.4em)}
+.menu-btn{display:flex;align-items:center;gap:.9em;text-align:left;padding:1em 1.2em;border-radius:1.1em;background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(37,99,235,.15));border:1px solid var(--line);font-weight:900;min-height:4.2em;width:100%}
+.menu-btn .ic{font-size:1.8em;width:1.6em;text-align:center}
+.menu-btn small{display:block;font-weight:600;color:var(--muted);font-size:.78em}
+.menu-btn.play{background:linear-gradient(135deg,#ffe08a,#f4a93b);color:#2a1a00;font-size:1.2em}
+.menu-btn.play small{color:#5b3a00}
+.menu-btn:active{transform:scale(.97)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6em}
+.stat{background:#0c1230;border:1px solid var(--line);border-radius:1em;padding:.7em .9em}
+.stat b{display:block;font-size:1.5em;color:var(--gold)}
+.stat span{font-size:.78em;color:var(--muted);font-weight:800}
+.xpbar{height:.8em;border-radius:99px;background:#0c1230;border:1px solid var(--line);overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;transition:width .8s}
+/* hero/world cards */
+.hero-card{text-align:center;padding:1em .8em}
+.hero-card svg{width:min(100%,170px);height:auto;filter:drop-shadow(0 10px 16px #0008)}
+.hero-card h3{color:var(--gold);margin:.3em 0 .1em}
+.hero-card .role{font-size:.75em;font-weight:900;letter-spacing:.15em;color:var(--cyan);text-transform:uppercase}
+.hero-card .skill{margin-top:.6em;background:#0c1230;border-radius:.8em;padding:.6em;font-size:.82em;text-align:left}
+.statline{display:flex;align-items:center;gap:.5em;font-size:.72em;font-weight:800;margin:.25em 0}
+.statline span{width:4.2em;text-align:left;color:var(--muted)}.statline i{flex:1;height:.5em;border-radius:99px;background:#0c1230;overflow:hidden}.statline i b{display:block;height:100%;background:var(--gold)}
+.world{display:flex;gap:.9em;align-items:center}
+.world .wic{width:3.4em;height:3.4em;border-radius:1em;display:grid;place-items:center;font-size:1.7em;flex:0 0 auto;box-shadow:inset 0 0 0 2px #ffffff22}
+.world h3{margin:0;font-size:1.02em;color:var(--gold)}.world p{margin:.15em 0 0;font-size:.8em;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:.1em;font-size:.85em}
+.boss-card{background:linear-gradient(135deg,rgba(190,18,60,.35),rgba(91,33,182,.35));border-color:#fb718588}
+.stepper{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.8em}
+.stepper span{padding:.3em .8em;border-radius:99px;font-size:.72em;font-weight:900;background:#0c1230;color:var(--muted);border:1px solid var(--line)}
+.stepper span.on{background:var(--gold);color:#2a1a00}.stepper span.done{color:var(--green)}
+.footer-nav{display:flex;justify-content:space-between;gap:.8em;margin-top:1em;flex-wrap:wrap;position:sticky;bottom:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;padding:.6em;margin-left:-.4em;margin-right:-.4em;border-radius:1em;background:rgba(10,14,40,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 -8px 24px #0007}
+/* battle */
+.battle{display:grid;grid-template-rows:auto auto 1fr;gap:clamp(.4em,1vh,.8em);height:100%;min-height:0}
+.bhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+.dots{display:flex;gap:.25em;flex-wrap:wrap;flex:1;min-width:120px}
+.dots i{width:clamp(8px,1vw,14px);height:clamp(8px,1vw,14px);border-radius:50%;background:#2a3263}
+.dots i.ok{background:var(--green)}.dots i.no{background:var(--red)}.dots i.cur{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.timer{--p:1;width:3.4em;height:3.4em;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.05em;background:conic-gradient(var(--tc,var(--green)) calc(var(--p)*360deg),#2a3263 0);position:relative;flex:0 0 auto}
+.timer::before{content:"";position:absolute;inset:.3em;border-radius:50%;background:#10163a}
+.timer span{position:relative}
+.timer.warn{--tc:var(--red);animation:shake .4s infinite}
+.stage{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:.5em;padding:.6em 1em .3em;border-radius:var(--r);min-height:clamp(150px,30vh,300px);overflow:hidden;border:1px solid var(--line)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(transparent,#0007);pointer-events:none}
+.ground{position:absolute;left:-10%;right:-10%;bottom:-40%;height:70%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.18),transparent 65%)}
+.fighter{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.3em}
+.fighter.right{align-items:center}
+.fighter .sprite{height:clamp(90px,19vh,200px);transition:transform .2s}
+.fighter .sprite svg{height:100%;width:auto;filter:drop-shadow(0 12px 10px #0009)}
+.fighter.right .sprite svg{transform:scaleX(-1)}
+.fighter.right .sprite.monster svg{transform:none}
+.fighter.active .sprite{animation:bob 1.4s ease-in-out infinite}
+.fighter.ko{filter:grayscale(1);opacity:.55}
+.fighter.active .hpbox{border:2px solid var(--gold);box-shadow:0 0 0 3px #f4a93b44,0 0 22px #f4a93b88;animation:turnGlow 1.2s ease-in-out infinite}
+.fighter .sprite{position:relative}
+.fighter.active .sprite::after{content:"";position:absolute;left:50%;bottom:-8%;width:130%;height:24%;transform:translateX(-50%);background:radial-gradient(ellipse,#ffd166cc,transparent 70%);z-index:-1;pointer-events:none}
+.hpbox{position:relative}
+.turnbadge{position:absolute;top:-1.05em;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(90deg,var(--gold),#fde68a);color:#2a1a00;font-weight:900;font-size:.72em;letter-spacing:.06em;padding:.2em .8em;border-radius:99px;box-shadow:0 0 14px #f4a93b;animation:turnPulse 1s ease-in-out infinite}
+.stage.duel{padding-top:1.3em}
+.stage.duel .fighter:not(.active):not(.ko){opacity:.5;filter:saturate(.5) brightness(.8)}
+@keyframes turnGlow{50%{box-shadow:0 0 0 5px #f4a93b33,0 0 34px #f4a93bcc}}
+@keyframes turnPulse{50%{transform:translateX(-50%) scale(1.08)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hpbox{min-width:min(42vw,260px);background:#0a0f28cc;border:1px solid var(--line);border-radius:.9em;padding:.45em .7em}
+.hpbox .nm{display:flex;justify-content:space-between;gap:.5em;font-weight:900;font-size:.85em}
+.hpbox .nm em{font-style:normal;color:var(--gold)}
+.hp{height:.85em;border-radius:99px;background:#2a1220;overflow:hidden;margin-top:.3em;border:1px solid #ffffff22}
+.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#86efac);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.hp.mid i{background:linear-gradient(90deg,#f59e0b,#fde68a)}.hp.low i{background:linear-gradient(90deg,#ef4444,#fca5a5)}
+.hp.enemy i{background:linear-gradient(90deg,#e11d48,#fb7185)}
+.vs{z-index:2;align-self:center;font-weight:900;font-size:clamp(1.4em,3vw,2.4em);color:var(--gold);text-shadow:0 0 18px #f4a93b}
+.lunge-r{animation:lungeR .5s}.lunge-l{animation:lungeL .5s}
+@keyframes lungeR{40%{transform:translateX(18vw) scale(1.1)}}
+@keyframes lungeL{40%{transform:translateX(-18vw) scale(1.1)}}
+.hit{animation:hit .5s}
+@keyframes hit{20%,60%{transform:translateX(-10px);filter:brightness(3) saturate(0)}40%,80%{transform:translateX(10px)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.dmg{position:absolute;z-index:5;font-weight:900;font-size:clamp(1.4em,3vw,2.4em);pointer-events:none;animation:dmg 1.1s ease-out forwards;text-shadow:0 3px 0 #000a}
+@keyframes dmg{from{transform:translateY(0) scale(.6);opacity:1}30%{transform:translateY(-30px) scale(1.25)}to{transform:translateY(-80px);opacity:0}}
+.proj{position:absolute;z-index:6;font-size:clamp(1.6em,3.5vw,2.8em);pointer-events:none}
+.flash{position:fixed;inset:0;z-index:50;pointer-events:none;animation:flash .45s forwards}
+@keyframes flash{from{opacity:.55}to{opacity:0}}
+.teamstrip{position:absolute;z-index:3;top:.5em;left:.5em;right:.5em;display:flex;gap:.4em;flex-wrap:wrap;justify-content:center}
+.tchip{background:#0a0f28d9;border:1px solid var(--line);border-radius:.7em;padding:.25em .55em;font-size:.72em;font-weight:900;min-width:7.5em}
+.tchip.on{border-color:var(--gold);box-shadow:0 0 0 3px #ffd16688,0 0 16px #f4a93b;background:#3a2a05e6;transform:scale(1.06)}
+.tchip.on::before{content:"🎯 ";}
+.tchip .hp{height:.45em;margin-top:.15em}
+.qpanel{display:flex;flex-direction:column;gap:clamp(.5em,1.2vh,.9em);min-height:0}
+.qbox{background:linear-gradient(160deg,#1c2457,#141a3e);border:1px solid var(--line);border-radius:var(--r);padding:clamp(.8em,1.8vh,1.3em) clamp(1em,2vw,1.6em)}
+.qmeta{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;font-size:.8em;margin-bottom:.4em}
+.turn{font-weight:900;color:#2a1a00;background:linear-gradient(90deg,var(--gold),#fde68a);padding:.3em .9em;border-radius:99px;font-size:1.2em;box-shadow:0 0 12px #f4a93b88;animation:chipPulse 1.4s ease-in-out infinite}
+@keyframes chipPulse{50%{box-shadow:0 0 22px #f4a93bdd}}
+.qtext{font-size:clamp(1.05em,1.5vw + .6vh,1.65em);font-weight:800;line-height:1.35;user-select:text}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.45em,1vh,.8em)}
+.ans{display:flex;align-items:center;gap:.8em;text-align:left;padding:.75em 1em;min-height:3.6em;border-radius:1em;background:linear-gradient(135deg,#252e66,#1b2250);border:2px solid #3b4690;font-weight:800;font-size:clamp(1em,1.2vw + .5vh,1.35em);transition:transform .12s}
+.ans:active{transform:scale(.97)}
+.ans .k{flex:0 0 auto;width:2em;height:2em;border-radius:.6em;display:grid;place-items:center;background:#0c1230;color:var(--gold);font-weight:900}
+.ans.correct{background:linear-gradient(135deg,#059669,#047857);border-color:#6ee7b7;animation:pop .35s}
+.ans.wrong{background:linear-gradient(135deg,#be123c,#9f1239);border-color:#fda4af;animation:shake .35s 2}
+.ans.dim{opacity:.4}
+.ans:disabled{cursor:default}
+.ans.removed{visibility:hidden}
+.explain{border-radius:1em;padding:.8em 1em;background:#0c1230;border-left:5px solid var(--cyan);animation:enter .3s;user-select:text}
+.explain.ok{border-color:var(--green)}.explain.no{border-color:var(--red)}
+.explain b{display:block;margin-bottom:.2em}
+.fbrow{display:flex;gap:.6em;align-items:stretch;flex-wrap:wrap}.fbrow #fb{flex:1 1 420px;min-width:0}.fbrow #fb:empty{display:none}.fbrow .btn{flex:0 0 auto;min-width:9em;margin-left:auto}
+/* result */
+.result{text-align:center}
+.banner{font-size:clamp(2em,5.5vw,4em);font-weight:900;line-height:1;margin:.1em 0 .2em}
+.banner.win{background:linear-gradient(180deg,#fff7d6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #f4a93b88)}
+.banner.lose{color:#fda4af}
+.reward{display:inline-flex;flex-direction:column;align-items:center;padding:.8em 1.4em;border-radius:1em;background:#0c1230;border:1px solid var(--line);min-width:8em}
+.reward b{font-size:1.8em;color:var(--gold)}
+.rank-row{display:grid;grid-template-columns:2.4em 1fr auto;gap:.6em;align-items:center;padding:.6em .9em;border-radius:.9em;background:#0c1230;border:1px solid var(--line);margin:.35em 0;text-align:left}
+.rank-row .no{font-weight:900;font-size:1.2em;text-align:center}
+.rank-row.top1{border-color:var(--gold);background:linear-gradient(90deg,#4a3500,#0c1230)}
+.review-item{text-align:left;padding:.7em .9em;border-radius:.9em;background:#0c1230;border-left:4px solid var(--green);margin:.4em 0;font-size:.9em;user-select:text}
+.review-item.no{border-color:var(--red)}
+.confetti{position:fixed;top:-20px;z-index:60;width:10px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.tabs{display:flex;gap:.4em;flex-wrap:wrap;margin:.4em 0 .8em}
+.tabs button{padding:.55em 1em;border-radius:.8em;background:#0c1230;border:1px solid var(--line);font-weight:900;min-height:2.7em}
+.tabs button.on{background:var(--gold);color:#2a1a00}
+table.tbl{width:100%;border-collapse:collapse;font-size:.88em}
+.tbl th,.tbl td{padding:.55em .6em;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--muted);font-size:.8em;text-transform:uppercase;letter-spacing:.08em}
+/* panda */
+#panda{position:fixed;z-index:40;right:clamp(.4em,1.2vw,1em);top:calc(4em + env(safe-area-inset-top));display:flex;flex-direction:row-reverse;align-items:flex-start;gap:.4em;pointer-events:none}
+#panda .pbody{width:clamp(50px,7vh,80px);cursor:pointer;pointer-events:auto;filter:drop-shadow(0 8px 10px #0009);animation:float 3.2s ease-in-out infinite}
+#panda .pbody.react{animation:jump .6s}
+@keyframes jump{40%{transform:translateY(-22px) rotate(-6deg)}}
+#panda .bubble{pointer-events:auto;max-width:min(72vw,380px);background:#fff;color:#1d2040;border-radius:1.1em .2em 1.1em 1.1em;margin-top:.6em;padding:.75em 2.2em .75em 1em;font-weight:700;font-size:.9em;position:relative;box-shadow:0 10px 30px #0008;animation:enter .3s;line-height:1.4}
+#panda .bubble b{color:#6d28d9}
+#panda .bubble .x{position:absolute;top:.25em;right:.3em;width:1.9em;height:1.9em;border-radius:50%;background:#eef;color:#334;font-weight:900}
+#panda.closed .bubble{display:none}
+#panda .badge{position:absolute;top:-.2em;right:-.1em;width:1.1em;height:1.1em;border-radius:50%;background:var(--red);display:none}
+#panda.closed.unread .badge{display:block}
+/* panda saat battle: masuk ke panggung (atas-tengah) agar tidak menutupi jawaban/timer */
+#panda.in-stage{position:absolute;top:.4em;left:50%;right:auto;bottom:auto;transform:translateX(-50%);z-index:7;flex-direction:row-reverse;align-items:flex-start;width:max-content;max-width:96%}
+#panda.in-stage .pbody{width:clamp(38px,5.5vh,58px);animation:none}
+#panda.in-stage .bubble{border-radius:1.1em .2em 1.1em 1.1em;max-width:min(52vw,420px);font-size:.8em;padding:.5em 2em .5em .8em}
+@media (max-width:760px){#panda.in-stage{top:auto;bottom:.3em;align-items:flex-end}#panda.in-stage .bubble{max-width:72vw;border-radius:1.1em 1.1em .2em 1.1em}}
+/* modal + toast */
+.modal-bg{position:fixed;inset:0;z-index:70;background:#000a;display:grid;place-items:center;padding:1em;animation:enter .2s}
+.modal{max-width:520px;width:100%}
+#toast{position:fixed;left:50%;top:4.5em;transform:translateX(-50%);z-index:80;background:#111733;border:1px solid var(--gold);color:#fff;padding:.7em 1.2em;border-radius:1em;font-weight:800;display:none;max-width:90vw;text-align:center;box-shadow:0 10px 30px #0008}
+.hide{display:none!important}
+.dev-card{display:flex;gap:.8em;align-items:center}
+.avatar{width:3em;height:3em;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#8b5cf6,#2563eb);flex:0 0 auto}
+.material li{margin:.35em 0}
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:1.1em;background:#0c1230;border-radius:.6em;padding:.15em .5em;display:inline-block;margin:.1em 0}
+/* responsive */
+@media (max-width:1100px){.lobby{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .ibtn .lbl{display:none}
+  .brand small{display:none}
+  .answers{grid-template-columns:1fr}
+  .ans{min-height:3.1em;padding:.55em .8em}
+  .stage{min-height:auto;padding:.4em .4em .2em;grid-template-columns:1fr auto 1fr}
+  .fighter .sprite{height:clamp(70px,14vh,120px)}
+  .hpbox{min-width:0;width:100%;padding:.35em .5em}
+  .hpbox .nm{font-size:.72em}
+  .teamstrip{position:relative;top:0;left:0;right:0;grid-column:1/-1;order:-1}
+  .stage.team{display:flex;flex-wrap:wrap;justify-content:space-between}
+  #panda .bubble{font-size:.8em}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .fighter .sprite{height:clamp(56px,16vh,110px)}
+  .stage{min-height:auto;padding:.3em .8em}
+  .ans{min-height:2.6em;padding:.4em .8em}
+  .qbox{padding:.5em 1em}
+  #panda .pbody{width:52px}
+  .topbar{padding:.25em .6em}.ibtn{height:2.2em;min-width:2.2em}.brand small{display:none}
+  .hpbox{padding:.2em .5em}.hpbox .nm{font-size:.7em}.hp{height:.6em;margin-top:.15em}
+  main{padding:.4em .8em}.battle{gap:.35em}.timer{width:2.6em;height:2.6em;font-size:.9em}
+  .qtext{font-size:1.02em}.vs{font-size:1.3em}
+}
+@media (max-width:520px){.brand b{display:none}.topbar{gap:.35em}.ibtn{min-width:2.3em;padding:0 .4em}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="app">
+  <header class="topbar" id="topbar">
+    <div class="brand" onclick="UI.click();Screens.lobby()"><div class="logo">∑</div><div><b>MATH BATTLE ARENA</b><small>THE LEGEND OF NUMBERS</small></div></div>
+    <div class="tb-sp"></div>
+    <button class="ibtn" onclick="UI.click();Screens.lobby()" title="Beranda">🏠<span class="lbl">Beranda</span></button>
+    <button class="ibtn" onclick="UI.click();Screens.settings()" title="Pengaturan">⚙️<span class="lbl">Pengaturan</span></button>
+    <button class="ibtn" onclick="UI.click();Screens.developers()" title="Identitas Pengembang">👥<span class="lbl">Pengembang</span></button>
+    <button class="ibtn" id="sndBtn" onclick="UI.soundPanel()" title="Suara">🔊</button>
+    <button class="ibtn" onclick="UI.fullscreen()" title="Layar penuh">⛶</button>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="panda" class="closed">
+  <div class="bubble" id="pandaBubble"><button class="x" onclick="Panda.close()" aria-label="Tutup">✕</button><span id="pandaText"></span></div>
+  <div style="position:relative"><div class="pbody" id="pandaBody" onclick="Panda.toggle()" title="Panda Pemandu"></div><i class="badge"></i></div>
+</div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   DATA: BANK SOAL (350 soal, revisi terverifikasi)
+   ========================================================= */
+const BANK = [{"id":1,"title":"KINGDOM OF POWERS","subtitle":"Bilangan Berpangkat, Bentuk Akar, dan Notasi Ilmiah","objectives":"Memahami sifat pangkat, menyederhanakan bentuk akar, dan menggunakan notasi ilmiah.","summary":"Memahami sifat pangkat, menyederhanakan bentuk akar, dan menggunakan notasi ilmiah.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U1-01","number":1,"level":"Easy","question":"Nilai dari 5^3 adalah ...","options":["130","15","125","120"],"answer":2,"explanation":"5^3 = 5 × 5 × 5 = 125."},{"id":"U1-02","number":2,"level":"Easy","question":"Sederhanakan 6^5 × 6^4.","options":["11^4","6^9","6^1","6^20"],"answer":1,"explanation":"Basis sama dikalikan, pangkat dijumlahkan: 5+4=9."},{"id":"U1-03","number":3,"level":"Easy","question":"Sederhanakan 7^4 : 7^2.","options":["7^2","7^8","7^6","7^−2"],"answer":0,"explanation":"Basis sama dibagi, pangkat dikurangkan: 4−2=2."},{"id":"U1-04","number":4,"level":"Easy","question":"Nilai dari (4^3)^3 adalah ...","options":["4096","192","262144","65536"],"answer":2,"explanation":"Pangkat dari pangkat: 4^(3×3) = 262144."},{"id":"U1-05","number":5,"level":"Easy","question":"Nilai dari 3^−4 adalah ...","options":["81","-81","1/12","1/81"],"answer":3,"explanation":"Pangkat negatif berarti kebalikan: 3^−4=1/3^4=1/81."},{"id":"U1-06","number":6,"level":"Easy","question":"Sederhanakan √18 jika faktor kuadrat terbesarnya adalah 9.","options":["5√2","3√2","3√4","2√3"],"answer":1,"explanation":"√(9×2) = 3√2."},{"id":"U1-07","number":7,"level":"Easy","question":"Sederhanakan √147 jika faktor kuadrat terbesarnya adalah 49.","options":["10√3","7√3","7√6","3√7"],"answer":1,"explanation":"√(49×3) = 7√3."},{"id":"U1-08","number":8,"level":"Easy","question":"Hitung 6√8 + 8√8.","options":["14√8","2√8","14√16","48√8"],"answer":0,"explanation":"Akar sejenis dijumlahkan koefisiennya: (6+8)√8=14√8."},{"id":"U1-09","number":9,"level":"Easy","question":"Bentuk notasi ilmiah dari 9.000 adalah ...","options":["9 × 10^4","90 × 10^2","0.9 × 10^3","9 × 10^3"],"answer":3,"explanation":"9.000 = 9 × 10^3; koefisien berada antara 1 dan kurang dari 10."},{"id":"U1-10","number":10,"level":"Easy","question":"Hitung √9 × √49.","options":["4","21","22","10"],"answer":1,"explanation":"√9×√49=3×7=21."},{"id":"U1-11","number":11,"level":"Easy","question":"Nilai dari 6^3 adalah ...","options":["222","210","18","216"],"answer":3,"explanation":"6^3 = 6 × 6 × 6 = 216."},{"id":"U1-12","number":12,"level":"Easy","question":"Sederhanakan 8^5 × 8^4.","options":["13^4","8^20","8^9","8^1"],"answer":2,"explanation":"Basis sama dikalikan, pangkat dijumlahkan: 5+4=9."},{"id":"U1-13","number":13,"level":"Easy","question":"Sederhanakan 5^7 : 5^1.","options":["5^7","5^6","5^8","5^−6"],"answer":1,"explanation":"Basis sama dibagi, pangkat dikurangkan: 7−1=6."},{"id":"U1-14","number":14,"level":"Easy","question":"Nilai dari (5^4)^3 adalah ...","options":["78125","1875","244140625","48828125"],"answer":2,"explanation":"Pangkat dari pangkat: 5^(4×3) = 244140625."},{"id":"U1-15","number":15,"level":"Easy","question":"Nilai dari 2^5 adalah ...","options":["10","25","32","64"],"answer":2,"explanation":"2^5 = 2 × 2 × 2 × 2 × 2 = 32."},{"id":"U1-16","number":16,"level":"Medium","question":"Sederhanakan √343 jika faktor kuadrat terbesarnya adalah 49.","options":["14√7","7√14","7√7","49√7"],"answer":2,"explanation":"√(49×7) = 7√7."},{"id":"U1-17","number":17,"level":"Medium","question":"Sederhanakan √432 jika faktor kuadrat terbesarnya adalah 144.","options":["15√3","12√6","12√3","3√12"],"answer":2,"explanation":"√(144×3) = 12√3."},{"id":"U1-18","number":18,"level":"Medium","question":"Hitung 8√8 + 8√8.","options":["16√8","64√8","16√16","0√8"],"answer":0,"explanation":"Akar sejenis dijumlahkan koefisiennya: (8+8)√8=16√8."},{"id":"U1-19","number":19,"level":"Medium","question":"Bentuk notasi ilmiah dari 0,00045 adalah ...","options":["4,5 × 10^−4","4,5 × 10^4","45 × 10^−5","0,45 × 10^−3"],"answer":0,"explanation":"Koma digeser 4 tempat ke kanan sehingga koefisien 4,5 (antara 1 dan 10) dan pangkatnya −4."},{"id":"U1-20","number":20,"level":"Medium","question":"Hitung √4 × √36.","options":["13","12","8","4"],"answer":1,"explanation":"√4×√36=2×6=12."},{"id":"U1-21","number":21,"level":"Medium","question":"Hasil dari 2^3 × 2^4 : 2^5 adalah ...","options":["2","4","8","16"],"answer":1,"explanation":"2^(3+4−5) = 2^2 = 4."},{"id":"U1-22","number":22,"level":"Medium","question":"Sederhanakan 6^2 × 6^1.","options":["6^1","6^2","6^3","8^1"],"answer":2,"explanation":"Basis sama dikalikan, pangkat dijumlahkan: 2+1=3."},{"id":"U1-23","number":23,"level":"Medium","question":"Sederhanakan 8^4 : 8^1.","options":["8^4","8^−3","8^3","8^5"],"answer":2,"explanation":"Basis sama dibagi, pangkat dikurangkan: 4−1=3."},{"id":"U1-24","number":24,"level":"Medium","question":"Nilai dari (2^4)^3 adalah ...","options":["2048","128","48","4096"],"answer":3,"explanation":"Pangkat dari pangkat: 2^(4×3) = 4096."},{"id":"U1-25","number":25,"level":"Medium","question":"Nilai dari 5^−2 adalah ...","options":["1/10","25","-25","1/25"],"answer":3,"explanation":"Pangkat negatif berarti kebalikan: 5^−2=1/5^2=1/25."},{"id":"U1-26","number":26,"level":"Medium","question":"Sederhanakan √63 jika faktor kuadrat terbesarnya adalah 9.","options":["3√7","7√3","3√14","10√7"],"answer":0,"explanation":"√(9×7) = 3√7."},{"id":"U1-27","number":27,"level":"Medium","question":"Sederhanakan √8 jika faktor kuadrat terbesarnya adalah 4.","options":["2√6","4√2","2√4","2√2"],"answer":3,"explanation":"√(4×2) = 2√2."},{"id":"U1-28","number":28,"level":"Medium","question":"Hitung 2√7 + 7√7.","options":["14√7","9√14","5√7","9√7"],"answer":3,"explanation":"Akar sejenis dijumlahkan koefisiennya: (2+7)√7=9√7."},{"id":"U1-29","number":29,"level":"Medium","question":"Bentuk notasi ilmiah dari 70.000 adalah ...","options":["7 × 10^5","7 × 10^4","0.7 × 10^4","70 × 10^3"],"answer":1,"explanation":"70.000 = 7 × 10^4; koefisien berada antara 1 dan kurang dari 10."},{"id":"U1-30","number":30,"level":"Medium","question":"Hitung √64 × √81.","options":["17","73","72","1"],"answer":2,"explanation":"√64×√81=8×9=72."},{"id":"U1-31","number":31,"level":"Medium","question":"Nilai dari 4^4 adalah ...","options":["260","252","16","256"],"answer":3,"explanation":"4^4 = 4 × 4 × 4 × 4 = 256."},{"id":"U1-32","number":32,"level":"Medium","question":"Sederhanakan 2^5 × 2^1.","options":["2^4","2^6","2^5","7^1"],"answer":1,"explanation":"Basis sama dikalikan, pangkat dijumlahkan: 5+1=6."},{"id":"U1-33","number":33,"level":"Medium","question":"Sederhanakan 3^7 : 3^1.","options":["3^−6","3^6","3^7","3^8"],"answer":1,"explanation":"Basis sama dibagi, pangkat dikurangkan: 7−1=6."},{"id":"U1-34","number":34,"level":"Medium","question":"Jarak Bumi ke Matahari sekitar 150.000.000 km. Dalam notasi ilmiah, jarak tersebut adalah ...","options":["1,5 × 10^8 km","1,5 × 10^7 km","15 × 10^7 km","1,5 × 10^9 km"],"answer":0,"explanation":"150.000.000 = 1,5 × 100.000.000 = 1,5 × 10^8. Koefisien 15 tidak memenuhi syarat 1 ≤ a < 10."},{"id":"U1-35","number":35,"level":"Medium","question":"Nilai dari 4^−4 adalah ...","options":["1/16","1/256","-256","256"],"answer":1,"explanation":"Pangkat negatif berarti kebalikan: 4^−4=1/4^4=1/256."},{"id":"U1-36","number":36,"level":"Hard","question":"Sederhanakan √847 jika faktor kuadrat terbesarnya adalah 121.","options":["11√7","7√11","11√14","18√7"],"answer":0,"explanation":"√(121×7) = 11√7."},{"id":"U1-37","number":37,"level":"Hard","question":"Sederhanakan √28 jika faktor kuadrat terbesarnya adalah 4.","options":["7√2","2√14","9√7","2√7"],"answer":3,"explanation":"√(4×7) = 2√7."},{"id":"U1-38","number":38,"level":"Hard","question":"Hitung 2√5 + 5√5.","options":["3√5","7√10","10√5","7√5"],"answer":3,"explanation":"Akar sejenis dijumlahkan koefisiennya: (2+5)√5=7√5."},{"id":"U1-39","number":39,"level":"Hard","question":"Bentuk notasi ilmiah dari 40.000 adalah ...","options":["40 × 10^3","0.4 × 10^4","4 × 10^4","4 × 10^5"],"answer":2,"explanation":"40.000 = 4 × 10^4; koefisien berada antara 1 dan kurang dari 10."},{"id":"U1-40","number":40,"level":"Hard","question":"Hitung √64 × √36.","options":["2","49","48","14"],"answer":2,"explanation":"√64×√36=8×6=48."},{"id":"U1-41","number":41,"level":"Hard","question":"Bentuk sederhana dari 6/√3 adalah ...","options":["2√3","3√2","6√3","√3"],"answer":0,"explanation":"Rasionalkan penyebut: 6/√3 × √3/√3 = 6√3/3 = 2√3."},{"id":"U1-42","number":42,"level":"Hard","question":"Sederhanakan 7^5 × 7^3.","options":["7^2","12^3","7^15","7^8"],"answer":3,"explanation":"Basis sama dikalikan, pangkat dijumlahkan: 5+3=8."},{"id":"U1-43","number":43,"level":"Hard","question":"Sederhanakan 8^4 : 8^2.","options":["8^6","8^2","8^−2","8^8"],"answer":1,"explanation":"Basis sama dibagi, pangkat dikurangkan: 4−2=2."},{"id":"U1-44","number":44,"level":"Hard","question":"Nilai dari (4^4)^3 adalah ...","options":["16384","4194304","768","16777216"],"answer":3,"explanation":"Pangkat dari pangkat: 4^(4×3) = 16777216."},{"id":"U1-45","number":45,"level":"Hard","question":"Nilai dari 2^−2 adalah ...","options":["1/4","4","−1/4","-4"],"answer":0,"explanation":"Pangkat negatif berarti kebalikan: 2^−2=1/2^2=1/4."},{"id":"U1-46","number":46,"level":"Hard","question":"Sederhanakan √27 jika faktor kuadrat terbesarnya adalah 9.","options":["9√3","3√3","3√6","6√3"],"answer":1,"explanation":"√(9×3) = 3√3."},{"id":"U1-47","number":47,"level":"Hard","question":"Sederhanakan √245 jika faktor kuadrat terbesarnya adalah 49.","options":["7√10","5√7","7√5","12√5"],"answer":2,"explanation":"√(49×5) = 7√5."},{"id":"U1-48","number":48,"level":"Hard","question":"Hitung 8√5 + 5√5.","options":["40√5","13√5","-3√5","13√10"],"answer":1,"explanation":"Akar sejenis dijumlahkan koefisiennya: (8+5)√5=13√5."},{"id":"U1-49","number":49,"level":"Hard","question":"Bentuk notasi ilmiah dari 3.000 adalah ...","options":["3 × 10^3","0.3 × 10^3","3 × 10^4","30 × 10^2"],"answer":0,"explanation":"3.000 = 3 × 10^3; koefisien berada antara 1 dan kurang dari 10."},{"id":"U1-50","number":50,"level":"Hard","question":"Hitung √49 × √4.","options":["14","5","9","15"],"answer":0,"explanation":"√49×√4=7×2=14."}]},{"id":2,"title":"PYTHAGORAS MOUNTAIN","subtitle":"Teorema Pythagoras","objectives":"Menentukan panjang sisi segitiga siku-siku dan menerapkannya pada masalah kontekstual.","summary":"Menentukan panjang sisi segitiga siku-siku dan menerapkannya pada masalah kontekstual.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U2-01","number":1,"level":"Easy","question":"Segitiga siku-siku memiliki sisi siku-siku 3 cm dan 4 cm. Panjang hipotenusanya ...","options":["15 cm","5 cm","3 cm","7 cm"],"answer":1,"explanation":"c=√(3²+4²)=√(25)=5 cm."},{"id":"U2-02","number":2,"level":"Easy","question":"Panjang hipotenusa 5 cm dan salah satu sisi siku-siku 3 cm. Sisi lainnya ...","options":["4 cm","14 cm","2 cm","6 cm"],"answer":0,"explanation":"Sisi lainnya=√(5²−3²)=√(16)=4 cm."},{"id":"U2-03","number":3,"level":"Easy","question":"Panjang hipotenusa 5 cm dan salah satu sisi siku-siku 4 cm. Sisi lainnya ...","options":["4 cm","1 cm","3 cm","5 cm"],"answer":2,"explanation":"Sisi lainnya=√(5²−4²)=√(9)=3 cm."},{"id":"U2-04","number":4,"level":"Easy","question":"Sebuah tangga panjangnya 5 m disandarkan pada dinding. Kaki tangga berjarak 3 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["5 m","2 m","4 m","3 m"],"answer":2,"explanation":"Tinggi=√(5²−3²)=√(16)=4 m."},{"id":"U2-05","number":5,"level":"Easy","question":"Apakah panjang sisi 3 cm, 4 cm, dan 5 cm membentuk segitiga siku-siku?","options":["Tidak","Ya","Hanya segitiga sama sisi","Tidak dapat ditentukan"],"answer":1,"explanation":"3²+4²=25=25; jadi memenuhi teorema Pythagoras."},{"id":"U2-06","number":6,"level":"Easy","question":"Segitiga siku-siku memiliki sisi siku-siku 5 cm dan 12 cm. Panjang hipotenusanya ...","options":["15 cm","13 cm","17 cm","11 cm"],"answer":1,"explanation":"c=√(5²+12²)=√(169)=13 cm."},{"id":"U2-07","number":7,"level":"Easy","question":"Panjang hipotenusa 13 cm dan salah satu sisi siku-siku 5 cm. Sisi lainnya ...","options":["10 cm","8 cm","14 cm","12 cm"],"answer":3,"explanation":"Sisi lainnya=√(13²−5²)=√(144)=12 cm."},{"id":"U2-08","number":8,"level":"Easy","question":"Panjang hipotenusa 13 cm dan salah satu sisi siku-siku 12 cm. Sisi lainnya ...","options":["7 cm","1 cm","5 cm","6 cm"],"answer":2,"explanation":"Sisi lainnya=√(13²−12²)=√(25)=5 cm."},{"id":"U2-09","number":9,"level":"Easy","question":"Sebuah tangga panjangnya 13 m disandarkan pada dinding. Kaki tangga berjarak 5 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["8 m","13 m","12 m","11 m"],"answer":2,"explanation":"Tinggi=√(13²−5²)=√(144)=12 m."},{"id":"U2-10","number":10,"level":"Easy","question":"Apakah panjang sisi 5 cm, 12 cm, dan 13 cm membentuk segitiga siku-siku?","options":["Tidak","Hanya segitiga sama sisi","Tidak dapat ditentukan","Ya"],"answer":3,"explanation":"5²+12²=169=169; jadi memenuhi teorema Pythagoras."},{"id":"U2-11","number":11,"level":"Easy","question":"Segitiga siku-siku memiliki sisi siku-siku 8 cm dan 15 cm. Panjang hipotenusanya ...","options":["17 cm","19 cm","23 cm","15 cm"],"answer":0,"explanation":"c=√(8²+15²)=√(289)=17 cm."},{"id":"U2-12","number":12,"level":"Easy","question":"Panjang hipotenusa 17 cm dan salah satu sisi siku-siku 8 cm. Sisi lainnya ...","options":["17 cm","9 cm","13 cm","15 cm"],"answer":3,"explanation":"Sisi lainnya=√(17²−8²)=√(225)=15 cm."},{"id":"U2-13","number":13,"level":"Easy","question":"Panjang hipotenusa 17 cm dan salah satu sisi siku-siku 15 cm. Sisi lainnya ...","options":["8 cm","9 cm","10 cm","2 cm"],"answer":0,"explanation":"Sisi lainnya=√(17²−15²)=√(64)=8 cm."},{"id":"U2-14","number":14,"level":"Easy","question":"Sebuah tangga panjangnya 17 m disandarkan pada dinding. Kaki tangga berjarak 8 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["14 m","15 m","16 m","9 m"],"answer":1,"explanation":"Tinggi=√(17²−8²)=√(225)=15 m."},{"id":"U2-15","number":15,"level":"Easy","question":"Apakah panjang sisi 8 cm, 15 cm, dan 17 cm membentuk segitiga siku-siku?","options":["Hanya segitiga sama sisi","Tidak dapat ditentukan","Tidak","Ya"],"answer":3,"explanation":"8²+15²=289=289; jadi memenuhi teorema Pythagoras."},{"id":"U2-16","number":16,"level":"Medium","question":"Segitiga siku-siku memiliki sisi siku-siku 7 cm dan 24 cm. Panjang hipotenusanya ...","options":["23 cm","27 cm","31 cm","25 cm"],"answer":3,"explanation":"c=√(7²+24²)=√(625)=25 cm."},{"id":"U2-17","number":17,"level":"Medium","question":"Panjang hipotenusa 25 cm dan salah satu sisi siku-siku 7 cm. Sisi lainnya ...","options":["24 cm","26 cm","22 cm","18 cm"],"answer":0,"explanation":"Sisi lainnya=√(25²−7²)=√(576)=24 cm."},{"id":"U2-18","number":18,"level":"Medium","question":"Panjang hipotenusa 25 cm dan salah satu sisi siku-siku 24 cm. Sisi lainnya ...","options":["7 cm","8 cm","1 cm","9 cm"],"answer":0,"explanation":"Sisi lainnya=√(25²−24²)=√(49)=7 cm."},{"id":"U2-19","number":19,"level":"Medium","question":"Sebuah tangga panjangnya 25 m disandarkan pada dinding. Kaki tangga berjarak 7 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["24 m","18 m","23 m","25 m"],"answer":0,"explanation":"Tinggi=√(25²−7²)=√(576)=24 m."},{"id":"U2-20","number":20,"level":"Medium","question":"Apakah panjang sisi 7 cm, 24 cm, dan 25 cm membentuk segitiga siku-siku?","options":["Ya","Tidak","Tidak dapat ditentukan","Hanya segitiga sama sisi"],"answer":0,"explanation":"7²+24²=625=625; jadi memenuhi teorema Pythagoras."},{"id":"U2-21","number":21,"level":"Medium","question":"Segitiga siku-siku memiliki sisi siku-siku 9 cm dan 12 cm. Panjang hipotenusanya ...","options":["21 cm","17 cm","15 cm","13 cm"],"answer":2,"explanation":"c=√(9²+12²)=√(225)=15 cm."},{"id":"U2-22","number":22,"level":"Medium","question":"Panjang hipotenusa 15 cm dan salah satu sisi siku-siku 9 cm. Sisi lainnya ...","options":["14 cm","10 cm","12 cm","6 cm"],"answer":2,"explanation":"Sisi lainnya=√(15²−9²)=√(144)=12 cm."},{"id":"U2-23","number":23,"level":"Medium","question":"Panjang hipotenusa 15 cm dan salah satu sisi siku-siku 12 cm. Sisi lainnya ...","options":["3 cm","10 cm","11 cm","9 cm"],"answer":3,"explanation":"Sisi lainnya=√(15²−12²)=√(81)=9 cm."},{"id":"U2-24","number":24,"level":"Medium","question":"Sebuah tangga panjangnya 15 m disandarkan pada dinding. Kaki tangga berjarak 9 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["12 m","13 m","6 m","11 m"],"answer":0,"explanation":"Tinggi=√(15²−9²)=√(144)=12 m."},{"id":"U2-25","number":25,"level":"Medium","question":"Apakah panjang sisi 9 cm, 12 cm, dan 16 cm membentuk segitiga siku-siku?","options":["Tidak","Tidak dapat ditentukan","Ya","Hanya segitiga sama sisi"],"answer":0,"explanation":"9² + 12² = 225, sedangkan 16² = 256. Karena 225 ≠ 256, ketiga sisi tidak membentuk segitiga siku-siku."},{"id":"U2-26","number":26,"level":"Medium","question":"Segitiga siku-siku memiliki sisi siku-siku 6 cm dan 8 cm. Panjang hipotenusanya ...","options":["12 cm","8 cm","14 cm","10 cm"],"answer":3,"explanation":"c=√(6²+8²)=√(100)=10 cm."},{"id":"U2-27","number":27,"level":"Medium","question":"Panjang hipotenusa 10 cm dan salah satu sisi siku-siku 6 cm. Sisi lainnya ...","options":["6 cm","8 cm","4 cm","10 cm"],"answer":1,"explanation":"Sisi lainnya=√(10²−6²)=√(64)=8 cm."},{"id":"U2-28","number":28,"level":"Medium","question":"Panjang hipotenusa 10 cm dan salah satu sisi siku-siku 8 cm. Sisi lainnya ...","options":["7 cm","2 cm","8 cm","6 cm"],"answer":3,"explanation":"Sisi lainnya=√(10²−8²)=√(36)=6 cm."},{"id":"U2-29","number":29,"level":"Medium","question":"Sebuah tangga panjangnya 10 m disandarkan pada dinding. Kaki tangga berjarak 6 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["8 m","7 m","9 m","4 m"],"answer":0,"explanation":"Tinggi=√(10²−6²)=√(64)=8 m."},{"id":"U2-30","number":30,"level":"Medium","question":"Apakah panjang sisi 6 cm, 8 cm, dan 10 cm membentuk segitiga siku-siku?","options":["Tidak","Tidak dapat ditentukan","Ya","Hanya segitiga sama sisi"],"answer":2,"explanation":"6²+8²=100=100; jadi memenuhi teorema Pythagoras."},{"id":"U2-31","number":31,"level":"Medium","question":"Segitiga siku-siku memiliki sisi siku-siku 9 cm dan 40 cm. Panjang hipotenusanya ...","options":["39 cm","49 cm","41 cm","43 cm"],"answer":2,"explanation":"c=√(9²+40²)=√(1681)=41 cm."},{"id":"U2-32","number":32,"level":"Medium","question":"Panjang hipotenusa 41 cm dan salah satu sisi siku-siku 9 cm. Sisi lainnya ...","options":["32 cm","40 cm","42 cm","38 cm"],"answer":1,"explanation":"Sisi lainnya=√(41²−9²)=√(1600)=40 cm."},{"id":"U2-33","number":33,"level":"Medium","question":"Panjang hipotenusa 41 cm dan salah satu sisi siku-siku 40 cm. Sisi lainnya ...","options":["1 cm","11 cm","9 cm","10 cm"],"answer":2,"explanation":"Sisi lainnya=√(41²−40²)=√(81)=9 cm."},{"id":"U2-34","number":34,"level":"Medium","question":"Sebuah tangga panjangnya 41 m disandarkan pada dinding. Kaki tangga berjarak 9 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["41 m","39 m","40 m","32 m"],"answer":2,"explanation":"Tinggi=√(41²−9²)=√(1600)=40 m."},{"id":"U2-35","number":35,"level":"Medium","question":"Apakah panjang sisi 9 cm, 40 cm, dan 41 cm membentuk segitiga siku-siku?","options":["Tidak","Ya","Tidak dapat ditentukan","Hanya segitiga sama sisi"],"answer":1,"explanation":"9²+40²=1681=1681; jadi memenuhi teorema Pythagoras."},{"id":"U2-36","number":36,"level":"Hard","question":"Segitiga siku-siku memiliki sisi siku-siku 12 cm dan 16 cm. Panjang hipotenusanya ...","options":["20 cm","28 cm","22 cm","18 cm"],"answer":0,"explanation":"c=√(12²+16²)=√(400)=20 cm."},{"id":"U2-37","number":37,"level":"Hard","question":"Panjang hipotenusa 20 cm dan salah satu sisi siku-siku 12 cm. Sisi lainnya ...","options":["18 cm","8 cm","16 cm","14 cm"],"answer":2,"explanation":"Sisi lainnya=√(20²−12²)=√(256)=16 cm."},{"id":"U2-38","number":38,"level":"Hard","question":"Panjang hipotenusa 20 cm dan salah satu sisi siku-siku 16 cm. Sisi lainnya ...","options":["4 cm","14 cm","13 cm","12 cm"],"answer":3,"explanation":"Sisi lainnya=√(20²−16²)=√(144)=12 cm."},{"id":"U2-39","number":39,"level":"Hard","question":"Sebuah tangga panjangnya 20 m disandarkan pada dinding. Kaki tangga berjarak 12 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["8 m","15 m","17 m","16 m"],"answer":3,"explanation":"Tinggi=√(20²−12²)=√(256)=16 m."},{"id":"U2-40","number":40,"level":"Hard","question":"Apakah panjang sisi 12 cm, 16 cm, dan 21 cm membentuk segitiga siku-siku?","options":["Tidak dapat ditentukan","Tidak","Hanya segitiga sama sisi","Ya"],"answer":1,"explanation":"12² + 16² = 400, sedangkan 21² = 441. Karena 400 ≠ 441, ketiga sisi tidak membentuk segitiga siku-siku."},{"id":"U2-41","number":41,"level":"Hard","question":"Segitiga siku-siku memiliki sisi siku-siku 20 cm dan 21 cm. Panjang hipotenusanya ...","options":["27 cm","31 cm","41 cm","29 cm"],"answer":3,"explanation":"c=√(20²+21²)=√(841)=29 cm."},{"id":"U2-42","number":42,"level":"Hard","question":"Panjang hipotenusa 29 cm dan salah satu sisi siku-siku 20 cm. Sisi lainnya ...","options":["21 cm","9 cm","19 cm","23 cm"],"answer":0,"explanation":"Sisi lainnya=√(29²−20²)=√(441)=21 cm."},{"id":"U2-43","number":43,"level":"Hard","question":"Panjang hipotenusa 29 cm dan salah satu sisi siku-siku 21 cm. Sisi lainnya ...","options":["8 cm","22 cm","21 cm","20 cm"],"answer":3,"explanation":"Sisi lainnya=√(29²−21²)=√(400)=20 cm."},{"id":"U2-44","number":44,"level":"Hard","question":"Sebuah tangga panjangnya 29 m disandarkan pada dinding. Kaki tangga berjarak 20 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["9 m","20 m","22 m","21 m"],"answer":3,"explanation":"Tinggi=√(29²−20²)=√(441)=21 m."},{"id":"U2-45","number":45,"level":"Hard","question":"Apakah panjang sisi 20 cm, 21 cm, dan 29 cm membentuk segitiga siku-siku?","options":["Hanya segitiga sama sisi","Tidak","Ya","Tidak dapat ditentukan"],"answer":2,"explanation":"20²+21²=841=841; jadi memenuhi teorema Pythagoras."},{"id":"U2-46","number":46,"level":"Hard","question":"Segitiga siku-siku memiliki sisi siku-siku 28 cm dan 45 cm. Panjang hipotenusanya ...","options":["51 cm","55 cm","73 cm","53 cm"],"answer":3,"explanation":"c=√(28²+45²)=√(2809)=53 cm."},{"id":"U2-47","number":47,"level":"Hard","question":"Panjang hipotenusa 53 cm dan salah satu sisi siku-siku 28 cm. Sisi lainnya ...","options":["43 cm","45 cm","25 cm","47 cm"],"answer":1,"explanation":"Sisi lainnya=√(53²−28²)=√(2025)=45 cm."},{"id":"U2-48","number":48,"level":"Hard","question":"Panjang hipotenusa 53 cm dan salah satu sisi siku-siku 45 cm. Sisi lainnya ...","options":["29 cm","30 cm","28 cm","8 cm"],"answer":2,"explanation":"Sisi lainnya=√(53²−45²)=√(784)=28 cm."},{"id":"U2-49","number":49,"level":"Hard","question":"Sebuah tangga panjangnya 53 m disandarkan pada dinding. Kaki tangga berjarak 28 m dari dinding. Tinggi ujung tangga pada dinding adalah ...","options":["25 m","44 m","46 m","45 m"],"answer":3,"explanation":"Tinggi=√(53²−28²)=√(2025)=45 m."},{"id":"U2-50","number":50,"level":"Hard","question":"Apakah panjang sisi 28 cm, 45 cm, dan 52 cm membentuk segitiga siku-siku?","options":["Hanya segitiga sama sisi","Tidak","Ya","Tidak dapat ditentukan"],"answer":1,"explanation":"28² + 45² = 2809, sedangkan 52² = 2704. Karena 2809 ≠ 2704, ketiga sisi tidak membentuk segitiga siku-siku."}]},{"id":3,"title":"ALGEBRA CASTLE","subtitle":"Persamaan dan Pertidaksamaan Linear Satu Variabel","objectives":"Menyelesaikan persamaan dan pertidaksamaan linear satu variabel serta menafsirkan solusinya.","summary":"Menyelesaikan persamaan dan pertidaksamaan linear satu variabel serta menafsirkan solusinya.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U3-01","number":1,"level":"Easy","question":"Tentukan x dari 5x − 7 = 13.","options":["6","4","5","3"],"answer":1,"explanation":"5x=13+7=20, sehingga x=4."},{"id":"U3-02","number":2,"level":"Easy","question":"Tentukan x dari x + 8 = 10.","options":["2","1","4","3"],"answer":0,"explanation":"x=10−8=2."},{"id":"U3-03","number":3,"level":"Easy","question":"Tentukan x dari 2(x + 11) = 34.","options":["6","7","8","5"],"answer":0,"explanation":"x+11=34/2=17, sehingga x=6."},{"id":"U3-04","number":4,"level":"Easy","question":"Tentukan x dari 3x + 15 = 48.","options":["10","12","11","13"],"answer":2,"explanation":"3x=48−15=33, sehingga x=11."},{"id":"U3-05","number":5,"level":"Easy","question":"Tentukan x dari 8x − 13 = 51.","options":["8","9","10","7"],"answer":0,"explanation":"8x=51+13=64, sehingga x=8."},{"id":"U3-06","number":6,"level":"Easy","question":"Tentukan x dari x + 8 = 17.","options":["8","9","10","11"],"answer":1,"explanation":"x=17−8=9."},{"id":"U3-07","number":7,"level":"Easy","question":"Tentukan x dari 2(x + 10) = 40.","options":["12","10","9","11"],"answer":1,"explanation":"x+10=40/2=20, sehingga x=10."},{"id":"U3-08","number":8,"level":"Easy","question":"Tentukan x dari 4x + 9 = 37.","options":["8","7","6","9"],"answer":1,"explanation":"4x=37−9=28, sehingga x=7."},{"id":"U3-09","number":9,"level":"Easy","question":"Tentukan x dari 3x − 4 = 26.","options":["11","10","12","9"],"answer":1,"explanation":"3x=26+4=30, sehingga x=10."},{"id":"U3-10","number":10,"level":"Easy","question":"Tentukan x dari x + 1 = 8.","options":["9","7","8","6"],"answer":1,"explanation":"x=8−1=7."},{"id":"U3-11","number":11,"level":"Easy","question":"Tentukan x dari 6(x + 7) = 54.","options":["1","4","2","3"],"answer":2,"explanation":"x+7=54/6=9, sehingga x=2."},{"id":"U3-12","number":12,"level":"Easy","question":"Tentukan x dari 5x + 14 = 49.","options":["8","7","6","9"],"answer":1,"explanation":"5x=49−14=35, sehingga x=7."},{"id":"U3-13","number":13,"level":"Easy","question":"Tentukan x dari 5x − 4 = 56.","options":["13","11","12","14"],"answer":2,"explanation":"5x=56+4=60, sehingga x=12."},{"id":"U3-14","number":14,"level":"Easy","question":"Tentukan x dari x + 2 = 12.","options":["12","10","11","9"],"answer":1,"explanation":"x=12−2=10."},{"id":"U3-15","number":15,"level":"Easy","question":"Tentukan x dari 7(x + 9) = 126.","options":["11","9","8","10"],"answer":1,"explanation":"x+9=126/7=18, sehingga x=9."},{"id":"U3-16","number":16,"level":"Medium","question":"Tentukan x dari 8x + 9 = 25.","options":["2","1","3","4"],"answer":0,"explanation":"8x=25−9=16, sehingga x=2."},{"id":"U3-17","number":17,"level":"Medium","question":"Tentukan x dari 4x − 1 = 7.","options":["3","1","4","2"],"answer":3,"explanation":"4x=7+1=8, sehingga x=2."},{"id":"U3-18","number":18,"level":"Medium","question":"Penyelesaian dari 3x − 5 > 10 adalah ...","options":["x > 5","x < 5","x > 15","x > 3"],"answer":0,"explanation":"3x > 10 + 5 → 3x > 15 → x > 5."},{"id":"U3-19","number":19,"level":"Medium","question":"Tentukan bilangan bulat terbesar x yang memenuhi 5x + 10 < 70.","options":["12","11","13","10"],"answer":1,"explanation":"5x < 60, sehingga x < 12; bilangan bulat terbesar adalah 11."},{"id":"U3-20","number":20,"level":"Medium","question":"Tentukan x dari 7x + 13 = 55.","options":["5","8","7","6"],"answer":3,"explanation":"7x=55−13=42, sehingga x=6."},{"id":"U3-21","number":21,"level":"Medium","question":"Tentukan x dari 7x − 12 = 44.","options":["7","8","10","9"],"answer":1,"explanation":"7x=44+12=56, sehingga x=8."},{"id":"U3-22","number":22,"level":"Medium","question":"Umur Rani 3 tahun lebih tua daripada umur Dimas. Jumlah umur mereka 27 tahun. Umur Dimas adalah ...","options":["12 tahun","15 tahun","13 tahun","10 tahun"],"answer":0,"explanation":"Misal umur Dimas x: x + (x + 3) = 27 → 2x = 24 → x = 12 tahun."},{"id":"U3-23","number":23,"level":"Medium","question":"Tentukan x dari 8(x + 7) = 144.","options":["11","13","12","10"],"answer":0,"explanation":"x+7=144/8=18, sehingga x=11."},{"id":"U3-24","number":24,"level":"Medium","question":"Tentukan x dari 8x + 11 = 83.","options":["10","11","8","9"],"answer":3,"explanation":"8x=83−11=72, sehingga x=9."},{"id":"U3-25","number":25,"level":"Medium","question":"Tentukan x dari 2x − 4 = 16.","options":["11","10","12","9"],"answer":1,"explanation":"2x=16+4=20, sehingga x=10."},{"id":"U3-26","number":26,"level":"Medium","question":"Himpunan penyelesaian dari 2x + 7 ≤ 19 dengan x bilangan asli adalah ...","options":["{1, 2, 3, 4, 5, 6}","{1, 2, 3, 4, 5}","{6, 7, 8, ...}","{0, 1, 2, 3, 4, 5, 6}"],"answer":0,"explanation":"2x ≤ 12 → x ≤ 6. Bilangan asli dimulai dari 1, jadi HP = {1, 2, 3, 4, 5, 6}."},{"id":"U3-27","number":27,"level":"Medium","question":"Tentukan x dari 6(x + 12) = 126.","options":["11","8","10","9"],"answer":3,"explanation":"x+12=126/6=21, sehingga x=9."},{"id":"U3-28","number":28,"level":"Medium","question":"Tentukan x dari 3x + 4 = 13.","options":["2","5","3","4"],"answer":2,"explanation":"3x=13−4=9, sehingga x=3."},{"id":"U3-29","number":29,"level":"Medium","question":"Tentukan x dari 6x − 2 = 52.","options":["10","8","9","11"],"answer":2,"explanation":"6x=52+2=54, sehingga x=9."},{"id":"U3-30","number":30,"level":"Medium","question":"Tentukan x dari x/3 + 4 = 9.","options":["15","5","13","27"],"answer":0,"explanation":"x/3 = 9 − 4 = 5 → x = 15."},{"id":"U3-31","number":31,"level":"Medium","question":"Tentukan x dari 2(x + 13) = 46.","options":["11","9","10","12"],"answer":2,"explanation":"x+13=46/2=23, sehingga x=10."},{"id":"U3-32","number":32,"level":"Medium","question":"Tentukan x dari 2x + 13 = 33.","options":["11","12","9","10"],"answer":3,"explanation":"2x=33−13=20, sehingga x=10."},{"id":"U3-33","number":33,"level":"Medium","question":"Tentukan x dari 7x − 3 = 81.","options":["13","12","14","11"],"answer":1,"explanation":"7x=81+3=84, sehingga x=12."},{"id":"U3-34","number":34,"level":"Medium","question":"Keliling persegi panjang 46 cm. Panjangnya (x + 5) cm dan lebarnya x cm. Nilai x adalah ...","options":["9","18","11","8"],"answer":0,"explanation":"2(p + l) = 46 → 2(2x + 5) = 46 → 2x + 5 = 23 → x = 9."},{"id":"U3-35","number":35,"level":"Medium","question":"Tentukan x dari 8(x + 10) = 160.","options":["10","9","11","12"],"answer":0,"explanation":"x+10=160/8=20, sehingga x=10."},{"id":"U3-36","number":36,"level":"Hard","question":"Tentukan x dari 2x + 5 = 13.","options":["3","4","6","5"],"answer":1,"explanation":"2x=13−5=8, sehingga x=4."},{"id":"U3-37","number":37,"level":"Hard","question":"Tentukan x dari 6x − 1 = 17.","options":["3","2","5","4"],"answer":0,"explanation":"6x=17+1=18, sehingga x=3."},{"id":"U3-38","number":38,"level":"Hard","question":"Tentukan x dari 3(x − 2) = 2x + 5.","options":["11","−1","3","7"],"answer":0,"explanation":"3x − 6 = 2x + 5 → 3x − 2x = 5 + 6 → x = 11."},{"id":"U3-39","number":39,"level":"Hard","question":"Tentukan bilangan bulat terbesar x yang memenuhi 6x + 5 < 77.","options":["12","11","10","13"],"answer":1,"explanation":"6x < 72, sehingga x < 12; bilangan bulat terbesar adalah 11."},{"id":"U3-40","number":40,"level":"Hard","question":"Tentukan x dari 6x + 4 = 16.","options":["2","3","1","4"],"answer":0,"explanation":"6x=16−4=12, sehingga x=2."},{"id":"U3-41","number":41,"level":"Hard","question":"Tentukan x dari 3x − 3 = 18.","options":["9","8","7","6"],"answer":2,"explanation":"3x=18+3=21, sehingga x=7."},{"id":"U3-42","number":42,"level":"Hard","question":"Penyelesaian dari 5 − 2x < 11 adalah ...","options":["x > −3","x < −3","x > 3","x < 3"],"answer":0,"explanation":"−2x < 6. Kedua ruas dibagi −2 sehingga tanda berbalik: x > −3."},{"id":"U3-43","number":43,"level":"Hard","question":"Tentukan x dari 3(x + 12) = 69.","options":["11","12","10","13"],"answer":0,"explanation":"x+12=69/3=23, sehingga x=11."},{"id":"U3-44","number":44,"level":"Hard","question":"Tentukan x dari 6x + 8 = 68.","options":["9","11","10","12"],"answer":2,"explanation":"6x=68−8=60, sehingga x=10."},{"id":"U3-45","number":45,"level":"Hard","question":"Tentukan x dari 6x − 11 = 37.","options":["10","9","7","8"],"answer":3,"explanation":"6x=37+11=48, sehingga x=8."},{"id":"U3-46","number":46,"level":"Hard","question":"Harga 3 buku tulis dan sebuah pulpen Rp23.000. Harga pulpen Rp5.000 dan harga tiap buku sama. Harga sebuah buku tulis adalah ...","options":["Rp6.000","Rp7.000","Rp5.000","Rp9.000"],"answer":0,"explanation":"3x + 5.000 = 23.000 → 3x = 18.000 → x = Rp6.000."},{"id":"U3-47","number":47,"level":"Hard","question":"Tentukan x dari 6(x + 15) = 156.","options":["12","11","13","10"],"answer":1,"explanation":"x+15=156/6=26, sehingga x=11."},{"id":"U3-48","number":48,"level":"Hard","question":"Tentukan x dari 5x + 14 = 74.","options":["14","12","13","11"],"answer":1,"explanation":"5x=74−14=60, sehingga x=12."},{"id":"U3-49","number":49,"level":"Hard","question":"Tentukan x dari 7x − 3 = 39.","options":["6","5","7","8"],"answer":0,"explanation":"7x=39+3=42, sehingga x=6."},{"id":"U3-50","number":50,"level":"Hard","question":"Tarif ojek online Rp8.000 ditambah Rp3.000 per km. Andi punya uang Rp50.000. Jarak terjauh (km bulat) yang dapat ditempuh Andi adalah ...","options":["14 km","16 km","15 km","13 km"],"answer":0,"explanation":"8.000 + 3.000x ≤ 50.000 → 3.000x ≤ 42.000 → x ≤ 14. Jarak terjauh 14 km."}]},{"id":4,"title":"FUNCTION FOREST","subtitle":"Relasi dan Fungsi","objectives":"Memahami relasi, fungsi, domain, kodomain, range, dan nilai fungsi.","summary":"Memahami relasi, fungsi, domain, kodomain, range, dan nilai fungsi.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U4-01","number":1,"level":"Easy","question":"Jika f(x)=3x+4, nilai f(0) adalah ...","options":["4","-4","7","1"],"answer":0,"explanation":"f(0)=3(0)+4=4."},{"id":"U4-02","number":2,"level":"Easy","question":"Jika f(x)=5x+6 dan domain { 2, 3, 4 }, range-nya adalah ...","options":["{17, 22, 27}","{16, 21, 26}","{2, 3, 4}","{4, 9, 14}"],"answer":1,"explanation":"Hitung tiap nilai: 16, 21, dan 26."},{"id":"U4-03","number":3,"level":"Easy","question":"Pada fungsi f(x)=6x-1, variabel x disebut ...","options":["variabel bebas","range","variabel terikat","kodomain"],"answer":0,"explanation":"Nilai x dipilih sebagai masukan, sehingga disebut variabel bebas."},{"id":"U4-04","number":4,"level":"Easy","question":"Apakah relasi {(1,8), (2,9), (3,10)} merupakan fungsi dari domain {1, 2, 3}?","options":["Ya, karena setiap anggota domain punya tepat satu pasangan","Tidak, karena ada anggota domain tanpa pasangan","Tidak, karena hasil pasangan harus berbeda","Tidak, karena kodomain harus sama dengan domain"],"answer":0,"explanation":"Setiap anggota domain 1, 2, dan 3 muncul tepat satu kali sebagai komponen pertama; jadi relasi tersebut fungsi."},{"id":"U4-05","number":5,"level":"Easy","question":"Jika f(x)=5x-7, nilai x ketika f(x)=-12 adalah ...","options":["-1","-12","-3","1"],"answer":0,"explanation":"5x-7=-12; 5x=-5; x=-1."},{"id":"U4-06","number":6,"level":"Easy","question":"Jika f(x)=5x+2, nilai f(-3) adalah ...","options":["-8","-18","-17","-13"],"answer":3,"explanation":"f(-3)=5(-3)+2=-13."},{"id":"U4-07","number":7,"level":"Easy","question":"Jika f(x)=6x-8 dan domain { 7, 8, 9 }, range-nya adalah ...","options":["{34, 40, 46}","{35, 41, 47}","{50, 56, 62}","{7, 8, 9}"],"answer":0,"explanation":"Hitung tiap nilai: 34, 40, dan 46."},{"id":"U4-08","number":8,"level":"Easy","question":"Pada fungsi f(x)=5x+6, variabel x disebut ...","options":["variabel terikat","variabel bebas","range","kodomain"],"answer":1,"explanation":"Nilai x dipilih sebagai masukan, sehingga disebut variabel bebas."},{"id":"U4-09","number":9,"level":"Easy","question":"Apakah relasi {(1,1), (2,2), (3,3)} merupakan fungsi dari domain {1, 2, 3}?","options":["Ya, karena setiap anggota domain punya tepat satu pasangan","Tidak, karena kodomain harus sama dengan domain","Tidak, karena hasil pasangan harus berbeda","Tidak, karena ada anggota domain tanpa pasangan"],"answer":0,"explanation":"Setiap anggota domain 1, 2, dan 3 muncul tepat satu kali sebagai komponen pertama; jadi relasi tersebut fungsi."},{"id":"U4-10","number":10,"level":"Easy","question":"Jika f(x)=5x-6, nilai x ketika f(x)=9 adalah ...","options":["3","9","1","5"],"answer":0,"explanation":"5x-6=9; 5x=15; x=3."},{"id":"U4-11","number":11,"level":"Easy","question":"Jika f(x)=4x-6, nilai f(-3) adalah ...","options":["-14","-18","-22","-6"],"answer":1,"explanation":"f(-3)=4(-3)-6=-18."},{"id":"U4-12","number":12,"level":"Easy","question":"Jika f(x)=2x+2 dan domain { 2, 3, 4 }, range-nya adalah ...","options":["{2, 3, 4}","{6, 8, 10}","{2, 4, 6}","{7, 9, 11}"],"answer":1,"explanation":"Hitung tiap nilai: 6, 8, dan 10."},{"id":"U4-13","number":13,"level":"Easy","question":"Pada fungsi f(x)=2x-3, variabel x disebut ...","options":["range","variabel terikat","variabel bebas","kodomain"],"answer":2,"explanation":"Nilai x dipilih sebagai masukan, sehingga disebut variabel bebas."},{"id":"U4-14","number":14,"level":"Easy","question":"Apakah relasi {(1,6), (2,7), (3,8)} merupakan fungsi dari domain {1, 2, 3}?","options":["Tidak, karena kodomain harus sama dengan domain","Tidak, karena hasil pasangan harus berbeda","Ya, karena setiap anggota domain punya tepat satu pasangan","Tidak, karena ada anggota domain tanpa pasangan"],"answer":2,"explanation":"Setiap anggota domain 1, 2, dan 3 muncul tepat satu kali sebagai komponen pertama; jadi relasi tersebut fungsi."},{"id":"U4-15","number":15,"level":"Easy","question":"Jika f(x)=4x-4, nilai x ketika f(x)=-24 adalah ...","options":["-24","-7","-5","-3"],"answer":2,"explanation":"4x-4=-24; 4x=-20; x=-5."},{"id":"U4-16","number":16,"level":"Medium","question":"Jika f(x)=5x+1, nilai f(-3) adalah ...","options":["-19","-16","-9","-14"],"answer":3,"explanation":"f(-3)=5(-3)+1=-14."},{"id":"U4-17","number":17,"level":"Medium","question":"Jika f(x)=6x-3 dan domain { 4, 5, 6 }, range-nya adalah ...","options":["{21, 27, 33}","{4, 5, 6}","{27, 33, 39}","{22, 28, 34}"],"answer":0,"explanation":"Hitung tiap nilai: 21, 27, dan 33."},{"id":"U4-18","number":18,"level":"Medium","question":"Pada fungsi y = 2x + 8, variabel y disebut ...","options":["variabel terikat","variabel bebas","domain","konstanta"],"answer":0,"explanation":"Nilai y bergantung pada nilai x yang dipilih, sehingga y disebut variabel terikat."},{"id":"U4-19","number":19,"level":"Medium","question":"Apakah relasi {(1,4), (1,5), (2,6), (3,7)} merupakan fungsi dari domain {1, 2, 3}?","options":["Ya, karena setiap anggota domain punya pasangan","Tidak, karena anggota domain 1 memiliki dua pasangan","Ya, karena banyak pasangannya lebih dari tiga","Tidak, karena hasil pasangannya harus sama"],"answer":1,"explanation":"Syarat fungsi: setiap anggota domain dipasangkan dengan TEPAT SATU anggota kodomain. Anggota 1 dipasangkan ke 4 dan 5, jadi bukan fungsi."},{"id":"U4-20","number":20,"level":"Medium","question":"Jika f(x)=6x-8, nilai x ketika f(x)=-38 adalah ...","options":["-38","-7","-5","-3"],"answer":2,"explanation":"6x-8=-38; 6x=-30; x=-5."},{"id":"U4-21","number":21,"level":"Medium","question":"Jika f(x)=2x, nilai f(5) adalah ...","options":["12","20","10","8"],"answer":2,"explanation":"f(5)=2(5)=10."},{"id":"U4-22","number":22,"level":"Medium","question":"Jika f(x)=5x+4 dan domain { -4, -3, -2 }, range-nya adalah ...","options":["{-16, -11, -6}","{-15, -10, -5}","{-4, -3, -2}","{-24, -19, -14}"],"answer":0,"explanation":"Hitung tiap nilai: -16, -11, dan -6."},{"id":"U4-23","number":23,"level":"Medium","question":"Relasi “kurang dari” dari A = {1, 2} ke B = {2, 3} dinyatakan sebagai himpunan pasangan berurutan ...","options":["{(1, 2), (1, 3), (2, 3)}","{(1, 2), (2, 3)}","{(2, 1), (3, 1), (3, 2)}","{(1, 2), (1, 3), (2, 2), (2, 3)}"],"answer":0,"explanation":"1 < 2, 1 < 3, dan 2 < 3. Pasangan (2, 2) tidak memenuhi karena 2 tidak kurang dari 2."},{"id":"U4-24","number":24,"level":"Medium","question":"Diketahui A = {a, b} dan B = {1, 2, 3}. Banyak pemetaan (fungsi) yang mungkin dari A ke B adalah ...","options":["9","8","6","5"],"answer":0,"explanation":"Banyak pemetaan dari A ke B = n(B)^n(A) = 3^2 = 9."},{"id":"U4-25","number":25,"level":"Medium","question":"Jika f(x)=2x+5, nilai x ketika f(x)=1 adalah ...","options":["0","1","-2","-4"],"answer":2,"explanation":"2x+5=1; 2x=-4; x=-2."},{"id":"U4-26","number":26,"level":"Medium","question":"Jika f(x)=4x-4, nilai f(4) adalah ...","options":["20","16","12","8"],"answer":2,"explanation":"f(4)=4(4)-4=12."},{"id":"U4-27","number":27,"level":"Medium","question":"Jika f(x)=4x+4 dan domain { 0, 1, 2 }, range-nya adalah ...","options":["{-4, 0, 4}","{5, 9, 13}","{4, 8, 12}","{0, 1, 2}"],"answer":2,"explanation":"Hitung tiap nilai: 4, 8, dan 12."},{"id":"U4-28","number":28,"level":"Medium","question":"Fungsi f(x) = ax + 3. Jika f(2) = 11, nilai a adalah ...","options":["4","7","3","8"],"answer":0,"explanation":"f(2) = 2a + 3 = 11 → 2a = 8 → a = 4."},{"id":"U4-29","number":29,"level":"Medium","question":"Apakah relasi {(1,2), (2,3), (3,4)} merupakan fungsi dari domain {1, 2, 3}?","options":["Tidak, karena ada anggota domain tanpa pasangan","Tidak, karena hasil pasangan harus berbeda","Tidak, karena kodomain harus sama dengan domain","Ya, karena setiap anggota domain punya tepat satu pasangan"],"answer":3,"explanation":"Setiap anggota domain 1, 2, dan 3 muncul tepat satu kali sebagai komponen pertama; jadi relasi tersebut fungsi."},{"id":"U4-30","number":30,"level":"Medium","question":"Jika f(x)=6x+6, nilai x ketika f(x)=42 adalah ...","options":["6","42","4","8"],"answer":0,"explanation":"6x+6=42; 6x=36; x=6."},{"id":"U4-31","number":31,"level":"Medium","question":"Jika f(x)=3x+7, nilai f(3) adalah ...","options":["2","16","13","19"],"answer":1,"explanation":"f(3)=3(3)+7=16."},{"id":"U4-32","number":32,"level":"Medium","question":"Jika f(x)=5x-6 dan domain { 0, 1, 2 }, range-nya adalah ...","options":["{0, 1, 2}","{-5, 0, 5}","{6, 11, 16}","{-6, -1, 4}"],"answer":3,"explanation":"Hitung tiap nilai: -6, -1, dan 4."},{"id":"U4-33","number":33,"level":"Medium","question":"Pemetaan dari A = {1, 2, 3} ke B = {2, 4, 6, 8} dengan aturan “dua kali dari”. Kodomain pemetaan tersebut adalah ...","options":["{2, 4, 6, 8}","{2, 4, 6}","{1, 2, 3}","{8}"],"answer":0,"explanation":"Kodomain adalah seluruh anggota himpunan B = {2, 4, 6, 8}. Daerah hasil (range) hanya {2, 4, 6}."},{"id":"U4-34","number":34,"level":"Medium","question":"Tarif parkir motor dinyatakan dengan f(t) = 2.000t + 1.000, dengan t lama parkir (jam). Biaya parkir selama 4 jam adalah ...","options":["Rp9.000","Rp8.000","Rp12.000","Rp7.000"],"answer":0,"explanation":"f(4) = 2.000(4) + 1.000 = 8.000 + 1.000 = Rp9.000."},{"id":"U4-35","number":35,"level":"Medium","question":"Jika f(x)=6x+7, nilai x ketika f(x)=-17 adalah ...","options":["-4","-6","-17","-2"],"answer":0,"explanation":"6x+7=-17; 6x=-24; x=-4."},{"id":"U4-36","number":36,"level":"Hard","question":"Jika f(x)=2x+6, nilai f(-2) adalah ...","options":["0","2","-10","4"],"answer":1,"explanation":"f(-2)=2(-2)+6=2."},{"id":"U4-37","number":37,"level":"Hard","question":"Jika f(x)=5x+5 dan domain { -1, 0, 1 }, range-nya adalah ...","options":["{-10, -5, 0}","{0, 5, 10}","{1, 6, 11}","{-1, 0, 1}"],"answer":1,"explanation":"Hitung tiap nilai: 0, 5, dan 10."},{"id":"U4-38","number":38,"level":"Hard","question":"Diketahui f(x) = 3x − 5. Jika f(a) = 10, nilai a adalah ...","options":["5","25","15","3"],"answer":0,"explanation":"3a − 5 = 10 → 3a = 15 → a = 5."},{"id":"U4-39","number":39,"level":"Hard","question":"Manakah relasi berikut yang BUKAN fungsi dari domain {1, 2, 3}?","options":["{(1,5), (2,5), (3,5)}","{(1,4), (2,5), (3,6)}","{(1,2), (2,3), (2,4), (3,5)}","{(1,3), (2,1), (3,2)}"],"answer":2,"explanation":"Anggota domain 2 dipasangkan ke 3 dan 4 (dua pasangan), jadi bukan fungsi. Relasi {(1,5), (2,5), (3,5)} tetap fungsi walaupun hasilnya sama."},{"id":"U4-40","number":40,"level":"Hard","question":"Jika f(x)=4x-2, nilai x ketika f(x)=-22 adalah ...","options":["-7","-3","-22","-5"],"answer":3,"explanation":"4x-2=-22; 4x=-20; x=-5."},{"id":"U4-41","number":41,"level":"Hard","question":"Jika f(x)=2x-6, nilai f(0) adalah ...","options":["-8","6","-6","-4"],"answer":2,"explanation":"f(0)=2(0)-6=-6."},{"id":"U4-42","number":42,"level":"Hard","question":"Jika f(x)=6x+6 dan domain { -3, -2, -1 }, range-nya adalah ...","options":["{-24, -18, -12}","{-11, -5, 1}","{-12, -6, 0}","{-3, -2, -1}"],"answer":2,"explanation":"Hitung tiap nilai: -12, -6, dan 0."},{"id":"U4-43","number":43,"level":"Hard","question":"Fungsi f(x) = ax + b memiliki nilai f(1) = 5 dan f(3) = 11. Rumus fungsi tersebut adalah ...","options":["f(x) = 3x + 2","f(x) = 2x + 3","f(x) = 3x − 2","f(x) = 6x − 1"],"answer":0,"explanation":"f(3) − f(1) = 2a = 6 → a = 3. Lalu 3(1) + b = 5 → b = 2."},{"id":"U4-44","number":44,"level":"Hard","question":"Apakah relasi {(1,7), (2,8), (3,9)} merupakan fungsi dari domain {1, 2, 3}?","options":["Tidak, karena ada anggota domain tanpa pasangan","Ya, karena setiap anggota domain punya tepat satu pasangan","Tidak, karena kodomain harus sama dengan domain","Tidak, karena hasil pasangan harus berbeda"],"answer":1,"explanation":"Setiap anggota domain 1, 2, dan 3 muncul tepat satu kali sebagai komponen pertama; jadi relasi tersebut fungsi."},{"id":"U4-45","number":45,"level":"Hard","question":"Jika f(x)=4x-1, nilai x ketika f(x)=-5 adalah ...","options":["1","-1","-5","-3"],"answer":1,"explanation":"4x-1=-5; 4x=-4; x=-1."},{"id":"U4-46","number":46,"level":"Hard","question":"Jika f(x)=3x+7, nilai f(2) adalah ...","options":["13","16","10","-1"],"answer":0,"explanation":"f(2)=3(2)+7=13."},{"id":"U4-47","number":47,"level":"Hard","question":"Jika f(x)=2x+6 dan domain { -2, -1, 0 }, range-nya adalah ...","options":["{-10, -8, -6}","{3, 5, 7}","{2, 4, 6}","{-2, -1, 0}"],"answer":2,"explanation":"Hitung tiap nilai: 2, 4, dan 6."},{"id":"U4-48","number":48,"level":"Hard","question":"Keuntungan penjual pulsa dirumuskan U(n) = 1.500n − 6.000, dengan n banyak transaksi. Agar untung Rp15.000, banyak transaksi yang diperlukan adalah ...","options":["14","10","9","4"],"answer":0,"explanation":"1.500n − 6.000 = 15.000 → 1.500n = 21.000 → n = 14."},{"id":"U4-49","number":49,"level":"Hard","question":"Jika A = {1, 2, 3} dan B = {p, q, r}, banyak korespondensi satu-satu yang mungkin dari A ke B adalah ...","options":["6","9","27","3"],"answer":0,"explanation":"Banyak korespondensi satu-satu = n! = 3! = 3 × 2 × 1 = 6."},{"id":"U4-50","number":50,"level":"Hard","question":"Jika f(x)=4x-5, nilai x ketika f(x)=3 adalah ...","options":["2","4","3","0"],"answer":0,"explanation":"4x-5=3; 4x=8; x=2."}]},{"id":5,"title":"COORDINATE KINGDOM","subtitle":"Koordinat Kartesius dan Persamaan Garis Lurus","objectives":"Menentukan posisi titik, gradien, dan persamaan garis lurus.","summary":"Menentukan posisi titik, gradien, dan persamaan garis lurus.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U5-01","number":1,"level":"Easy","question":"Koordinat titik P adalah (-3, -6). Absis titik P adalah ...","options":["-2","-6","-3","-7"],"answer":2,"explanation":"Absis adalah koordinat pertama, yaitu -3."},{"id":"U5-02","number":2,"level":"Easy","question":"Gradien garis y=−x-1 adalah ...","options":["-1","0","9","1"],"answer":0,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu -1."},{"id":"U5-03","number":3,"level":"Easy","question":"Garis y=2x+3 melalui titik dengan absis -1. Ordinat titik tersebut adalah ...","options":["-5","3","1","-1"],"answer":2,"explanation":"Substitusi x=-1: y=2(-1)+3=1."},{"id":"U5-04","number":4,"level":"Easy","question":"Gradien garis melalui titik (-3,-7) dan (2,8) adalah ...","options":["-3","5","4","3"],"answer":3,"explanation":"m=(8−(−7))/(2−(−3))=3."},{"id":"U5-05","number":5,"level":"Easy","question":"Titik (-2, -5) berada pada kuadran ...","options":["I","III","II","IV"],"answer":1,"explanation":"Tanda koordinat (-2,-5) menentukan kuadran; x dan y negatif."},{"id":"U5-06","number":6,"level":"Easy","question":"Koordinat titik P adalah (2, 6). Absis titik P adalah ...","options":["5","3","6","2"],"answer":3,"explanation":"Absis adalah koordinat pertama, yaitu 2."},{"id":"U5-07","number":7,"level":"Easy","question":"Gradien garis y=-3x+3 adalah ...","options":["-2","3","7","-3"],"answer":3,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu -3."},{"id":"U5-08","number":8,"level":"Easy","question":"Garis y=3x-3 melalui titik dengan absis 1. Ordinat titik tersebut adalah ...","options":["0","6","2","-2"],"answer":0,"explanation":"Substitusi x=1: y=3(1)-3=0."},{"id":"U5-09","number":9,"level":"Easy","question":"Gradien garis melalui titik (-4,12) dan (-3,9) adalah ...","options":["-2","3","-3","-1"],"answer":2,"explanation":"m=(9−12)/(-3−(−4))=-3."},{"id":"U5-10","number":10,"level":"Easy","question":"Titik (-1, 6) berada pada kuadran ...","options":["I","III","IV","II"],"answer":3,"explanation":"Tanda koordinat (-1,6) menentukan kuadran; x dan y berbeda tanda."},{"id":"U5-11","number":11,"level":"Easy","question":"Koordinat titik P adalah (-3, 1). Absis titik P adalah ...","options":["0","-3","-2","1"],"answer":1,"explanation":"Absis adalah koordinat pertama, yaitu -3."},{"id":"U5-12","number":12,"level":"Easy","question":"Gradien garis y=x-2 adalah ...","options":["1","-2","-1","2"],"answer":0,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu 1."},{"id":"U5-13","number":13,"level":"Easy","question":"Garis y=x-4 melalui titik dengan absis -7. Ordinat titik tersebut adalah ...","options":["-3","-13","-11","-9"],"answer":2,"explanation":"Substitusi x=-7: y=1(-7)-4=-11."},{"id":"U5-14","number":14,"level":"Easy","question":"Gradien garis melalui titik (0,-4) dan (3,2) adalah ...","options":["4","2","-2","3"],"answer":1,"explanation":"m=(2−(−4))/(3−0)=2."},{"id":"U5-15","number":15,"level":"Easy","question":"Titik (1, -3) berada pada kuadran ...","options":["II","IV","I","III"],"answer":1,"explanation":"Tanda koordinat (1,-3) menentukan kuadran; x dan y berbeda tanda."},{"id":"U5-16","number":16,"level":"Medium","question":"Koordinat titik P adalah (5, -8). Absis titik P adalah ...","options":["-9","6","-8","5"],"answer":3,"explanation":"Absis adalah koordinat pertama, yaitu 5."},{"id":"U5-17","number":17,"level":"Medium","question":"Gradien garis y=-3x+6 adalah ...","options":["-2","3","6","-3"],"answer":3,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu -3."},{"id":"U5-18","number":18,"level":"Medium","question":"Garis y=x-6 melalui titik dengan absis -4. Ordinat titik tersebut adalah ...","options":["-12","2","-8","-10"],"answer":3,"explanation":"Substitusi x=-4: y=1(-4)-6=-10."},{"id":"U5-19","number":19,"level":"Medium","question":"Gradien garis melalui titik (-2,-2) dan (0,-6) adalah ...","options":["-1","2","0","-2"],"answer":3,"explanation":"m=(-6−(−2))/(0−(−2))=-2."},{"id":"U5-20","number":20,"level":"Medium","question":"Titik (-3, -7) berada pada kuadran ...","options":["II","I","III","IV"],"answer":2,"explanation":"Tanda koordinat (-3,-7) menentukan kuadran; x dan y negatif."},{"id":"U5-21","number":21,"level":"Medium","question":"Koordinat titik P adalah (8, 2). Absis titik P adalah ...","options":["1","2","9","8"],"answer":3,"explanation":"Absis adalah koordinat pertama, yaitu 8."},{"id":"U5-22","number":22,"level":"Medium","question":"Gradien garis y=−x+1 adalah ...","options":["0","-1","9","1"],"answer":1,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu -1."},{"id":"U5-23","number":23,"level":"Medium","question":"Garis y=-2x-2 melalui titik dengan absis 1. Ordinat titik tersebut adalah ...","options":["0","-6","-2","-4"],"answer":3,"explanation":"Substitusi x=1: y=-2(1)-2=-4."},{"id":"U5-24","number":24,"level":"Medium","question":"Gradien garis melalui titik (1,-1) dan (3,1) adalah ...","options":["1","-1","2","3"],"answer":0,"explanation":"m=(1−(−1))/(3−1)=1."},{"id":"U5-25","number":25,"level":"Medium","question":"Titik (6, 3) berada pada kuadran ...","options":["III","I","II","IV"],"answer":1,"explanation":"Tanda koordinat (6,3) menentukan kuadran; x dan y positif."},{"id":"U5-26","number":26,"level":"Medium","question":"Koordinat titik P adalah (-5, 7). Absis titik P adalah ...","options":["-5","-4","7","6"],"answer":0,"explanation":"Absis adalah koordinat pertama, yaitu -5."},{"id":"U5-27","number":27,"level":"Medium","question":"Gradien garis y=x-3 adalah ...","options":["-1","1","2","-3"],"answer":1,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu 1."},{"id":"U5-28","number":28,"level":"Medium","question":"Garis y=-2x+3 melalui titik dengan absis 4. Ordinat titik tersebut adalah ...","options":["-3","-5","-11","-7"],"answer":1,"explanation":"Substitusi x=4: y=-2(4)+3=-5."},{"id":"U5-29","number":29,"level":"Medium","question":"Gradien garis melalui titik (3,8) dan (6,17) adalah ...","options":["5","3","4","-3"],"answer":1,"explanation":"m=(17−8)/(6−3)=3."},{"id":"U5-30","number":30,"level":"Medium","question":"Titik (6, 2) berada pada kuadran ...","options":["III","II","I","IV"],"answer":2,"explanation":"Tanda koordinat (6,2) menentukan kuadran; x dan y positif."},{"id":"U5-31","number":31,"level":"Medium","question":"Koordinat titik P adalah (6, 3). Absis titik P adalah ...","options":["7","6","3","2"],"answer":1,"explanation":"Absis adalah koordinat pertama, yaitu 6."},{"id":"U5-32","number":32,"level":"Medium","question":"Gradien garis y=2x+4 adalah ...","options":["-2","4","2","3"],"answer":2,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu 2."},{"id":"U5-33","number":33,"level":"Medium","question":"Garis y=x-6 melalui titik dengan absis 8. Ordinat titik tersebut adalah ...","options":["2","0","4","14"],"answer":0,"explanation":"Substitusi x=8: y=1(8)-6=2."},{"id":"U5-34","number":34,"level":"Medium","question":"Gradien garis melalui titik (1,6) dan (6,21) adalah ...","options":["5","4","3","-3"],"answer":2,"explanation":"m=(21−6)/(6−1)=3."},{"id":"U5-35","number":35,"level":"Medium","question":"Titik (8, -2) berada pada kuadran ...","options":["I","II","III","IV"],"answer":3,"explanation":"Tanda koordinat (8,-2) menentukan kuadran; x dan y berbeda tanda."},{"id":"U5-36","number":36,"level":"Hard","question":"Koordinat titik P adalah (-8, -3). Absis titik P adalah ...","options":["-7","-3","-8","-4"],"answer":2,"explanation":"Absis adalah koordinat pertama, yaitu -8."},{"id":"U5-37","number":37,"level":"Hard","question":"Gradien garis y=x+1 adalah ...","options":["1","-1","11","2"],"answer":0,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu 1."},{"id":"U5-38","number":38,"level":"Hard","question":"Garis y=-2x-6 melalui titik dengan absis 5. Ordinat titik tersebut adalah ...","options":["-16","-4","-14","-18"],"answer":0,"explanation":"Substitusi x=5: y=-2(5)-6=-16."},{"id":"U5-39","number":39,"level":"Hard","question":"Gradien garis melalui titik (-4,-9) dan (-1,-6) adalah ...","options":["-1","3","1","2"],"answer":2,"explanation":"m=(-6−(−9))/(-1−(−4))=1."},{"id":"U5-40","number":40,"level":"Hard","question":"Titik (-4, -4) berada pada kuadran ...","options":["III","IV","I","II"],"answer":0,"explanation":"Tanda koordinat (-4,-4) menentukan kuadran; x dan y negatif."},{"id":"U5-41","number":41,"level":"Hard","question":"Koordinat titik P adalah (6, -5). Absis titik P adalah ...","options":["-5","7","-6","6"],"answer":3,"explanation":"Absis adalah koordinat pertama, yaitu 6."},{"id":"U5-42","number":42,"level":"Hard","question":"Gradien garis y=2x-4 adalah ...","options":["-2","3","-4","2"],"answer":3,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu 2."},{"id":"U5-43","number":43,"level":"Hard","question":"Garis y=-2x+3 melalui titik dengan absis -3. Ordinat titik tersebut adalah ...","options":["9","3","11","7"],"answer":0,"explanation":"Substitusi x=-3: y=-2(-3)+3=9."},{"id":"U5-44","number":44,"level":"Hard","question":"Gradien garis melalui titik (-3,4) dan (0,-5) adalah ...","options":["-3","-2","3","-1"],"answer":0,"explanation":"m=(-5−4)/(0−(−3))=-3."},{"id":"U5-45","number":45,"level":"Hard","question":"Titik (-1, -3) berada pada kuadran ...","options":["IV","I","II","III"],"answer":3,"explanation":"Tanda koordinat (-1,-3) menentukan kuadran; x dan y negatif."},{"id":"U5-46","number":46,"level":"Hard","question":"Koordinat titik P adalah (-4, 8). Absis titik P adalah ...","options":["-3","-4","7","8"],"answer":1,"explanation":"Absis adalah koordinat pertama, yaitu -4."},{"id":"U5-47","number":47,"level":"Hard","question":"Gradien garis y=x+6 adalah ...","options":["-1","6","2","1"],"answer":3,"explanation":"Pada bentuk y=mx+c, gradien adalah koefisien x, yaitu 1."},{"id":"U5-48","number":48,"level":"Hard","question":"Garis y=3x+1 melalui titik dengan absis 6. Ordinat titik tersebut adalah ...","options":["29","19","17","21"],"answer":1,"explanation":"Substitusi x=6: y=3(6)+1=19."},{"id":"U5-49","number":49,"level":"Hard","question":"Gradien garis melalui titik (1,2) dan (5,-10) adalah ...","options":["-2","-1","3","-3"],"answer":3,"explanation":"m=(-10−2)/(5−1)=-3."},{"id":"U5-50","number":50,"level":"Hard","question":"Titik (7, 5) berada pada kuadran ...","options":["III","II","I","IV"],"answer":2,"explanation":"Tanda koordinat (7,5) menentukan kuadran; x dan y positif."}]},{"id":6,"title":"SPLDV CITADEL","subtitle":"Sistem Persamaan Linear Dua Variabel","objectives":"Menyelesaikan SPLDV dengan substitusi, eliminasi, dan masalah kontekstual.","summary":"Menyelesaikan SPLDV dengan substitusi, eliminasi, dan masalah kontekstual.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U6-01","number":1,"level":"Easy","question":"Nilai x yang memenuhi sistem persamaan 6x + 4y = 28 dan x − y = −2 adalah ...","options":["2","3","1","4"],"answer":0,"explanation":"Dari x − y = −2 diperoleh y = x + 2. Substitusi: 6x + 4(x + 2) = 28 → 10x = 20 → x = 2 (dan y = 4)."},{"id":"U6-02","number":2,"level":"Easy","question":"Jika x=6 dan y=7, nilai 9x + 8y adalah ...","options":["110","111","102","119"],"answer":0,"explanation":"9(6)+8(7)=54+56=110."},{"id":"U6-03","number":3,"level":"Easy","question":"2 buku dan 1 pensil berharga Rp19.000. Jika harga buku Rp8.000. harga pensil adalah ...","options":["Rp3.000","Rp5.000","Rp4.000","Rp8.000"],"answer":0,"explanation":"Harga pensil=total−2×harga buku=Rp3.000."},{"id":"U6-04","number":4,"level":"Easy","question":"Jumlah dua bilangan x dan y adalah 8. Jika 7x + 4y = 47, pasangan yang memenuhi adalah ...","options":["(6, 2)","(5, 4)","(3, 5)","(5, 3)"],"answer":3,"explanation":"Pasangan (5,3) memberi jumlah 8 dan 7x+4y=47."},{"id":"U6-05","number":5,"level":"Easy","question":"Setelah nilai x diperoleh dari eliminasi, langkah berikutnya untuk mencari y adalah ...","options":["jumlah koefisien kedua variabel","substitusikan nilai x ke salah satu persamaan","gradien salah satu garis","titik asal selalu (0,0)"],"answer":1,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-06","number":6,"level":"Easy","question":"Nilai x yang memenuhi sistem persamaan 2x + 9y = 71 dan x − y = −3 adalah ...","options":["3","5","7","4"],"answer":3,"explanation":"Dari x − y = −3 diperoleh y = x + 3. Substitusi: 2x + 9(x + 3) = 71 → 11x = 44 → x = 4 (dan y = 7)."},{"id":"U6-07","number":7,"level":"Easy","question":"Jika x=3 dan y=3, nilai 4x + 6y adalah ...","options":["34","31","24","30"],"answer":3,"explanation":"4(3)+6(3)=12+18=30."},{"id":"U6-08","number":8,"level":"Easy","question":"2 buku dan 1 pensil berharga Rp9.000. Jika harga buku Rp3.000. harga pensil adalah ...","options":["Rp4.000","Rp3.000","Rp5.000","Rp6.000"],"answer":1,"explanation":"Harga pensil=total−2×harga buku=Rp3.000."},{"id":"U6-09","number":9,"level":"Easy","question":"Jumlah dua bilangan x dan y adalah 13. Jika 7x + 3y = 71, pasangan yang memenuhi adalah ...","options":["(8, 6)","(8, 5)","(5, 8)","(9, 4)"],"answer":1,"explanation":"Pasangan (8,5) memberi jumlah 13 dan 7x+3y=71."},{"id":"U6-10","number":10,"level":"Easy","question":"Metode substitusi menyelesaikan SPLDV dengan cara ...","options":["menyatakan satu variabel dalam variabel lain lalu menggantikannya","titik asal selalu (0,0)","jumlah koefisien kedua variabel","gradien salah satu garis"],"answer":0,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-11","number":11,"level":"Easy","question":"Nilai x yang memenuhi sistem persamaan 9x + 4y = 58 dan x − y = 5 adalah ...","options":["5","7","1","6"],"answer":3,"explanation":"Dari x − y = 5 diperoleh y = x − 5. Substitusi: 9x + 4(x − 5) = 58 → 13x = 78 → x = 6 (dan y = 1)."},{"id":"U6-12","number":12,"level":"Easy","question":"Jika x=4 dan y=7, nilai 2x + 6y adalah ...","options":["44","50","52","51"],"answer":1,"explanation":"2(4)+6(7)=8+42=50."},{"id":"U6-13","number":13,"level":"Easy","question":"2 buku dan 1 pensil berharga Rp12.000. Jika harga buku Rp3.000. harga pensil adalah ...","options":["Rp3.000","Rp6.000","Rp8.000","Rp7.000"],"answer":1,"explanation":"Harga pensil=total−2×harga buku=Rp6.000."},{"id":"U6-14","number":14,"level":"Easy","question":"Jumlah dua bilangan x dan y adalah 14. Jika 8x + 2y = 76, pasangan yang memenuhi adalah ...","options":["(9, 5)","(6, 8)","(8, 7)","(8, 6)"],"answer":3,"explanation":"Pasangan (8,6) memberi jumlah 14 dan 8x+2y=76."},{"id":"U6-15","number":15,"level":"Easy","question":"Jika dua garis pada grafik SPLDV berpotongan di satu titik, sistem memiliki ...","options":["jumlah koefisien kedua variabel","tepat satu solusi","gradien salah satu garis","titik asal selalu (0,0)"],"answer":1,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-16","number":16,"level":"Medium","question":"Nilai x yang memenuhi sistem persamaan 5x + 8y = 84 dan x − y = −4 adalah ...","options":["3","4","5","8"],"answer":1,"explanation":"Dari x − y = −4 diperoleh y = x + 4. Substitusi: 5x + 8(x + 4) = 84 → 13x = 52 → x = 4 (dan y = 8)."},{"id":"U6-17","number":17,"level":"Medium","question":"Jika x=2 dan y=7, nilai 3x + 9y adalah ...","options":["72","70","69","60"],"answer":2,"explanation":"3(2)+9(7)=6+63=69."},{"id":"U6-18","number":18,"level":"Medium","question":"2 buku dan 1 pensil berharga Rp16.000. Jika harga buku Rp7.000. harga pensil adalah ...","options":["Rp2.000","Rp4.000","Rp7.000","Rp3.000"],"answer":0,"explanation":"Harga pensil=total−2×harga buku=Rp2.000."},{"id":"U6-19","number":19,"level":"Medium","question":"Jumlah dua bilangan x dan y adalah 12. Jika 3x + 4y = 43, pasangan yang memenuhi adalah ...","options":["(7, 5)","(5, 7)","(5, 8)","(6, 6)"],"answer":1,"explanation":"Pasangan (5,7) memberi jumlah 12 dan 3x+4y=43."},{"id":"U6-20","number":20,"level":"Medium","question":"Jika dua garis pada grafik SPLDV sejajar dan berbeda, sistem memiliki ...","options":["titik asal selalu (0,0)","gradien salah satu garis","tidak ada solusi","jumlah koefisien kedua variabel"],"answer":2,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-21","number":21,"level":"Medium","question":"Nilai x yang memenuhi sistem persamaan 9x + 5y = 41 dan x − y = 3 adalah ...","options":["3","5","1","4"],"answer":3,"explanation":"Dari x − y = 3 diperoleh y = x − 3. Substitusi: 9x + 5(x − 3) = 41 → 14x = 56 → x = 4 (dan y = 1)."},{"id":"U6-22","number":22,"level":"Medium","question":"Jika x=2 dan y=8, nilai 6x + 2y adalah ...","options":["28","34","26","29"],"answer":0,"explanation":"6(2)+2(8)=12+16=28."},{"id":"U6-23","number":23,"level":"Medium","question":"Harga 2 kg apel dan 1 kg jeruk Rp50.000, sedangkan harga 1 kg apel dan 1 kg jeruk Rp32.000. Harga 1 kg apel adalah ...","options":["Rp18.000","Rp14.000","Rp16.000","Rp25.000"],"answer":0,"explanation":"Eliminasi: (2a + j) − (a + j) = 50.000 − 32.000 → a = Rp18.000 (dan j = Rp14.000)."},{"id":"U6-24","number":24,"level":"Medium","question":"Jumlah dua bilangan x dan y adalah 2. Jika 4x + 8y = 12, pasangan yang memenuhi adalah ...","options":["(1, 1)","(0, 2)","(1, 2)","(2, 0)"],"answer":0,"explanation":"Pasangan (1,1) memberi jumlah 2 dan 4x+8y=12."},{"id":"U6-25","number":25,"level":"Medium","question":"Jika dua persamaan menggambarkan garis yang sama, sistem memiliki ...","options":["jumlah koefisien kedua variabel","titik asal selalu (0,0)","tak terhingga banyak solusi","gradien salah satu garis"],"answer":2,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-26","number":26,"level":"Medium","question":"Nilai x yang memenuhi sistem persamaan 8x + 5y = 28 dan x − y = −3 adalah ...","options":["1","0","4","2"],"answer":0,"explanation":"Dari x − y = −3 diperoleh y = x + 3. Substitusi: 8x + 5(x + 3) = 28 → 13x = 13 → x = 1 (dan y = 4)."},{"id":"U6-27","number":27,"level":"Medium","question":"Jika x=1 dan y=3, nilai 8x + 9y adalah ...","options":["35","36","26","43"],"answer":0,"explanation":"8(1)+9(3)=8+27=35."},{"id":"U6-28","number":28,"level":"Medium","question":"2 buku dan 1 pensil berharga Rp8.000. Jika harga buku Rp3.000. harga pensil adalah ...","options":["Rp3.000","Rp5.000","Rp2.000","Rp4.000"],"answer":2,"explanation":"Harga pensil=total−2×harga buku=Rp2.000."},{"id":"U6-29","number":29,"level":"Medium","question":"Jumlah dua bilangan x dan y adalah 8. Jika 9x + 6y = 51, pasangan yang memenuhi adalah ...","options":["(1, 7)","(2, 6)","(7, 1)","(1, 8)"],"answer":0,"explanation":"Pasangan (1,7) memberi jumlah 8 dan 9x+6y=51."},{"id":"U6-30","number":30,"level":"Medium","question":"Pasangan penyelesaian SPLDV harus memenuhi ...","options":["jumlah koefisien kedua variabel","gradien salah satu garis","kedua persamaan secara bersamaan","titik asal selalu (0,0)"],"answer":2,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-31","number":31,"level":"Medium","question":"Nilai x yang memenuhi sistem persamaan 2x + 6y = 18 dan x − y = 5 adalah ...","options":["1","5","6","7"],"answer":2,"explanation":"Dari x − y = 5 diperoleh y = x − 5. Substitusi: 2x + 6(x − 5) = 18 → 8x = 48 → x = 6 (dan y = 1)."},{"id":"U6-32","number":32,"level":"Medium","question":"Jika x=7 dan y=7, nilai 4x + 7y adalah ...","options":["78","81","77","70"],"answer":2,"explanation":"4(7)+7(7)=28+49=77."},{"id":"U6-33","number":33,"level":"Medium","question":"2 buku dan 1 pensil berharga Rp18.000. Jika harga buku Rp7.000. harga pensil adalah ...","options":["Rp5.000","Rp6.000","Rp7.000","Rp4.000"],"answer":3,"explanation":"Harga pensil=total−2×harga buku=Rp4.000."},{"id":"U6-34","number":34,"level":"Medium","question":"Jumlah dua bilangan x dan y adalah 10. Jika 4x + 8y = 52, pasangan yang memenuhi adalah ...","options":["(8, 2)","(3, 7)","(7, 3)","(7, 4)"],"answer":2,"explanation":"Pasangan (7,3) memberi jumlah 10 dan 4x+8y=52."},{"id":"U6-35","number":35,"level":"Medium","question":"Dalam konteks harga dua barang, variabel x dan y biasanya menyatakan ...","options":["jumlah koefisien kedua variabel","gradien salah satu garis","harga masing-masing barang","titik asal selalu (0,0)"],"answer":2,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-36","number":36,"level":"Hard","question":"Nilai x yang memenuhi sistem persamaan 7x + 9y = 73 dan x − y = −1 adalah ...","options":["5","4","3","14"],"answer":1,"explanation":"Dari x − y = −1 diperoleh y = x + 1. Substitusi: 7x + 9(x + 1) = 73 → 16x = 64 → x = 4 (dan y = 5)."},{"id":"U6-37","number":37,"level":"Hard","question":"Jika x=4 dan y=7, nilai 8x + 6y adalah ...","options":["68","75","82","74"],"answer":3,"explanation":"8(4)+6(7)=32+42=74."},{"id":"U6-38","number":38,"level":"Hard","question":"2 buku dan 1 pensil berharga Rp13.000. Jika harga buku Rp5.000. harga pensil adalah ...","options":["Rp8.000","Rp4.000","Rp3.000","Rp5.000"],"answer":2,"explanation":"Harga pensil=total−2×harga buku=Rp3.000."},{"id":"U6-39","number":39,"level":"Hard","question":"Jumlah dua bilangan x dan y adalah 12. Jika 6x + 8y = 80, pasangan yang memenuhi adalah ...","options":["(9, 3)","(4, 8)","(8, 4)","(8, 5)"],"answer":2,"explanation":"Pasangan (8,4) memberi jumlah 12 dan 6x+8y=80."},{"id":"U6-40","number":40,"level":"Hard","question":"Mengapa hasil SPLDV perlu diperiksa kembali?","options":["titik asal selalu (0,0)","untuk memastikan pasangan memenuhi kedua persamaan","jumlah koefisien kedua variabel","gradien salah satu garis"],"answer":1,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-41","number":41,"level":"Hard","question":"Nilai x yang memenuhi sistem persamaan 2x + 5y = 17 dan x − y = −2 adalah ...","options":["3","2","1","0"],"answer":2,"explanation":"Dari x − y = −2 diperoleh y = x + 2. Substitusi: 2x + 5(x + 2) = 17 → 7x = 7 → x = 1 (dan y = 3)."},{"id":"U6-42","number":42,"level":"Hard","question":"Jika x=8 dan y=5, nilai 8x + 2y adalah ...","options":["75","72","82","74"],"answer":3,"explanation":"8(8)+2(5)=64+10=74."},{"id":"U6-43","number":43,"level":"Hard","question":"Di tempat parkir ada 30 kendaraan berupa motor (roda 2) dan mobil (roda 4). Jumlah roda seluruhnya 86. Banyak mobil adalah ...","options":["13","17","15","11"],"answer":0,"explanation":"m + c = 30 dan 2m + 4c = 86. Kalikan persamaan pertama dengan 2: 2m + 2c = 60. Kurangkan: 2c = 26 → c = 13 mobil (motor 17)."},{"id":"U6-44","number":44,"level":"Hard","question":"Jumlah dua bilangan x dan y adalah 9. Jika 8x + 6y = 66, pasangan yang memenuhi adalah ...","options":["(6, 4)","(3, 6)","(7, 2)","(6, 3)"],"answer":3,"explanation":"Pasangan (6,3) memberi jumlah 9 dan 8x+6y=66."},{"id":"U6-45","number":45,"level":"Hard","question":"Pada grafik SPLDV, koordinat titik potong menyatakan ...","options":["pasangan penyelesaian sistem","gradien salah satu garis","titik asal selalu (0,0)","jumlah koefisien kedua variabel"],"answer":0,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."},{"id":"U6-46","number":46,"level":"Hard","question":"Nilai x yang memenuhi sistem persamaan 6x + 9y = 57 dan x − y = 2 adalah ...","options":["4","6","5","3"],"answer":2,"explanation":"Dari x − y = 2 diperoleh y = x − 2. Substitusi: 6x + 9(x − 2) = 57 → 15x = 75 → x = 5 (dan y = 3)."},{"id":"U6-47","number":47,"level":"Hard","question":"Jika x=1 dan y=3, nilai 6x + 8y adalah ...","options":["31","36","30","22"],"answer":2,"explanation":"6(1)+8(3)=6+24=30."},{"id":"U6-48","number":48,"level":"Hard","question":"Penyelesaian sistem 2x + 3y = 12 dan 3x − y = 7 adalah ...","options":["(3, 2)","(2, 3)","(4, 5)","(3, −2)"],"answer":0,"explanation":"Dari 3x − y = 7 → y = 3x − 7. Substitusi: 2x + 3(3x − 7) = 12 → 11x = 33 → x = 3, y = 2."},{"id":"U6-49","number":49,"level":"Hard","question":"Jumlah dua bilangan x dan y adalah 6. Jika 3x + 2y = 13, pasangan yang memenuhi adalah ...","options":["(2, 4)","(1, 6)","(1, 5)","(5, 1)"],"answer":2,"explanation":"Pasangan (1,5) memberi jumlah 6 dan 3x+2y=13."},{"id":"U6-50","number":50,"level":"Hard","question":"Pada metode eliminasi, koefisien x pada kedua persamaan dibuat berlawanan agar ...","options":["variabel x dapat dihilangkan","jumlah koefisien kedua variabel","gradien salah satu garis","titik asal selalu (0,0)"],"answer":0,"explanation":"Konsep SPLDV ditentukan dari hubungan kedua persamaan dan pasangan yang memenuhi keduanya."}]},{"id":7,"title":"STATISTICS ARENA","subtitle":"Statistika: Penyajian Data dan Ukuran Pemusatan","objectives":"Membaca penyajian data dan menentukan mean, median, modus, serta jangkauan.","summary":"Membaca penyajian data dan menentukan mean, median, modus, serta jangkauan.","examples":"Contoh dan latihan disajikan pada bank soal berikut.","questions":[{"id":"U7-01","number":1,"level":"Easy","question":"Rata-rata data 4, 9, 13, 16, 18 adalah ...","options":["14","13","12","11"],"answer":2,"explanation":"Mean = (4+9+13+16+18)/5 = 12."},{"id":"U7-02","number":2,"level":"Easy","question":"Median dari data 2, 3, 6, 15, 18 adalah ...","options":["6","7","5","2"],"answer":0,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 6."},{"id":"U7-03","number":3,"level":"Easy","question":"Modus dari data 3, 4, 4, 10 adalah ...","options":["3","9","4","10"],"answer":2,"explanation":"4 muncul paling sering, sehingga modusnya 4."},{"id":"U7-04","number":4,"level":"Easy","question":"Jangkauan data 8, 10, 13, 14 adalah ...","options":["6","7","8","14"],"answer":0,"explanation":"Jangkauan = nilai terbesar − terkecil = 14−8=6."},{"id":"U7-05","number":5,"level":"Easy","question":"25% dari 48 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["10","12","36","14"],"answer":1,"explanation":"25/100 × 48 = 12 siswa."},{"id":"U7-06","number":6,"level":"Easy","question":"Rata-rata data 2, 5, 9, 13, 15 adalah ...","options":["10,8","9,8","8,8","7,8"],"answer":2,"explanation":"Mean = (2+5+9+13+15)/5 = 8,8."},{"id":"U7-07","number":7,"level":"Easy","question":"Median dari data 3, 7, 9, 18, 19 adalah ...","options":["10","3","8","9"],"answer":3,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 9."},{"id":"U7-08","number":8,"level":"Easy","question":"Modus dari data 8, 9, 9, 15 adalah ...","options":["8","9","15","14"],"answer":1,"explanation":"9 muncul paling sering, sehingga modusnya 9."},{"id":"U7-09","number":9,"level":"Easy","question":"Jangkauan data 1, 3, 12, 13 adalah ...","options":["22","12","13","1"],"answer":1,"explanation":"Jangkauan = nilai terbesar − terkecil = 13−1=12."},{"id":"U7-10","number":10,"level":"Easy","question":"Banyak buku yang dibaca 5 siswa dalam sebulan: 2, 4, 4, 5, 10. Rata-rata (mean) data tersebut adalah ...","options":["5","4","6","25"],"answer":0,"explanation":"Mean = (2 + 4 + 4 + 5 + 10)/5 = 25/5 = 5."},{"id":"U7-11","number":11,"level":"Easy","question":"Rata-rata data 4, 9, 10, 11, 15 adalah ...","options":["8,8","9,8","10,8","11,8"],"answer":1,"explanation":"Mean = (4+9+10+11+15)/5 = 9,8."},{"id":"U7-12","number":12,"level":"Easy","question":"Median dari data 3, 4, 6, 7, 10 adalah ...","options":["5","3","6","7"],"answer":2,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 6."},{"id":"U7-13","number":13,"level":"Easy","question":"Modus dari data 5, 6, 6, 15 adalah ...","options":["15","5","14","6"],"answer":3,"explanation":"6 muncul paling sering, sehingga modusnya 6."},{"id":"U7-14","number":14,"level":"Easy","question":"Jangkauan data 3, 5, 8, 9 adalah ...","options":["3","7","9","6"],"answer":3,"explanation":"Jangkauan = nilai terbesar − terkecil = 9−3=6."},{"id":"U7-15","number":15,"level":"Easy","question":"Penyajian data yang paling tepat untuk menunjukkan perubahan suhu dari jam ke jam adalah ...","options":["Diagram garis","Diagram lingkaran","Piktogram","Diagram batang bertumpuk"],"answer":0,"explanation":"Diagram garis cocok untuk data yang berubah terhadap waktu karena memperlihatkan naik-turunnya nilai."},{"id":"U7-16","number":16,"level":"Medium","question":"Rata-rata data 2, 5, 9, 14, 15 adalah ...","options":["9","10","8","11"],"answer":0,"explanation":"Mean = (2+5+9+14+15)/5 = 9."},{"id":"U7-17","number":17,"level":"Medium","question":"Median dari data 7, 9, 10, 13, 19 adalah ...","options":["7","9","11","10"],"answer":3,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 10."},{"id":"U7-18","number":18,"level":"Medium","question":"Modus dari data 5, 6, 6, 11 adalah ...","options":["5","10","6","11"],"answer":2,"explanation":"6 muncul paling sering, sehingga modusnya 6."},{"id":"U7-19","number":19,"level":"Medium","question":"Jangkauan data 4, 6, 15, 16 adalah ...","options":["13","16","4","12"],"answer":3,"explanation":"Jangkauan = nilai terbesar − terkecil = 16−4=12."},{"id":"U7-20","number":20,"level":"Medium","question":"25% dari 32 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["6","8","10","24"],"answer":1,"explanation":"25/100 × 32 = 8 siswa."},{"id":"U7-21","number":21,"level":"Medium","question":"Rata-rata data 8, 11, 13, 15, 19 adalah ...","options":["14,2","13,2","15,2","12,2"],"answer":1,"explanation":"Mean = (8+11+13+15+19)/5 = 13,2."},{"id":"U7-22","number":22,"level":"Medium","question":"Median dari data 3, 5, 8, 16, 18 adalah ...","options":["7","3","8","9"],"answer":2,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 8."},{"id":"U7-23","number":23,"level":"Medium","question":"Modus dari data 6, 7, 7, 15 adalah ...","options":["15","14","7","6"],"answer":2,"explanation":"7 muncul paling sering, sehingga modusnya 7."},{"id":"U7-24","number":24,"level":"Medium","question":"Jangkauan data 7, 9, 16, 17 adalah ...","options":["17","10","7","11"],"answer":1,"explanation":"Jangkauan = nilai terbesar − terkecil = 17−7=10."},{"id":"U7-25","number":25,"level":"Medium","question":"75% dari 36 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["25","9","29","27"],"answer":3,"explanation":"75/100 × 36 = 27 siswa."},{"id":"U7-26","number":26,"level":"Medium","question":"Rata-rata data 4, 7, 8, 12, 15 adalah ...","options":["8,2","10,2","9,2","11,2"],"answer":2,"explanation":"Mean = (4+7+8+12+15)/5 = 9,2."},{"id":"U7-27","number":27,"level":"Medium","question":"Median dari data 11, 13, 16, 18, 19 adalah ...","options":["16","11","15","17"],"answer":0,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 16."},{"id":"U7-28","number":28,"level":"Medium","question":"Modus dari data 5, 6, 6, 13 adalah ...","options":["13","12","5","6"],"answer":3,"explanation":"6 muncul paling sering, sehingga modusnya 6."},{"id":"U7-29","number":29,"level":"Medium","question":"Jangkauan data 5, 7, 15, 16 adalah ...","options":["16","12","11","5"],"answer":2,"explanation":"Jangkauan = nilai terbesar − terkecil = 16−5=11."},{"id":"U7-30","number":30,"level":"Medium","question":"Pada diagram lingkaran, 30% siswa menyukai voli. Besar sudut juring voli adalah ...","options":["108°","30°","120°","90°"],"answer":0,"explanation":"Sudut = 30/100 × 360° = 108°."},{"id":"U7-31","number":31,"level":"Medium","question":"Rata-rata data 3, 6, 9, 12, 17 adalah ...","options":["8,4","11,4","9,4","10,4"],"answer":2,"explanation":"Mean = (3+6+9+12+17)/5 = 9,4."},{"id":"U7-32","number":32,"level":"Medium","question":"Median dari data 5, 10, 12, 16, 17 adalah ...","options":["12","5","11","13"],"answer":0,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 12."},{"id":"U7-33","number":33,"level":"Medium","question":"Modus dari data 2, 3, 3, 13 adalah ...","options":["2","12","3","13"],"answer":2,"explanation":"3 muncul paling sering, sehingga modusnya 3."},{"id":"U7-34","number":34,"level":"Medium","question":"Jangkauan data 1, 3, 14, 15 adalah ...","options":["15","14","24","1"],"answer":1,"explanation":"Jangkauan = nilai terbesar − terkecil = 15−1=14."},{"id":"U7-35","number":35,"level":"Medium","question":"50% dari 42 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["19","31","21","23"],"answer":2,"explanation":"50/100 × 42 = 21 siswa."},{"id":"U7-36","number":36,"level":"Hard","question":"Rata-rata data 2, 3, 6, 10, 17 adalah ...","options":["9,6","7,6","6,6","8,6"],"answer":1,"explanation":"Mean = (2+3+6+10+17)/5 = 7,6."},{"id":"U7-37","number":37,"level":"Hard","question":"Median dari data 2, 9, 10, 13, 15 adalah ...","options":["2","11","9","10"],"answer":3,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 10."},{"id":"U7-38","number":38,"level":"Hard","question":"Modus dari data 3, 4, 4, 13 adalah ...","options":["3","13","4","12"],"answer":2,"explanation":"4 muncul paling sering, sehingga modusnya 4."},{"id":"U7-39","number":39,"level":"Hard","question":"Jangkauan data 5, 7, 13, 14 adalah ...","options":["10","5","9","14"],"answer":2,"explanation":"Jangkauan = nilai terbesar − terkecil = 14−5=9."},{"id":"U7-40","number":40,"level":"Hard","question":"75% dari 48 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["36","34","12","38"],"answer":0,"explanation":"75/100 × 48 = 36 siswa."},{"id":"U7-41","number":41,"level":"Hard","question":"Rata-rata data 6, 7, 15, 16, 18 adalah ...","options":["13,4","14,4","12,4","11,4"],"answer":2,"explanation":"Mean = (6+7+15+16+18)/5 = 12,4."},{"id":"U7-42","number":42,"level":"Hard","question":"Median dari data 3, 4, 13, 16, 17 adalah ...","options":["13","12","3","14"],"answer":0,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 13."},{"id":"U7-43","number":43,"level":"Hard","question":"Modus dari data 3, 4, 4, 9 adalah ...","options":["8","9","4","3"],"answer":2,"explanation":"4 muncul paling sering, sehingga modusnya 4."},{"id":"U7-44","number":44,"level":"Hard","question":"Jangkauan data 7, 9, 15, 16 adalah ...","options":["9","10","7","16"],"answer":0,"explanation":"Jangkauan = nilai terbesar − terkecil = 16−7=9."},{"id":"U7-45","number":45,"level":"Hard","question":"75% dari 40 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["28","30","32","10"],"answer":1,"explanation":"75/100 × 40 = 30 siswa."},{"id":"U7-46","number":46,"level":"Hard","question":"Rata-rata data 2, 7, 10, 16, 18 adalah ...","options":["9,6","12,6","11,6","10,6"],"answer":3,"explanation":"Mean = (2+7+10+16+18)/5 = 10,6."},{"id":"U7-47","number":47,"level":"Hard","question":"Median dari data 2, 7, 10, 12, 17 adalah ...","options":["10","2","9","11"],"answer":0,"explanation":"Data sudah diurutkan; nilai tengah (data ke-3) adalah 10."},{"id":"U7-48","number":48,"level":"Hard","question":"Modus dari data 7, 8, 8, 14 adalah ...","options":["14","8","13","7"],"answer":1,"explanation":"8 muncul paling sering, sehingga modusnya 8."},{"id":"U7-49","number":49,"level":"Hard","question":"Jangkauan data 8, 10, 17, 18 adalah ...","options":["11","10","8","18"],"answer":1,"explanation":"Jangkauan = nilai terbesar − terkecil = 18−8=10."},{"id":"U7-50","number":50,"level":"Hard","question":"50% dari 60 siswa memilih kegiatan tertentu. Banyak siswa tersebut adalah ...","options":["32","28","30","40"],"answer":2,"explanation":"50/100 × 60 = 30 siswa."}]}];
+
+const WORLDS = [
+  {id:1,name:'Kingdom of Powers',short:'Pangkat & Akar',icon:'👑',color:'#7c3aed',bg:['#3b1d78','#14092e'],
+   monster:{name:'Golem Pangkat',color:'#a78bfa',horn:true,eyes:2},
+   summary:['a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup> dan a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>','(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup>; a<sup>−n</sup> = 1/a<sup>n</sup>; a<sup>0</sup> = 1 (a ≠ 0)','√(a×b) = √a × √b; contoh √18 = √(9×2) = 3√2','Akar sejenis dijumlah: p√a + q√a = (p+q)√a','Notasi ilmiah: a × 10<sup>n</sup> dengan 1 ≤ a < 10']},
+  {id:2,name:'Pythagoras Mountain',short:'Teorema Pythagoras',icon:'⛰️',color:'#0ea5e9',bg:['#0c4a6e','#061a2b'],
+   monster:{name:'Troll Siku-Siku',color:'#38bdf8',horn:false,eyes:2},
+   summary:['Pada segitiga siku-siku: c² = a² + b² (c = sisi miring/hipotenusa)','Sisi siku-siku: a = √(c² − b²)','Tripel Pythagoras: (3,4,5), (5,12,13), (8,15,17), (7,24,25), (20,21,29)','Uji siku-siku: jika a² + b² = c² maka siku-siku; jika tidak sama, bukan']},
+  {id:3,name:'Algebra Castle',short:'PLSV & PtLSV',icon:'🏰',color:'#f59e0b',bg:['#78350f','#2a1205'],
+   monster:{name:'Ksatria Variabel',color:'#fbbf24',horn:true,eyes:2},
+   summary:['Kedua ruas boleh ditambah, dikurang, dikali, atau dibagi bilangan yang sama (≠ 0)','Contoh: 5x − 7 = 13 → 5x = 20 → x = 4','Pertidaksamaan: jika dikali/dibagi bilangan NEGATIF, tanda berbalik','Soal cerita: misalkan yang ditanya dengan x, susun persamaan, selesaikan, periksa']},
+  {id:4,name:'Function Forest',short:'Relasi & Fungsi',icon:'🌲',color:'#22c55e',bg:['#14532d','#052012'],
+   monster:{name:'Ent Fungsi',color:'#4ade80',horn:false,eyes:2},
+   summary:['Fungsi: setiap anggota domain dipasangkan dengan TEPAT SATU anggota kodomain','Domain (daerah asal), kodomain (daerah kawan), range (daerah hasil)','f(x) = ax + b → f(k) = ak + b; x variabel bebas, y = f(x) variabel terikat','Banyak pemetaan A→B = n(B)<sup>n(A)</sup>; korespondensi satu-satu = n!']},
+  {id:5,name:'Coordinate Kingdom',short:'Koordinat & Garis Lurus',icon:'🧭',color:'#ec4899',bg:['#831843','#2a0716'],
+   monster:{name:'Naga Kuadran',color:'#f472b6',horn:true,eyes:2},
+   summary:['Titik (x, y): x = absis, y = ordinat','Kuadran I (+,+), II (−,+), III (−,−), IV (+,−)','Gradien melalui dua titik: m = (y₂ − y₁)/(x₂ − x₁)','Pada y = mx + c, gradien = m dan c = titik potong sumbu-y']},
+  {id:6,name:'SPLDV Citadel',short:'SPLDV',icon:'⚖️',color:'#14b8a6',bg:['#134e4a','#04201e'],
+   monster:{name:'Hydra Kembar',color:'#2dd4bf',horn:false,eyes:2},
+   summary:['Penyelesaian SPLDV harus memenuhi KEDUA persamaan sekaligus','Metode: grafik, substitusi, eliminasi, dan gabungan','Berpotongan → 1 solusi; sejajar → tidak ada; berimpit → tak hingga','Selalu periksa jawaban dengan substitusi ke kedua persamaan']},
+  {id:7,name:'Statistics Arena',short:'Statistika',icon:'📊',color:'#ef4444',bg:['#7f1d1d','#2a0808'],
+   monster:{name:'Spectre Data',color:'#f87171',horn:true,eyes:2},
+   summary:['Mean = jumlah data : banyak data','Median = nilai tengah setelah data diurutkan','Modus = data yang paling sering muncul; jangkauan = terbesar − terkecil','Diagram lingkaran: sudut = persentase × 360°']}
+];
+const BOSS = {id:'boss',name:'Raja Kekacauan Angka',short:'Final Boss',icon:'💀',color:'#e11d48',bg:['#4c0519','#12020a'],monster:{name:'Raja Kekacauan Angka',color:'#e11d48',horn:true,eyes:2,boss:true}};
+
+const HEROES = [
+  {id:'astra',name:'Astra the Guardian',role:'Penjaga • Bertahan',color:'#3b82f6',proj:'🛡️',stats:{atk:55,def:95,spd:45},
+   desc:'Penjaga berzirah biru dengan perisai bintang. Tak mudah tumbang!',skill:'Perisai Cahaya',skillDesc:'Kerusakan saat menjawab salah berkurang 50%.'},
+  {id:'luna',name:'Luna the Mage',role:'Penyihir • Sihir',color:'#a855f7',proj:'✨',stats:{atk:80,def:45,spd:65},
+   desc:'Penyihir bulan yang mengubah angka menjadi mantra bintang.',skill:'Combo Bintang',skillDesc:'Setiap 3 jawaban benar beruntun, serangan sihir 2× lipat.'},
+  {id:'kael',name:'Kael the Archer',role:'Pemanah • Cepat',color:'#22c55e',proj:'🏹',stats:{atk:70,def:50,spd:95},
+   desc:'Pemanah hutan secepat kilat, ahli membidik jawaban tepat.',skill:'Panah Kilat',skillDesc:'Menjawab benar dengan cepat memberi +50% serangan & bonus skor.'},
+  {id:'raka',name:'Raka the Knight',role:'Ksatria • Pedang',color:'#ef4444',proj:'⚔️',stats:{atk:95,def:65,spd:50},
+   desc:'Ksatria pemberani berpedang emas yang menebas setiap soal.',skill:'Tebasan Ksatria',skillDesc:'Kekuatan serangan dasar +25%.'}
+];
+
+const DEVELOPERS = [
+  ['Tita Lasyah','20257279034'],['Nurul Maudhunah Almunawaroh','20257279012'],['Nadiyya Chaerunnisa','20257279033'],['Siti Mariah','20257279017'],['Iin Hindayati','20257279117']
+];
+
+/* =========================================================
+   STORAGE
+   ========================================================= */
+const KEY = 'mba2_';
+const Store = {
+  get(k, d){ try{ const v = localStorage.getItem(KEY+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(KEY+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+const DEFAULT_SETTINGS = {count:10,difficulty:'Campuran',timer:true,duration:30,feedback:'langsung',shuffle:true,hint:true,
+  units:[1,2,3,4,5,6,7],sfxOn:true,musicOn:true,sfxVol:.8,musicVol:.35,guide:true,teacherKeys:false};
+let settings = Object.assign({}, DEFAULT_SETTINGS, Store.get('settings', {}));
+let players = Store.get('players', {});        // name -> {xp, diamonds, wins, losses, games, best}
+let leaderboard = Store.get('leaderboard', []); // per game entries
+let history = Store.get('history', []);
+let progress = Store.get('progress', {cleared:{}, recent:[]});
+const saveAll = () => { Store.set('settings',settings); Store.set('players',players); Store.set('leaderboard',leaderboard); Store.set('history',history); Store.set('progress',progress); };
+
+/* =========================================================
+   AUDIO (Web Audio API — semua suara disintesis, tanpa file)
+   ========================================================= */
+const Audio = (() => {
+  let ctx = null, master, sfx, music, noiseBuf;
+  function init(){
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination);
+    sfx = ctx.createGain(); music = ctx.createGain(); sfx.connect(master); music.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2-1;
+    applyVolume();
+  }
+  function applyVolume(){
+    if (!ctx) return;
+    sfx.gain.value = settings.sfxOn ? settings.sfxVol : 0;
+    music.gain.value = settings.musicOn ? settings.musicVol * .55 : 0;
+  }
+  function tone(f, dur, type='sine', vol=.3, when=0, slide=0, dest){
+    if (!ctx || !settings.sfxOn && !dest) return;
+    const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t+dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+.01); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    o.connect(g); g.connect(dest || sfx); o.start(t); o.stop(t+dur+.05);
+  }
+  function noise(dur, vol=.25, freq=1200, when=0, type='bandpass', dest){
+    if (!ctx || !settings.sfxOn && !dest) return;
+    const t = ctx.currentTime + when, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+    s.connect(f); f.connect(g); g.connect(dest || sfx); s.start(t); s.stop(t+dur+.05);
+  }
+  const N = m => 440 * Math.pow(2, (m-69)/12);
+  const S = {
+    click(){ tone(660,.06,'square',.12); tone(990,.05,'square',.08,.03); },
+    select(){ tone(523,.1,'triangle',.25); tone(659,.1,'triangle',.25,.07); tone(784,.18,'triangle',.25,.14); },
+    correct(){ [72,76,79,84].forEach((m,i)=>tone(N(m),.18,'triangle',.3,i*.07)); tone(N(96),.3,'sine',.12,.28); },
+    wrong(){ tone(330,.18,'sawtooth',.18,0,220); tone(233,.35,'sawtooth',.18,.16,150); },
+    attack(){ noise(.25,.35,2500,0,'highpass'); tone(900,.18,'sawtooth',.12,0,200); },
+    hit(){ tone(140,.25,'sine',.55,0,50); noise(.12,.3,600,0,'lowpass'); },
+    magic(){ [84,88,91,96,100].forEach((m,i)=>tone(N(m),.25,'sine',.15,i*.04)); },
+    tick(){ tone(1200,.04,'square',.08); },
+    timeup(){ tone(440,.15,'square',.2); tone(330,.3,'square',.2,.16); },
+    diamond(){ [88,91,95,100].forEach((m,i)=>tone(N(m),.12,'sine',.18,i*.06)); },
+    levelup(){ [60,64,67,72,76,79,84].forEach((m,i)=>tone(N(m),.2,'triangle',.25,i*.08)); },
+    victory(){ const s=[[67,0],[72,.15],[76,.3],[79,.45],[76,.65],[79,.8],[84,1]]; s.forEach(([m,t])=>tone(N(m),.3,'square',.16,t)); s.forEach(([m,t])=>tone(N(m-12),.3,'triangle',.22,t)); tone(N(84),.9,'triangle',.25,1); },
+    defeat(){ [[67,0],[66,.3],[65,.6],[64,.9]].forEach(([m,t])=>tone(N(m),.4,'triangle',.25,t)); tone(N(52),1.1,'sawtooth',.12,1.2); },
+    start(){ noise(.6,.25,400,0,'lowpass'); [55,62,67,74].forEach((m,i)=>tone(N(m),.5,'sawtooth',.12,i*.1)); },
+    whoosh(){ noise(.35,.2,800,0,'bandpass'); },
+    pop(){ tone(800,.08,'sine',.2,0,1400); }
+  };
+  /* ---- background music: simple scheduler ---- */
+  const TRACKS = {
+    lobby:{bpm:92,chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],drums:false,lead:'triangle'},
+    battle:{bpm:128,chords:[[57,60,64],[53,57,60],[55,59,62],[52,55,59]],drums:true,lead:'square'},
+    boss:{bpm:140,chords:[[57,60,63],[56,60,63],[53,56,60],[55,58,62]],drums:true,lead:'sawtooth'},
+    result:{bpm:100,chords:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]],drums:false,lead:'triangle'}
+  };
+  let track = null, step = 0, next = 0, timer = null;
+  function play(name){
+    init(); if (!ctx) return;
+    if (track === name && timer) return;
+    track = name; step = 0; next = ctx.currentTime + .1;
+    if (!timer) timer = setInterval(tickMusic, 60);
+  }
+  function stop(){ track = null; clearInterval(timer); timer = null; }
+  function tickMusic(){
+    const T = TRACKS[track]; if (!T || !ctx || !settings.musicOn) return;
+    const spb = 60 / T.bpm / 2;
+    while (next < ctx.currentTime + .25){
+      const ch = T.chords[Math.floor(step/8) % T.chords.length], when = next - ctx.currentTime;
+      if (step % 4 === 0) tone(N(ch[0]-24), spb*3.6, 'triangle', .35, when, 0, music);
+      const arp = [0,1,2,1,0,2,1,2][step%8];
+      tone(N(ch[arp]+12), spb*.9, T.lead, T.lead==='triangle'?.14:.05, when, 0, music);
+      if (step % 16 === 0) ch.forEach(m=>tone(N(m), spb*7, 'sine', .05, when, 0, music));
+      if (T.drums){
+        if (step % 4 === 0) tone(110, .18, 'sine', .45, when, 40, music);
+        if (step % 2 === 1) noise(.05, .08, 7000, when, 'highpass', music);
+        if (step % 8 === 4) noise(.14, .18, 1500, when, 'bandpass', music);
+      }
+      next += spb; step++;
+    }
+  }
+  document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
+  return {init, applyVolume, play, stop, sfx:S, get ready(){ return !!ctx; }};
+})();
+const SFX = n => { try{ Audio.sfx[n] && Audio.sfx[n](); }catch(e){} };
+
+/* =========================================================
+   ART (SVG orisinal)
+   ========================================================= */
+const Art = {
+  face(cx=60, cy=48){
+    return `<circle cx="${cx}" cy="${cy}" r="22" fill="#ffd9b8"/>
+      <ellipse cx="${cx-8}" cy="${cy+2}" rx="3.2" ry="4" fill="#1e1b4b"/><ellipse cx="${cx+8}" cy="${cy+2}" rx="3.2" ry="4" fill="#1e1b4b"/>
+      <circle cx="${cx-7}" cy="${cy}" r="1.2" fill="#fff"/><circle cx="${cx+9}" cy="${cy}" r="1.2" fill="#fff"/>
+      <path d="M${cx-5} ${cy+10} q5 4 10 0" stroke="#9a3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="${cx-14}" cy="${cy+8}" r="3" fill="#fb7185" opacity=".45"/><circle cx="${cx+14}" cy="${cy+8}" r="3" fill="#fb7185" opacity=".45"/>`;
+  },
+  hero(id){
+    const f = Art.face();
+    const legs = c => `<rect x="47" y="118" width="10" height="20" rx="4" fill="${c}"/><rect x="63" y="118" width="10" height="20" rx="4" fill="${c}"/>`;
+    const H = {
+      astra:`<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">${legs('#1e3a8a')}
+        <path d="M38 80 q22-14 44 0 l4 42 h-52z" fill="#3b82f6"/><path d="M45 84 h30 l-3 30 h-24z" fill="#dbeafe" opacity=".85"/>
+        <circle cx="60" cy="98" r="6" fill="#facc15"/>
+        <path d="M34 34 q26-30 52 0 v8 h-52z" fill="#94a3b8"/>${f}<path d="M36 40 q24-28 48 0 l-4 -2 q-20-18 -40 0z" fill="#cbd5e1"/>
+        <rect x="56" y="16" width="8" height="12" rx="3" fill="#facc15"/>
+        <g transform="translate(6 70)"><path d="M0 8 q18-12 36 0 v22 q-18 22-36 0z" fill="#2563eb" stroke="#facc15" stroke-width="3"/>
+        <path d="M18 10 l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#facc15"/></g></svg>`,
+      luna:`<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">${legs('#4c1d95')}
+        <path d="M36 80 q24-14 48 0 l10 44 h-68z" fill="#7c3aed"/><path d="M56 82 h8 l3 42 h-14z" fill="#c4b5fd"/>
+        <path d="M37 50 q-6 30 4 40 h38 q10-10 4-40z" fill="#c084fc"/>${f}
+        <path d="M30 34 l30 -32 30 32 q-30 8 -60 0z" fill="#6d28d9"/><path d="M28 34 q32 10 64 0 l-2 6 q-30 8 -60 0z" fill="#a78bfa"/>
+        <path d="M66 14 a6 6 0 1 0 6 8 a5 5 0 1 1 -6 -8z" fill="#fde047"/>
+        <rect x="96" y="40" width="4" height="90" rx="2" fill="#a16207"/><circle cx="98" cy="38" r="9" fill="#67e8f9"/><circle cx="98" cy="38" r="14" fill="#67e8f9" opacity=".25"/></svg>`,
+      kael:`<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">${legs('#14532d')}
+        <path d="M38 80 q22-14 44 0 l4 42 h-52z" fill="#16a34a"/><rect x="38" y="104" width="44" height="6" fill="#854d0e"/>
+        <path d="M32 50 q28-46 56 0 v18 q-28 12 -56 0z" fill="#15803d"/>${f}<path d="M38 36 q22-14 44 0 q-10-10 -22-10 q-12 0 -22 10z" fill="#92400e"/>
+        <path d="M100 30 q-24 50 0 100" stroke="#a16207" stroke-width="5" fill="none"/><line x1="100" y1="30" x2="100" y2="130" stroke="#e5e7eb" stroke-width="1.5"/>
+        <line x1="74" y1="80" x2="112" y2="80" stroke="#78350f" stroke-width="3"/><path d="M112 80 l-7 -4 v8z" fill="#cbd5e1"/></svg>`,
+      raka:`<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">${legs('#7f1d1d')}
+        <path d="M38 80 q22-14 44 0 l4 42 h-52z" fill="#dc2626"/><path d="M44 82 h32 v14 h-32z" fill="#fca5a5" opacity=".5"/>
+        <path d="M38 80 l-8 6 v20 l10 -4z M82 80 l8 6 v20 l-10 -4z" fill="#facc15"/>
+        ${f}<path d="M36 42 q0-28 24-28 q24 0 24 28 h-6 q0-20 -18-20 q-18 0 -18 20z" fill="#9ca3af"/>
+        <path d="M60 14 q14-14 26-6 q-14 2 -22 12z" fill="#ef4444"/>
+        <g transform="rotate(-25 100 90)"><rect x="97" y="30" width="7" height="70" rx="2" fill="#e5e7eb"/><rect x="90" y="98" width="21" height="6" rx="2" fill="#facc15"/><rect x="98" y="104" width="5" height="14" fill="#78350f"/></g></svg>`
+    };
+    return H[id] || H.astra;
+  },
+  monster(m){
+    const c = m.color, boss = m.boss, eyes = 2; // selalu dua mata (permintaan tim: hindari mata satu)
+    let eyeSvg = '';
+    for (let i=0;i<eyes;i++){ const x = 60 + (i-(eyes-1)/2)*(eyes>2?18:22); eyeSvg += `<circle cx="${x}" cy="62" r="${eyes>2?7:9}" fill="#fff"/><circle cx="${x+1}" cy="64" r="${eyes>2?3.5:4.5}" fill="#111"/>`; }
+    return `<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">
+      ${boss?`<circle cx="60" cy="78" r="58" fill="${c}" opacity=".18"/>`:''}
+      <path d="M22 132 q-10-60 18-92 q20-22 40 0 q28 32 18 92 q-8-8 -16 0 q-8-8 -16 0 q-8-8 -14 0 q-8-8 -14 0 q-8-8 -16 0z" fill="${c}"/>
+      <path d="M34 120 q-4-40 14-64 q12-12 24 0 q18 24 14 64z" fill="#fff" opacity=".12"/>
+      ${m.horn?`<path d="M36 46 l-12 -26 l22 16z M84 46 l12 -26 l-22 16z" fill="#fde68a"/>`:''}
+      ${boss?`<path d="M36 34 l8 -20 l8 12 l8 -16 l8 16 l8 -12 l8 20z" fill="#facc15" stroke="#a16207" stroke-width="2"/>`:''}
+      ${eyeSvg}<path d="M44 86 q16 14 32 0" stroke="#1f1235" stroke-width="4" fill="#1f1235"/>
+      <path d="M50 88 l4 6 4 -6 M62 88 l4 6 4 -6" fill="#fff"/></svg>`;
+  },
+  panda(){
+    return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="84" rx="30" ry="24" fill="#fff"/><ellipse cx="50" cy="90" rx="18" ry="14" fill="#f1f5f9"/>
+      <ellipse cx="24" cy="84" rx="9" ry="14" fill="#1f2937"/><ellipse cx="76" cy="84" rx="9" ry="14" fill="#1f2937" transform="rotate(-25 76 84)"/>
+      <circle cx="24" cy="20" r="11" fill="#1f2937"/><circle cx="76" cy="20" r="11" fill="#1f2937"/>
+      <circle cx="50" cy="44" r="32" fill="#fff"/>
+      <ellipse cx="37" cy="44" rx="8" ry="10" fill="#1f2937" transform="rotate(-20 37 44)"/><ellipse cx="63" cy="44" rx="8" ry="10" fill="#1f2937" transform="rotate(20 63 44)"/>
+      <circle cx="38" cy="43" r="3" fill="#fff"/><circle cx="62" cy="43" r="3" fill="#fff"/>
+      <ellipse cx="50" cy="56" rx="5" ry="3.5" fill="#1f2937"/><path d="M44 62 q6 5 12 0" stroke="#1f2937" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="30" cy="58" r="4" fill="#fda4af" opacity=".7"/><circle cx="70" cy="58" r="4" fill="#fda4af" opacity=".7"/>
+      <path d="M26 14 q24 -16 48 0 l-4 6 q-20 -10 -40 0z" fill="#8b5cf6"/><circle cx="50" cy="6" r="4" fill="#facc15"/></svg>`;
+  },
+  crest(){
+    return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="cs" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      <path d="M100 8 l78 30 v54 c0 50 -36 84 -78 100 c-42 -16 -78 -50 -78 -100 v-54z" fill="url(#cs)" stroke="url(#cg)" stroke-width="8"/>
+      <g transform="rotate(45 100 100)"><rect x="94" y="30" width="12" height="120" rx="3" fill="#e5e7eb"/><rect x="80" y="122" width="40" height="8" rx="3" fill="url(#cg)"/></g>
+      <g transform="rotate(-45 100 100)"><rect x="94" y="30" width="12" height="120" rx="3" fill="#e5e7eb"/><rect x="80" y="122" width="40" height="8" rx="3" fill="url(#cg)"/></g>
+      <circle cx="100" cy="100" r="34" fill="#0b1024" stroke="url(#cg)" stroke-width="6"/>
+      <text x="100" y="116" text-anchor="middle" font-size="46" font-weight="900" fill="url(#cg)" font-family="Georgia,serif">∑</text></svg>`;
+  }
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// format matematika: a^b -> superscript
+const fmt = s => esc(s).replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>').replace(/\^([−-]?\d+)/g, '<sup>$1</sup>');
+const shuffle = a => { a = [...a]; for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const levelOf = xp => Math.floor(Math.sqrt(xp/50)) + 1;
+const xpFor = lv => 50 * (lv-1) * (lv-1);
+const fmtDate = t => new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+const heroById = id => HEROES.find(h => h.id === id) || HEROES[0];
+const worldById = id => id === 'boss' ? BOSS : id === 'mix' ? {id:'mix',name:'Arena Campuran',short:'Campuran',icon:'🌀',color:'#6366f1',bg:['#312e81','#0c0a2a'],monster:{name:'Chimera Angka',color:'#818cf8',horn:true,eyes:2}} : WORLDS.find(w => w.id === id);
+const MODE_NAME = {solo:'Individual Battle',duel:'Duel Battle',team:'Team Battle'};
+
+const UI = {
+  main: () => $('#main'),
+  click(){ Audio.init(); SFX('click'); },
+  render(html, center=false){ UI.root = false; document.querySelectorAll('.confetti').forEach(c=>c.remove()); window.scrollTo(0,0); $('#app').scrollTop = 0; const m = $('#main'); m.className = center ? 'center' : ''; const pd = $('#panda'); if (pd.parentElement !== document.body){ pd.classList.remove('in-stage'); document.body.appendChild(pd); }
+    m.innerHTML = `<div class="screen">${html}</div>`; m.scrollTop = 0;
+    const stg = m.querySelector('.stage'); if (stg){ pd.classList.add('in-stage'); stg.appendChild(pd); } },
+  toast(t, ms=2400){ const el = $('#toast'); el.innerHTML = t; el.style.display = 'block'; clearTimeout(UI._tt); UI._tt = setTimeout(()=>el.style.display='none', ms); },
+  modal(html){ const bg = document.createElement('div'); bg.className = 'modal-bg'; bg.innerHTML = `<div class="panel modal">${html}</div>`; document.body.appendChild(bg); bg.addEventListener('click', e => { if (e.target === bg) bg.remove(); }); return bg; },
+  confirm(title, text, okLabel, onOk, danger=true){
+    const m = UI.modal(`<h2>${title}</h2><p class="muted">${text}</p><div class="row" style="justify-content:flex-end;margin-top:1em"><button class="btn" data-x>Batal</button><button class="btn ${danger?'danger':'primary'}" data-ok>${okLabel}</button></div>`);
+    m.querySelector('[data-x]').onclick = () => { UI.click(); m.remove(); };
+    m.querySelector('[data-ok]').onclick = () => { UI.click(); m.remove(); onOk(); };
+  },
+  fullscreen(){ UI.click(); const d = document; if (!d.fullscreenElement){ (d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||(()=>{})).call(d.documentElement); } else { (d.exitFullscreen||d.webkitExitFullscreen).call(d); } },
+  soundIcon(){ $('#sndBtn').textContent = (!settings.sfxOn && !settings.musicOn) ? '🔇' : '🔊'; },
+  soundPanel(){
+    UI.click();
+    const m = UI.modal(`<h2>🔊 Suara & Musik</h2>${soundControls()}<div class="row" style="justify-content:flex-end;margin-top:1em"><button class="btn primary" data-x>Selesai</button></div>`);
+    bindSoundControls(m); m.querySelector('[data-x]').onclick = () => { UI.click(); m.remove(); };
+  },
+  confetti(n=80){
+    const colors = ['#ffd166','#8b5cf6','#34d399','#6ee7f9','#fb7185','#fff'];
+    for (let i=0;i<n;i++){ const c = document.createElement('i'); c.className='confetti'; c.style.left = Math.random()*100+'vw'; c.style.background = colors[i%colors.length];
+      c.style.animationDuration = (2+Math.random()*2.5)+'s'; c.style.animationDelay = Math.random()*.8+'s'; c.style.borderRadius = Math.random()>.5?'50%':'2px';
+      document.body.appendChild(c); setTimeout(()=>c.remove(), 5500); }
+  },
+  flash(color){ const f = document.createElement('div'); f.className='flash'; f.style.background = color; document.body.appendChild(f); setTimeout(()=>f.remove(), 500); }
+};
+function soundControls(){
+  return `<div class="grid" style="gap:.8em">
+    <div class="row between"><b>🎵 Efek suara (klik, benar, salah, serangan)</b><button class="switch ${settings.sfxOn?'on':''}" data-sw="sfxOn" aria-label="Efek suara"></button></div>
+    <div class="row"><span style="width:2em">🔉</span><input type="range" min="0" max="100" value="${Math.round(settings.sfxVol*100)}" data-vol="sfxVol" style="flex:1"><b data-vv="sfxVol" style="width:3em;text-align:right">${Math.round(settings.sfxVol*100)}%</b></div>
+    <div class="row between"><b>🎶 Musik latar</b><button class="switch ${settings.musicOn?'on':''}" data-sw="musicOn" aria-label="Musik"></button></div>
+    <div class="row"><span style="width:2em">🔉</span><input type="range" min="0" max="100" value="${Math.round(settings.musicVol*100)}" data-vol="musicVol" style="flex:1"><b data-vv="musicVol" style="width:3em;text-align:right">${Math.round(settings.musicVol*100)}%</b></div>
+    <button class="btn" data-test>▶ Tes suara</button></div>`;
+}
+function bindSoundControls(root){
+  root.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { const k = b.dataset.sw; settings[k] = !settings[k]; b.classList.toggle('on', settings[k]); Audio.applyVolume(); saveAll(); UI.soundIcon(); SFX('click'); });
+  root.querySelectorAll('[data-vol]').forEach(r => r.oninput = () => { const k = r.dataset.vol; settings[k] = r.value/100; root.querySelector(`[data-vv="${k}"]`).textContent = r.value+'%'; Audio.applyVolume(); saveAll(); });
+  root.querySelectorAll('[data-vol="sfxVol"]').forEach(r => r.onchange = () => SFX('pop'));
+  const t = root.querySelector('[data-test]'); if (t) t.onclick = () => { Audio.init(); SFX('correct'); setTimeout(()=>SFX('attack'),450); setTimeout(()=>SFX('hit'),650); };
+}
+
+/* =========================================================
+   PANDA GUIDE
+   ========================================================= */
+const Panda = {
+  lines:{
+    lobby:['Halo, Pahlawan! Aku <b>Pandu</b> si Panda. Tekan <b>MAIN SEKARANG</b> untuk memulai petualangan!','Tips: buka <b>Pelajari Materi</b> dulu untuk mengingat rumus sebelum bertarung.','Guru bisa mengatur jumlah soal, timer, dan unit di menu <b>⚙️ Pengaturan</b>.'],
+    modes:['Pilih mode: <b>Individual</b> untuk main sendiri, <b>Duel</b> untuk 2 pemain bergantian, atau <b>Team</b> untuk kelompok (maks. 4 anggota).'],
+    players:['Tulis nama panggilan atau nama kelompok. Nama dipakai di leaderboard, lho!'],
+    heroes:['Setiap hero punya <b>kemampuan khusus</b>. Pilih yang paling cocok dengan gayamu!','Astra kuat bertahan, Luna jago combo, Kael cepat, Raka serangannya besar.'],
+    arena:['Pilih dunia sesuai materi yang ingin dilatih. <b>Final Boss</b> berisi soal campuran yang lebih menantang!'],
+    battle:['Baca soal dengan teliti, lalu ketuk jawaban A–D. Jawaban benar = serangan!','Jangan terburu-buru. Hitung dulu di kertas buram kalau perlu.'],
+    result:['Hebat! Lihat pembahasan untuk belajar dari jawaban yang salah.'],
+    settings:['Atur permainan sesuai kebutuhan kelas. Jangan lupa tekan <b>Simpan</b>.'],
+    leaderboard:['Ini papan para juara! Data tersimpan di perangkat ini.'],
+    materials:['Ringkasan rumus tiap unit ada di sini. Guru juga bisa melihat bank soal lengkap.'],
+    developers:['Game ini disusun oleh mahasiswi Pascasarjana Pendidikan MIPA Universitas Indraprasta PGRI.']
+  },
+  correct:['Mantap! Seranganmu kena telak! 💥','Benar sekali! Terus pertahankan!','Wah, otak matematikamu tajam! ⚡','Tepat! Monster mulai goyah!','Keren! Kamu makin jago!'],
+  wrong:['Tidak apa-apa, baca pembahasannya ya. 💪','Hampir! Coba perhatikan langkahnya lagi.','Salah itu bagian dari belajar. Ayo bangkit!','Tetap semangat! Soal berikutnya pasti bisa!'],
+  init(){ $('#pandaBody').innerHTML = Art.panda(); },
+  say(html, react=false){
+    if (!settings.guide) return;
+    $('#pandaText').innerHTML = html; const p = $('#panda');
+    if (Panda.userClosed) { p.classList.add('unread'); } else { p.classList.remove('closed'); }
+    if (react){ const b = $('#pandaBody'); b.classList.remove('react'); void b.offsetWidth; b.classList.add('react'); }
+    clearTimeout(Panda._t); if (Panda.autoHide) Panda._t = setTimeout(()=>{ if(!Panda.userClosed) $('#panda').classList.add('closed'); }, Panda.autoHide);
+  },
+  screen(name){ const l = Panda.lines[name]; if (!l) return; Panda.autoHide = name==='battle' ? 6000 : 7000; Panda.say(l[Math.floor(Math.random()*l.length)]); },
+  react(ok){ const l = ok ? Panda.correct : Panda.wrong; Panda.autoHide = 3500; Panda.say(l[Math.floor(Math.random()*l.length)], true); },
+  close(){ SFX('click'); Panda.userClosed = true; $('#panda').classList.add('closed'); },
+  toggle(){ Audio.init(); SFX('pop'); const p = $('#panda'); p.classList.remove('unread');
+    if (p.classList.contains('closed')){ Panda.userClosed = false; p.classList.remove('closed'); if (!$('#pandaText').innerHTML) Panda.screen('lobby'); clearTimeout(Panda._t); }
+    else { Panda.close(); } },
+  visible(v){ $('#panda').style.display = (v && settings.guide) ? '' : 'none'; }
+};
+
+/* =========================================================
+   SETUP STATE (alur: mode -> pemain -> hero -> arena -> battle)
+   ========================================================= */
+let setup = null;
+const newSetup = mode => ({
+  mode,
+  players: mode==='solo' ? [{name:''}] : mode==='duel' ? [{name:''},{name:''}] : [],
+  teams: mode==='team' ? [{name:'Tim Elang',members:['','']},{name:'Tim Harimau',members:['','']}] : [],
+  heroes: [], heroStep: 0, world: null
+});
+const participants = () => setup.mode === 'team' ? setup.teams.map(t => t.name) : setup.players.map(p => p.name);
+function stepper(active){
+  const steps = ['Mode','Nama','Hero','Arena','Battle'];
+  return `<div class="stepper">${steps.map((s,i)=>`<span class="${i===active?'on':i<active?'done':''}">${i<active?'✓ ':''}${i+1}. ${s}</span>`).join('')}</div>`;
+}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+const Screens = {
+  opening(){
+    $('#topbar').classList.add('hide'); Panda.visible(false);
+    UI.render(`<div class="opening">
+      <div class="crest">${Art.crest()}</div>
+      <div class="big-title">MATH BATTLE<br>ARENA</div>
+      <div class="subtitle">THE LEGEND OF NUMBERS</div>
+      <p class="muted" style="max-width:640px">Petualangan matematika kelas VIII • 7 dunia • 350 soal • 4 hero</p>
+      <button class="btn gold big tap-start" id="startBtn">▶ KETUK UNTUK MULAI</button>
+      <p class="muted" style="font-size:.75em">🔊 Nyalakan suara perangkat untuk pengalaman terbaik</p></div>`, true);
+    $('#startBtn').onclick = () => { Audio.init(); SFX('start'); $('#topbar').classList.remove('hide'); Screens.lobby(); setTimeout(()=>Panda.say('Selamat datang di <b>Math Battle Arena</b>! Aku Pandu, pemandumu. Ketuk aku kapan saja untuk tips. 🐼', true), 500); };
+  },
+
+  lobby(){
+    Battle.stopTimer(); Audio.play('lobby'); $('#topbar').classList.remove('hide'); Panda.visible(true);
+    const names = Object.keys(players);
+    const totals = names.reduce((a,n)=>{ const p = players[n]; a.xp += p.xp; a.d += p.diamonds; a.w += p.wins; a.g += p.games; return a; }, {xp:0,d:0,w:0,g:0});
+    const top = [...leaderboard].sort((a,b)=>b.score-a.score).slice(0,3);
+    const cleared = Object.keys(progress.cleared).length;
+    UI.render(`<div class="lobby">
+      <div class="panel">
+        <div class="eyebrow">Lobby Utama</div>
+        <h1 class="title">The Legend of Numbers</h1>
+        <p class="muted" style="margin-top:0">Pilih hero, jelajahi 7 dunia matematika, kalahkan monster, dan tantang <b style="color:var(--red)">Raja Kekacauan Angka</b>!</p>
+        <div class="grid" style="gap:.6em;margin-top:1em">
+          <button class="menu-btn play" onclick="UI.click();Screens.modes()"><span class="ic">⚔️</span><span>MAIN SEKARANG<small>Individual • Duel • Team Battle</small></span></button>
+          <div class="grid g2" style="gap:.6em">
+            <button class="menu-btn" onclick="UI.click();Screens.materials()"><span class="ic">📚</span><span>Pelajari Materi<small>Ringkasan rumus & bank soal</small></span></button>
+            <button class="menu-btn" onclick="UI.click();Screens.leaderboard()"><span class="ic">🏆</span><span>Leaderboard<small>Juara & riwayat permainan</small></span></button>
+            <button class="menu-btn" onclick="UI.click();Screens.guide()"><span class="ic">🐼</span><span>Cara Bermain<small>Panduan dari Pandu</small></span></button>
+            <button class="menu-btn" onclick="UI.click();Screens.settings()"><span class="ic">⚙️</span><span>Pengaturan Guru<small>Soal, timer, unit, suara</small></span></button>
+            <button class="menu-btn" onclick="UI.click();Screens.developers()"><span class="ic">👥</span><span>Identitas Pengembang<small>Tim penyusun</small></span></button>
+            <button class="menu-btn" onclick="UI.fullscreen()"><span class="ic">⛶</span><span>Layar Penuh<small>Disarankan untuk PID</small></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="panel">
+          <div class="eyebrow">Progres Perangkat Ini</div>
+          <div class="stats" style="margin-top:.6em">
+            <div class="stat"><span>✨ Total EXP</span><b>${totals.xp}</b></div>
+            <div class="stat"><span>💎 Diamond</span><b>${totals.d}</b></div>
+            <div class="stat"><span>🏅 Menang</span><b>${totals.w}</b></div>
+            <div class="stat"><span>🎮 Permainan</span><b>${totals.g}</b></div>
+          </div>
+          <p class="muted" style="font-size:.85em;margin:.8em 0 .3em">Dunia ditaklukkan (Individual): <b style="color:var(--gold)">${cleared}/7</b> ${progress.cleared.boss?'• 💀 Final Boss dikalahkan!':''}</p>
+          <div class="row" style="gap:.35em">${WORLDS.map(w=>`<span class="chip" title="${w.name}" style="${progress.cleared[w.id]?'border-color:var(--gold)':''}">${w.icon} ${progress.cleared[w.id]?'★':'☆'}</span>`).join('')}</div>
+        </div>
+        <div class="panel">
+          <div class="row between"><div class="eyebrow">Top 3 Leaderboard</div><button class="btn" style="min-height:2.4em;padding:.3em .9em" onclick="UI.click();Screens.leaderboard()">Lihat semua</button></div>
+          ${top.length ? top.map((r,i)=>`<div class="rank-row ${i===0?'top1':''}"><span class="no">${['🥇','🥈','🥉'][i]}</span><span><b>${esc(r.name)}</b><br><small class="muted">${MODE_NAME[r.mode]} • ${esc(r.world)}</small></span><b style="color:var(--gold)">${r.score}</b></div>`).join('') : '<p class="muted">Belum ada data. Jadilah juara pertama!</p>'}
+        </div>
+      </div></div>`);
+    Panda.screen('lobby');
+  },
+
+  guide(){
+    UI.render(`<div class="panel" style="max-width:1000px;margin:auto">
+      <div class="eyebrow">Panduan</div><h1 class="title">🐼 Cara Bermain</h1>
+      <div class="grid g2">
+        ${[['1️⃣','Pilih Mode','Individual (1 pemain vs monster), Duel (2 pemain bergantian), atau Team (beberapa kelompok, maks. 4 anggota).'],
+           ['2️⃣','Isi Nama & Pilih Hero','Setiap pemain/kelompok memilih satu dari 4 hero. Tiap hero punya kemampuan khusus.'],
+           ['3️⃣','Pilih Dunia','Setiap dunia = satu unit materi. Arena Campuran mengacak semua unit. Final Boss = tantangan akhir!'],
+           ['4️⃣','Jawab & Serang','Ketuk jawaban A–D (atau tekan tombol 1–4 / A–D di keyboard). Benar = menyerang, salah = HP berkurang.'],
+           ['5️⃣','Pelajari Pembahasan','Setelah menjawab, baca pembahasan agar paham konsepnya. Tekan Lanjut (atau Enter).'],
+           ['6️⃣','Kumpulkan Reward','Dapatkan EXP untuk naik level dan Diamond. Masuk leaderboard dan jadilah legenda!']]
+          .map(([n,t,d])=>`<div class="card"><h3>${n} ${t}</h3><p class="muted" style="margin:0">${d}</p></div>`).join('')}
+      </div>
+      <h3 style="margin-top:1em;color:var(--gold)">Kemampuan Hero</h3>
+      <div class="grid g2">${HEROES.map(h=>`<div class="card row" style="flex-wrap:nowrap"><div style="width:64px;flex:0 0 auto">${Art.hero(h.id)}</div><div><b>${h.name}</b><br><small class="muted">${h.skill}: ${h.skillDesc}</small></div></div>`).join('')}</div>
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.lobby()">← Lobby</button><button class="btn gold" onclick="UI.click();Screens.modes()">Mulai Main ⚔️</button></div></div>`);
+    Panda.say('Kalau bingung, ketuk aku kapan saja ya! 🐼');
+  },
+
+  modes(){
+    const M = [
+      {id:'solo',ic:'🧙',t:'Individual Battle',d:'Satu siswa bermain sendiri melawan monster penjaga dunia.',tag:'1 pemain'},
+      {id:'duel',ic:'⚔️',t:'Duel Battle',d:'Dua siswa bergantian menjawab. Performa terbaik jadi pemenang!',tag:'2 pemain'},
+      {id:'team',ic:'🛡️',t:'Team Battle',d:'Beberapa kelompok (maks. 4 anggota) bergiliran melawan Guardian.',tag:'2–6 kelompok'}
+    ];
+    UI.render(`<div class="panel">${stepper(0)}<div class="eyebrow">Langkah 1</div><h1 class="title">Pilih Mode Permainan</h1>
+      <div class="grid g3">${M.map(m=>`<div class="card tap ${setup&&setup.mode===m.id?'sel':''}" style="padding:1.4em" onclick="Screens.pickMode('${m.id}')"><span class="check">DIPILIH</span>
+        <div style="font-size:3em">${m.ic}</div><h2 style="color:var(--gold)">${m.t}</h2><p class="muted">${m.d}</p><span class="chip">👤 ${m.tag}</span></div>`).join('')}</div>
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.lobby()">← Lobby</button></div></div>`);
+    Panda.screen('modes');
+  },
+  pickMode(m){ SFX('select'); setup = newSetup(m); Screens.players(); },
+
+  players(){
+    const s = setup; let body = '';
+    if (s.mode === 'solo') body = `<div class="field" style="max-width:520px"><label>Nama panggilan pemain</label><input class="input" id="pn0" maxlength="20" placeholder="contoh: Rafi" value="${esc(s.players[0].name)}"></div>`;
+    else if (s.mode === 'duel') body = `<div class="grid g2">${[0,1].map(i=>`<div class="card"><h3>Pemain ${i+1}</h3><div class="field"><label>Nama panggilan</label><input class="input" id="pn${i}" maxlength="20" placeholder="Nama pemain ${i+1}" value="${esc(s.players[i].name)}"></div></div>`).join('')}</div>`;
+    else body = `<div id="teamEd"></div><button class="btn" id="addTeam" onclick="Screens.addTeam()">＋ Tambah Kelompok</button>`;
+    UI.render(`<div class="panel">${stepper(1)}<div class="eyebrow">Langkah 2 • ${MODE_NAME[s.mode]}</div>
+      <h1 class="title">${s.mode==='team'?'Daftarkan Kelompok':'Isi Nama Pemain'}</h1>${body}
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.modes()">← Kembali</button><button class="btn gold big" onclick="Screens.playersNext()">Lanjut: Pilih Hero →</button></div></div>`);
+    if (s.mode === 'team') Screens.teamEditor();
+    const f = $('#pn0'); if (f && matchMedia('(pointer:fine)').matches) f.focus();
+    Panda.screen('players');
+  },
+  teamEditor(){
+    const s = setup;
+    $('#teamEd').innerHTML = `<div class="grid g2">${s.teams.map((t,i)=>`<div class="card">
+      <div class="row between"><h3 style="margin:0">Kelompok ${i+1}</h3><button class="btn danger" style="min-height:2.4em;padding:.3em .8em" onclick="Screens.removeTeam(${i})" ${s.teams.length<=2?'disabled':''}>Hapus</button></div>
+      <div class="field"><label>Nama kelompok</label><input class="input" maxlength="20" value="${esc(t.name)}" oninput="setup.teams[${i}].name=this.value"></div>
+      <label class="muted" style="font-size:.85em;font-weight:800">Anggota (maks. 4)</label>
+      <div class="grid g2" style="gap:.4em;margin-top:.3em">${t.members.map((m,j)=>`<div class="row" style="flex-wrap:nowrap;gap:.3em"><input class="input" maxlength="18" placeholder="Anggota ${j+1}" value="${esc(m)}" oninput="setup.teams[${i}].members[${j}]=this.value">${t.members.length>1?`<button class="ibtn" onclick="Screens.delMember(${i},${j})" aria-label="Hapus anggota">✕</button>`:''}</div>`).join('')}</div>
+      ${t.members.length<4?`<button class="btn" style="margin-top:.5em;min-height:2.4em" onclick="Screens.addMember(${i})">＋ Anggota</button>`:'<p class="muted" style="font-size:.8em;margin:.5em 0 0">Maksimal 4 anggota tercapai.</p>'}
+    </div>`).join('')}</div>`;
+    $('#addTeam').disabled = s.teams.length >= 6;
+  },
+  addTeam(){ SFX('click'); const n = ['Tim Elang','Tim Harimau','Tim Naga','Tim Rajawali','Tim Singa','Tim Paus']; setup.teams.push({name:n[setup.teams.length]||`Tim ${setup.teams.length+1}`,members:['','']}); Screens.teamEditor(); },
+  removeTeam(i){ SFX('click'); if (setup.teams.length > 2){ setup.teams.splice(i,1); Screens.teamEditor(); } },
+  addMember(i){ SFX('click'); if (setup.teams[i].members.length < 4){ setup.teams[i].members.push(''); Screens.teamEditor(); } },
+  delMember(i,j){ SFX('click'); if (setup.teams[i].members.length > 1){ setup.teams[i].members.splice(j,1); Screens.teamEditor(); } },
+  playersNext(){
+    const s = setup;
+    if (s.mode !== 'team'){
+      s.players.forEach((p,i)=>{ p.name = ($('#pn'+i).value||'').trim(); });
+      if (s.players.some(p=>!p.name)) { SFX('wrong'); return UI.toast('⚠️ Isi nama setiap pemain terlebih dahulu.'); }
+      if (s.mode==='duel' && s.players[0].name.toLowerCase()===s.players[1].name.toLowerCase()) { SFX('wrong'); return UI.toast('⚠️ Nama kedua pemain harus berbeda.'); }
+    } else {
+      s.teams.forEach(t=>{ t.name = t.name.trim(); t.members = t.members.map(m=>m.trim()); });
+      if (s.teams.some(t=>!t.name)) { SFX('wrong'); return UI.toast('⚠️ Setiap kelompok perlu nama.'); }
+      if (new Set(s.teams.map(t=>t.name.toLowerCase())).size !== s.teams.length) { SFX('wrong'); return UI.toast('⚠️ Nama kelompok tidak boleh sama.'); }
+      s.teams.forEach(t=>{ t.members = t.members.map((m,j)=>m || `Anggota ${j+1}`); });
+    }
+    SFX('select'); s.heroes = participants().map((_,i)=>s.heroes[i] || null); s.heroStep = 0; Screens.heroes();
+  },
+
+  heroes(){
+    const s = setup, list = participants(), who = list[s.heroStep], cur = s.heroes[s.heroStep];
+    UI.render(`<div class="panel">${stepper(2)}
+      <div class="row between"><div><div class="eyebrow">Langkah 3 • Hero Selection</div><h1 class="title" style="margin-bottom:.1em">Pilih Hero ${list.length>1?'untuk <span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">'+esc(who)+'</span>':''}</h1></div>
+      ${list.length>1?`<div class="row" style="gap:.3em">${list.map((n,i)=>`<span class="chip" style="${i===s.heroStep?'border-color:var(--gold);color:var(--gold)':''}">${s.heroes[i]?heroById(s.heroes[i]).proj:'❔'} ${esc(n)}</span>`).join('')}</div>`:''}</div>
+      <p class="muted" style="margin-top:.2em">Ketuk kartu hero untuk memilih. Hero yang dipilih akan tampil selama pertandingan.</p>
+      <div class="grid g4">${HEROES.map(h=>`<div class="card tap hero-card ${cur===h.id?'sel':''}" style="border-top:4px solid ${h.color}" onclick="Screens.pickHero('${h.id}')"><span class="check">✓ DIPILIH</span>
+        ${Art.hero(h.id)}<div class="role">${h.role}</div><h3>${h.name}</h3><p class="muted" style="font-size:.82em;margin:.2em 0">${h.desc}</p>
+        ${['atk','def','spd'].map(k=>`<div class="statline"><span>${{atk:'Serang',def:'Tahan',spd:'Cepat'}[k]}</span><i><b style="width:${h.stats[k]}%;background:${h.color}"></b></i></div>`).join('')}
+        <div class="skill"><b style="color:var(--gold)">✦ ${h.skill}</b><br>${h.skillDesc}</div></div>`).join('')}</div>
+      <div class="footer-nav"><button class="btn" onclick="Screens.heroBack()">← Kembali</button>
+        <button class="btn gold big" onclick="Screens.heroNext()" ${cur?'':'disabled'}>${s.heroStep < list.length-1 ? 'Lanjut: '+esc(list[s.heroStep+1])+' →' : 'Lanjut: Pilih Arena →'}</button></div></div>`);
+    Panda.screen('heroes');
+  },
+  pickHero(id){ SFX('select'); setup.heroes[setup.heroStep] = id; const h = heroById(id); Panda.autoHide = 5000; Panda.say(`<b>${h.name}</b> dipilih! ${h.skill}: ${h.skillDesc}`, true); Screens.heroes(); },
+  heroBack(){ UI.click(); if (setup.heroStep > 0){ setup.heroStep--; Screens.heroes(); } else Screens.players(); },
+  heroNext(){ if (!setup.heroes[setup.heroStep]) return; SFX('select'); if (setup.heroStep < participants().length-1){ setup.heroStep++; Screens.heroes(); } else Screens.arena(); },
+
+  arena(){
+    const s = setup, enabled = WORLDS.filter(w => settings.units.includes(w.id));
+    const card = (w, extra='') => `<div class="card tap ${s.world===w.id?'sel':''} ${extra}" onclick="Screens.pickWorld('${w.id}')"><span class="check">✓</span>
+      <div class="world"><div class="wic" style="background:linear-gradient(135deg,${w.color},${w.bg[1]})">${w.icon}</div><div><h3>${w.name}</h3><p>${w.short}${typeof w.id==='number'?' • Unit '+w.id:''}</p>
+      <p>👾 ${w.monster.name} ${typeof w.id==='number'?`<span class="stars">${progress.cleared[w.id]?'★':'☆'}</span>`:''}</p></div></div></div>`;
+    UI.render(`<div class="panel">${stepper(3)}<div class="eyebrow">Langkah 4 • Pilih Arena / Dunia</div><h1 class="title">Ke mana petualanganmu?</h1>
+      <p class="muted" style="margin-top:0">${settings.count} soal${s.mode!=='solo'?' per pemain/kelompok':''} • ${settings.difficulty} • ${settings.timer?settings.duration+' detik/soal':'tanpa batas waktu'} <button class="btn" style="min-height:2.2em;padding:.2em .8em;margin-left:.4em" onclick="UI.click();Screens.settings('arena')">⚙️ Ubah</button></p>
+      <div class="grid g3">${enabled.map(w=>card(w)).join('')}${enabled.length>1?card(worldById('mix')):''}${card(BOSS,'boss-card')}</div>
+      ${enabled.length<7?`<p class="muted" style="font-size:.8em">Sebagian unit dinonaktifkan oleh guru di Pengaturan.</p>`:''}
+      <div class="footer-nav"><button class="btn" onclick="UI.click();setup.heroStep=participants().length-1;Screens.heroes()">← Kembali</button>
+      <button class="btn gold big" onclick="Screens.startBattle()" ${s.world?'':'disabled'}>⚔️ MULAI PERTARUNGAN</button></div></div>`);
+    Panda.screen('arena');
+  },
+  pickWorld(id){ SFX('select'); setup.world = isNaN(id) ? id : Number(id); if (id==='boss') Panda.say('Hati-hati! <b>Raja Kekacauan Angka</b> punya HP besar dan soal lebih sulit. 💀', true); Screens.arena(); },
+  startBattle(){ if (!setup.world) return; SFX('start'); Battle.start(setup); },
+
+  /* ---------------- settings ---------------- */
+  settings(from){
+    const st = {...settings, units:[...settings.units]}; Screens._draft = st; Screens._from = from;
+    const seg = (key, vals, labels) => `<div class="seg" data-seg="${key}">${vals.map((v,i)=>`<button class="${String(st[key])===String(v)?'on':''}" data-v="${v}">${labels?labels[i]:v}</button>`).join('')}</div>`;
+    UI.render(`<div class="panel" style="max-width:1100px;margin:auto"><div class="eyebrow">Pengaturan Guru</div><h1 class="title">⚙️ Pengaturan Permainan</h1>
+      <div class="grid g2">
+        <div class="card"><h3>📝 Jumlah soal per permainan</h3><p class="muted" style="font-size:.8em;margin:0 0 .5em">Untuk Duel/Team: jumlah soal per pemain/kelompok.</p>${seg('count',[5,10,15,20,25,30])}</div>
+        <div class="card"><h3>🎯 Tingkat kesulitan</h3><p class="muted" style="font-size:.8em;margin:0 0 .5em">Bertahap = urut Easy → Medium → Hard.</p>${seg('difficulty',['Campuran','Easy','Medium','Hard','Bertahap'])}</div>
+        <div class="card"><div class="row between"><h3 style="margin:0">⏱️ Gunakan timer</h3><button class="switch ${st.timer?'on':''}" data-tg="timer"></button></div>
+          <p class="muted" style="font-size:.8em">Durasi menjawab per soal:</p>${seg('duration',[10,15,20,30,45,60,90],['10 dtk','15 dtk','20 dtk','30 dtk','45 dtk','60 dtk','90 dtk'])}</div>
+        <div class="card"><h3>💡 Pembahasan</h3>${seg('feedback',['langsung','akhir'],['Langsung setiap soal','Di akhir permainan'])}
+          <div class="row between" style="margin-top:.8em"><span><b>Bantuan 50:50</b><br><small class="muted">1× per permainan</small></span><button class="switch ${st.hint?'on':''}" data-tg="hint"></button></div>
+          <div class="row between" style="margin-top:.6em"><span><b>Acak urutan soal & opsi</b></span><button class="switch ${st.shuffle?'on':''}" data-tg="shuffle"></button></div>
+          <div class="row between" style="margin-top:.6em"><span><b>Panda pemandu</b></span><button class="switch ${st.guide?'on':''}" data-tg="guide"></button></div></div>
+        <div class="card" style="grid-column:1/-1"><div class="row between"><h3 style="margin:0">📚 Unit materi yang dimainkan</h3><span><button class="btn" style="min-height:2.3em;padding:.2em .8em" data-all>Pilih semua</button></span></div>
+          <div class="grid g3" style="gap:.5em;margin-top:.6em">${WORLDS.map(w=>`<button class="card tap ${st.units.includes(w.id)?'sel':''}" data-unit="${w.id}" style="text-align:left;padding:.7em"><span class="check">✓</span>${w.icon} <b>Unit ${w.id}</b><br><small class="muted">${esc(BANK[w.id-1].subtitle)}</small></button>`).join('')}</div></div>
+        <div class="card" style="grid-column:1/-1"><h3>🔊 Suara & Musik</h3><div id="sndBox">${soundControls()}</div></div>
+        <div class="card" style="grid-column:1/-1"><h3>🗂️ Data</h3><div class="row"><button class="btn" onclick="Screens.resetSettings()">↺ Kembalikan pengaturan default</button><button class="btn danger" onclick="Screens.resetAll()">🗑️ Hapus semua data pemain</button></div></div>
+      </div>
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.back()">Batal</button><button class="btn gold big" onclick="Screens.saveSettings()">💾 Simpan Pengaturan</button></div></div>`);
+    const root = $('#main');
+    root.querySelectorAll('[data-seg]').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { SFX('click'); const k = g.dataset.seg; st[k] = isNaN(b.dataset.v) ? b.dataset.v : Number(b.dataset.v); g.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b)); }));
+    root.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { SFX('click'); const k = b.dataset.tg; st[k] = !st[k]; b.classList.toggle('on', st[k]); });
+    root.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => { SFX('click'); const id = +b.dataset.unit; const i = st.units.indexOf(id);
+      if (i >= 0){ if (st.units.length === 1) return UI.toast('Minimal satu unit harus aktif.'); st.units.splice(i,1); } else st.units.push(id); b.classList.toggle('sel', st.units.includes(id)); });
+    root.querySelector('[data-all]').onclick = () => { SFX('click'); st.units = [1,2,3,4,5,6,7]; root.querySelectorAll('[data-unit]').forEach(b=>b.classList.add('sel')); };
+    bindSoundControls($('#sndBox'));
+    Panda.screen('settings');
+  },
+  back(){ if (Screens._from === 'arena' && setup) Screens.arena(); else Screens.lobby(); },
+  saveSettings(){
+    const st = Screens._draft;
+    ['count','difficulty','timer','duration','feedback','hint','shuffle','guide','units'].forEach(k => settings[k] = st[k]);
+    settings.units.sort(); saveAll(); SFX('select'); UI.toast('✅ Pengaturan tersimpan');
+    Panda.visible(true);
+    if (setup && setup.world && typeof setup.world === 'number' && !settings.units.includes(setup.world)) setup.world = null;
+    Screens.back();
+  },
+  resetSettings(){ UI.confirm('Kembalikan pengaturan default?', 'Jumlah soal, timer, unit, dan suara akan kembali ke pengaturan awal.', 'Kembalikan', () => { settings = {...DEFAULT_SETTINGS}; saveAll(); Audio.applyVolume(); UI.soundIcon(); UI.toast('Pengaturan default dipulihkan'); Screens.settings(Screens._from); }, false); },
+  resetAll(){ UI.confirm('Hapus semua data?', 'EXP, diamond, leaderboard, riwayat, dan progres dunia di perangkat ini akan dihapus permanen.', 'Ya, hapus semua', () => { players = {}; leaderboard = []; history = []; progress = {cleared:{},recent:[]}; saveAll(); UI.toast('🗑️ Semua data dihapus'); Screens.lobby(); }); },
+
+  /* ---------------- leaderboard ---------------- */
+  leaderboard(tab='all'){
+    const filt = tab==='all' ? leaderboard : leaderboard.filter(r=>r.mode===tab);
+    const rows = [...filt].sort((a,b)=>b.score-a.score || b.acc-a.acc).slice(0,30);
+    const pl = Object.entries(players).sort((a,b)=>b[1].xp-a[1].xp);
+    let body;
+    if (tab === 'players') body = pl.length ? `<div style="overflow:auto"><table class="tbl"><tr><th>#</th><th>Pemain/Kelompok</th><th>Level</th><th>EXP</th><th>💎</th><th>Menang</th><th>Kalah</th><th>Main</th></tr>${pl.map(([n,p],i)=>`<tr><td>${i+1}</td><td><b>${esc(n)}</b></td><td>Lv ${levelOf(p.xp)}</td><td>${p.xp}</td><td>${p.diamonds}</td><td>${p.wins}</td><td>${p.losses}</td><td>${p.games}</td></tr>`).join('')}</table></div>` : '<p class="muted">Belum ada pemain.</p>';
+    else if (tab === 'history') body = history.length ? `<div style="overflow:auto"><table class="tbl"><tr><th>Waktu</th><th>Mode</th><th>Arena</th><th>Peserta & hasil</th></tr>${history.slice(0,50).map(h=>`<tr><td>${fmtDate(h.date)}</td><td>${MODE_NAME[h.mode]}</td><td>${esc(h.world)}</td><td>${h.results.map(r=>`${r.win?'🏆':''}<b>${esc(r.name)}</b> ${r.score} poin (${r.correct}/${r.total})`).join(' • ')}</td></tr>`).join('')}</table></div>` : '<p class="muted">Belum ada riwayat permainan.</p>';
+    else body = rows.length ? rows.map((r,i)=>`<div class="rank-row ${i===0?'top1':''}"><span class="no">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>
+      <span><b>${esc(r.name)}</b> <span class="chip" style="font-size:.7em">${heroById(r.hero).proj} ${heroById(r.hero).name.split(' ')[0]}</span><br><small class="muted">${MODE_NAME[r.mode]} • ${esc(r.world)} • ${r.correct}/${r.total} benar (${r.acc}%) • ${fmtDate(r.date)}</small></span>
+      <b style="color:var(--gold);font-size:1.2em">${r.score}</b></div>`).join('') : '<p class="muted">Belum ada data untuk kategori ini.</p>';
+    UI.render(`<div class="panel" style="max-width:1100px;margin:auto"><div class="eyebrow">Hall of Fame</div><h1 class="title">🏆 Leaderboard Lokal</h1>
+      <div class="tabs">${[['all','Semua'],['solo','Individual'],['duel','Duel'],['team','Team'],['players','Profil Pemain'],['history','Riwayat']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="UI.click();Screens.leaderboard('${k}')">${l}</button>`).join('')}</div>
+      ${body}
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.lobby()">← Lobby</button><button class="btn danger" onclick="Screens.resetLeaderboard()" ${leaderboard.length||history.length?'':'disabled'}>🗑️ Reset Leaderboard</button></div></div>`);
+    Panda.screen('leaderboard');
+  },
+  resetLeaderboard(){
+    UI.click();
+    UI.confirm('Reset leaderboard?', 'Semua data leaderboard dan riwayat permainan di perangkat ini akan dihapus. Tindakan ini <b>tidak dapat dibatalkan</b>.', 'Ya, reset', () => { leaderboard = []; history = []; saveAll(); SFX('whoosh'); UI.toast('Leaderboard telah direset'); Screens.leaderboard(); });
+  },
+
+  /* ---------------- developers ---------------- */
+  developers(){
+    UI.render(`<div class="panel" style="max-width:980px;margin:auto;text-align:center">
+      <div class="eyebrow">Tentang Pengembang</div><h1 class="title">👥 Identitas Pengembang</h1>
+      <p style="font-size:1.05em">Disusun oleh <b>Mahasiswi Pascasarjana Program Studi Pendidikan MIPA</b><br><b style="color:var(--gold)">Universitas Indraprasta PGRI</b></p>
+      <div class="grid g2" style="text-align:left;margin-top:1em">${DEVELOPERS.map(([n,nim],i)=>`<div class="card dev-card"><div class="avatar">${n.split(' ').map(x=>x[0]).slice(0,2).join('')}</div><div><b>${i+1}. ${n}</b><br><span class="muted">NIM ${nim}</span></div></div>`).join('')}</div>
+      <div class="card" style="margin-top:1em;display:inline-block"><span class="muted">Dosen Pengampu</span><br><b style="color:var(--gold);font-size:1.1em">Dr. Dedy Yusuf Aditya, M.Pd.</b></div>
+      <p class="muted" style="font-size:.85em;margin-top:1.2em">Math Battle Arena – The Legend of Numbers • Media Pembelajaran Interaktif Digital (PID) Matematika Kelas VIII<br>350 soal • 7 unit • HTML, CSS & JavaScript • berjalan offline</p>
+      <div class="footer-nav" style="justify-content:center"><button class="btn" onclick="UI.click();Screens.lobby()">← Kembali ke Lobby</button></div></div>`);
+    Panda.screen('developers');
+  },
+
+  /* ---------------- materials & bank ---------------- */
+  materials(){
+    UI.render(`<div class="panel"><div class="eyebrow">Review Materi</div><h1 class="title">📚 Tujuh Dunia Matematika</h1>
+      <div class="grid g3">${WORLDS.map(w=>{ const u = BANK[w.id-1]; return `<div class="card tap" onclick="UI.click();Screens.unit(${w.id})"><div class="world"><div class="wic" style="background:linear-gradient(135deg,${w.color},${w.bg[1]})">${w.icon}</div><div><h3>Unit ${w.id} • ${w.name}</h3><p>${esc(u.subtitle)}</p><p>${u.questions.length} soal • 15 Easy • 20 Medium • 15 Hard</p></div></div></div>`; }).join('')}</div>
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.lobby()">← Lobby</button></div></div>`);
+    Panda.screen('materials');
+  },
+  unit(id, lv='Semua'){
+    const w = worldById(id), u = BANK[id-1], qs = u.questions.filter(q => lv==='Semua' || q.level===lv), showKey = settings.teacherKeys;
+    UI.render(`<div class="panel"><div class="eyebrow">Unit ${id} • ${w.name}</div><h1 class="title">${w.icon} ${esc(u.subtitle)}</h1>
+      <div class="card"><h3>📌 Ringkasan Konsep & Rumus</h3><ul class="material">${w.summary.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+      <div class="row between" style="margin:1em 0 .4em"><h3 style="margin:0">🗂️ Bank Soal (${qs.length})</h3>
+        <div class="row"><div class="tabs" style="margin:0">${['Semua','Easy','Medium','Hard'].map(l=>`<button class="${lv===l?'on':''}" onclick="UI.click();Screens.unit(${id},'${l}')">${l}</button>`).join('')}</div>
+        <button class="btn" onclick="Screens.toggleKeys(${id},'${lv}')">${showKey?'🙈 Sembunyikan kunci':'🔑 Tampilkan kunci (guru)'}</button></div></div>
+      ${qs.map(q=>`<div class="review-item" style="border-color:${w.color}"><div class="row between"><b>${q.number}. ${fmt(q.question)}</b><span class="pill lv-${q.level}">${q.level}</span></div>
+        <div class="grid g4" style="gap:.3em;margin:.4em 0">${q.options.map((o,i)=>`<span style="${showKey&&i===q.answer?'color:var(--green);font-weight:900':''}">${'ABCD'[i]}. ${fmt(o)}</span>`).join('')}</div>
+        ${showKey?`<small class="muted">✅ Kunci: <b style="color:var(--green)">${'ABCD'[q.answer]}</b> — ${fmt(q.explanation)}</small>`:''}</div>`).join('')}
+      <div class="footer-nav"><button class="btn" onclick="UI.click();Screens.materials()">← Semua Unit</button><button class="btn gold" onclick="UI.click();Screens.quickPlay(${id})">⚔️ Latihan unit ini</button></div></div>`);
+  },
+  toggleKeys(id, lv){
+    UI.click();
+    if (!settings.teacherKeys){ UI.confirm('Tampilkan kunci jawaban?', 'Fitur ini ditujukan untuk guru. Kunci & pembahasan akan terlihat di layar.', 'Tampilkan', () => { settings.teacherKeys = true; saveAll(); Screens.unit(id, lv); }, false); }
+    else { settings.teacherKeys = false; saveAll(); Screens.unit(id, lv); }
+  },
+  quickPlay(id){ setup = newSetup('solo'); setup.world = id; if (!settings.units.includes(id)) { settings.units.push(id); settings.units.sort(); saveAll(); } Screens.players(); }
+};
+
+/* =========================================================
+   BATTLE ENGINE
+   ========================================================= */
+const Battle = {
+  s: null, timerH: null,
+  stopTimer(){ clearInterval(Battle.timerH); Battle.timerH = null; },
+
+  pickQuestions(world, per, sides){
+    const units = world === 'mix' || world === 'boss' ? settings.units : [world];
+    let pool = [];
+    units.forEach(u => BANK[u-1].questions.forEach(q => pool.push({...q, unit:u})));
+    let diff = settings.difficulty;
+    if (world === 'boss' && diff === 'Campuran') diff = 'BossMix';
+    if (['Easy','Medium','Hard'].includes(diff)) pool = pool.filter(q => q.level === diff);
+    if (diff === 'BossMix') pool = pool.filter(q => q.level !== 'Easy');
+    const need = per * sides;
+    // utamakan soal yang belum dimainkan baru-baru ini
+    const recent = new Set(progress.recent || []);
+    let fresh = shuffle(pool.filter(q => !recent.has(q.id))), used = shuffle(pool.filter(q => recent.has(q.id)));
+    let list = [...fresh, ...used];
+    if (!settings.shuffle) list = [...pool].sort((a,b)=>a.unit-b.unit || a.number-b.number);
+    let warn = '';
+    if (list.length < need){ warn = `Soal tersedia ${list.length}, sebagian soal akan diulang.`; while (list.length < need) list = list.concat(shuffle(pool)); }
+    list = list.slice(0, need);
+    if (diff === 'Bertahap'){
+      const order = {Easy:0,Medium:1,Hard:2};
+      // bertahap per peserta agar adil
+      const per_ = []; for (let i=0;i<sides;i++) per_.push(list.filter((_,j)=>j%sides===i).sort((a,b)=>order[a.level]-order[b.level]));
+      list = []; for (let k=0;k<per;k++) for (let i=0;i<sides;i++) list.push(per_[i][k]);
+    }
+    // acak urutan opsi
+    list = list.map(q => {
+      const idx = settings.shuffle ? shuffle([0,1,2,3]) : [0,1,2,3];
+      return {...q, options: idx.map(i=>q.options[i]), answer: idx.indexOf(q.answer), origAnswer: q.answer};
+    });
+    progress.recent = [...list.map(q=>q.id), ...(progress.recent||[])].slice(0, 200);
+    return {list, warn};
+  },
+
+  start(cfg){
+    const mode = cfg.mode, world = worldById(cfg.world), per = settings.count;
+    const sidesN = mode === 'team' ? cfg.teams.length : mode === 'duel' ? 2 : 1;
+    const {list, warn} = Battle.pickQuestions(cfg.world, per, sidesN);
+    const sides = participants().map((name,i) => ({
+      name, hero: cfg.heroes[i], hp: 100, maxHp: 100, score: 0, correct: 0, wrong: 0, streak: 0, bestStreak: 0, ko: false,
+      members: mode === 'team' ? cfg.teams[i].members : null, memberIdx: 0, answered: 0
+    }));
+    const isBoss = cfg.world === 'boss';
+    // HP & damage: dirancang agar ~60% jawaban benar cukup untuk mengalahkan musuh
+    const enemyHp = mode === 'team' ? 100 * sidesN : (isBoss ? 150 : 100);
+    const s = Battle.s = {
+      mode, world, worldId: cfg.world, isBoss, per, questions: list, idx: 0, sides, turn: 0,
+      enemy: mode === 'duel' ? null : {name: world.monster.name, hp: enemyHp, maxHp: enemyHp, m: world.monster},
+      baseDmg: mode === 'duel' ? Math.ceil(100 / Math.max(2, Math.ceil(per*0.7))) : Math.ceil(enemyHp / Math.max(2, Math.ceil(per*sidesN*0.6))),
+      enemyDmg: Math.ceil(100 / Math.max(2, Math.ceil(per*0.5))),
+      log: [], hintUsed: sides.map(()=>false), over: false, answered: false, startAt: 0
+    };
+    if (mode === 'duel') s.enemyDmg = Math.ceil(s.baseDmg/2); // jawaban salah di duel: kehilangan setengah serangan
+    if (warn) UI.toast('ℹ️ ' + warn, 3500);
+    Audio.play(isBoss ? 'boss' : 'battle');
+    Panda.autoHide = 5000;
+    Panda.say(isBoss ? '💀 Ini dia <b>Final Boss</b>! Fokus dan kerja sama!' : `Selamat datang di <b>${world.name}</b>! ${mode==='solo'?'Kalahkan '+world.monster.name+'!':mode==='duel'?'Siapa yang lebih hebat?':'Kalahkan Guardian bersama-sama!'}`, true);
+    Battle.render();
+  },
+
+  activeSide(){ return Battle.s.questions.length ? Battle.s.turn : 0; },
+  currentName(){ const s = Battle.s, sd = s.sides[s.turn]; return s.mode === 'team' ? `${sd.name} – ${sd.members[sd.memberIdx % sd.members.length]}` : sd.name; },
+  hpClass(v,max){ const p = v/max; return p > .5 ? '' : p > .25 ? 'mid' : 'low'; },
+
+  fighterHTML(side, i, right=false){
+    const h = heroById(side.hero), s = Battle.s, act = i === s.turn && !s.over;
+    return `<div class="fighter ${right?'right':''} ${act?'active':''} ${side.ko?'ko':''}" id="f${i}">
+      <div class="hpbox">${act && s.mode==='duel' ? '<div class="turnbadge">🎯 GILIRAN MENJAWAB</div>' : ''}<div class="nm"><span>${h.proj} ${esc(side.name)}</span><em>${side.score}</em></div><div class="hp ${Battle.hpClass(side.hp,side.maxHp)}"><i style="width:${side.hp/side.maxHp*100}%"></i></div><div class="nm" style="font-weight:700;color:var(--muted);margin-top:.15em"><span>HP ${side.hp}/${side.maxHp}</span><span>${side.streak>1?'🔥'+side.streak:''}</span></div></div>
+      <div class="sprite" id="sp${i}">${Art.hero(side.hero)}</div></div>`;
+  },
+  enemyHTML(){
+    const e = Battle.s.enemy;
+    return `<div class="fighter right" id="fE"><div class="hpbox"><div class="nm"><span>👾 ${esc(e.name)}</span></div><div class="hp enemy"><i style="width:${e.hp/e.maxHp*100}%"></i></div><div class="nm" style="font-weight:700;color:var(--muted);margin-top:.15em"><span>HP ${e.hp}/${e.maxHp}</span></div></div>
+      <div class="sprite monster" id="spE" style="${Battle.s.isBoss?'height:clamp(110px,24vh,240px)':''}">${Art.monster(e.m)}</div></div>`;
+  },
+
+  render(){
+    const s = Battle.s; Battle.stopTimer();
+    if (!s) return Screens.lobby();
+    if (Battle.isOver()) return Battle.finish();
+    // lewati tim KO
+    let guard = 0; while (s.sides[s.turn].ko && guard++ < s.sides.length) Battle.advanceTurn(true);
+    if (Battle.isOver()) return Battle.finish();
+    s.answered = false; s.removed = [];
+    const q = s.questions[s.idx], side = s.sides[s.turn], w = s.world;
+    let stage;
+    if (s.mode === 'solo') stage = `${Battle.fighterHTML(s.sides[0],0)}<div class="vs">VS</div>${Battle.enemyHTML()}`;
+    else if (s.mode === 'duel') stage = `${Battle.fighterHTML(s.sides[0],0)}<div class="vs">VS</div>${Battle.fighterHTML(s.sides[1],1,true)}`;
+    else stage = `<div class="teamstrip">${s.sides.map((t,i)=>`<div class="tchip ${i===s.turn?'on':''}" style="${t.ko?'opacity:.45':''}">${heroById(t.hero).proj} ${esc(t.name)} <span style="color:var(--gold)">${t.score}</span><div class="hp ${Battle.hpClass(t.hp,100)}"><i style="width:${t.hp}%"></i></div></div>`).join('')}</div>
+      ${Battle.fighterHTML(side, s.turn)}<div class="vs">VS</div>${Battle.enemyHTML()}`;
+    const dots = s.questions.map((qq,i)=>{ const l = s.log[i]; return `<i class="${i===s.idx?'cur':l?(l.ok?'ok':'no'):''}"></i>`; }).join('');
+    const canHint = settings.hint && !s.hintUsed[s.turn];
+    UI.render(`<div class="battle">
+      <div class="bhead">
+        <span class="chip">${w.icon} ${esc(w.name)}</span>
+        <span class="chip">Soal ${s.idx+1}/${s.questions.length}</span>
+        <div class="dots">${dots}</div>
+        <button class="ibtn" onclick="Battle.pause()" title="Jeda">⏸<span class="lbl">Jeda</span></button>
+        <div class="timer" id="timer"><span>${settings.timer?settings.duration:'∞'}</span></div>
+      </div>
+      <div class="stage ${s.mode}" style="background:linear-gradient(180deg,${w.bg[0]},${w.bg[1]})"><div class="ground"></div>${stage}</div>
+      <div class="qpanel">
+        <div class="qbox">
+          <div class="qmeta"><span class="turn">${s.mode==='duel'&&s.turn===0?'⬅️ ':''}🎯 Giliran: ${esc(Battle.currentName())}${s.mode==='duel'&&s.turn===1?' ➡️':''}</span><span class="pill lv-${q.level}">${q.level}</span><span class="chip" style="font-size:.85em">Unit ${q.unit}</span>
+          ${canHint?`<button class="ibtn" style="height:2.2em;margin-left:auto" onclick="Battle.hint()">💡 50:50</button>`:''}</div>
+          <div class="qtext">${fmt(q.question)}</div>
+        </div>
+        <div class="answers">${q.options.map((o,i)=>`<button class="ans" data-i="${i}" onclick="Battle.answer(${i})"><span class="k">${'ABCD'[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div>
+        <div class="fbrow"><div id="fb"></div><button class="btn primary big hide" id="nextBtn" onclick="Battle.next()">Lanjut ➜</button></div>
+      </div></div>`);
+    s.startAt = Date.now();
+    if (settings.timer) Battle.runTimer();
+    if (s.idx === 0) Panda.screen('battle');
+  },
+
+  runTimer(){
+    const s = Battle.s, total = settings.duration; s.timeLeft = total;
+    const el = $('#timer'), upd = () => { if (!el) return; el.querySelector('span').textContent = s.timeLeft; el.style.setProperty('--p', s.timeLeft/total); el.classList.toggle('warn', s.timeLeft <= 5); };
+    upd();
+    Battle.timerH = setInterval(() => {
+      if (s.answered || s.paused) return;
+      s.timeLeft--; upd();
+      if (s.timeLeft <= 5 && s.timeLeft > 0) SFX('tick');
+      if (s.timeLeft <= 0){ Battle.stopTimer(); SFX('timeup'); Battle.answer(-1); }
+    }, 1000);
+  },
+
+  hint(){
+    const s = Battle.s; if (s.answered || s.hintUsed[s.turn]) return;
+    SFX('magic'); s.hintUsed[s.turn] = true;
+    const q = s.questions[s.idx], wrong = shuffle([0,1,2,3].filter(i=>i!==q.answer)).slice(0,2);
+    s.removed = wrong;
+    wrong.forEach(i => { const b = document.querySelector(`.ans[data-i="${i}"]`); if (b){ b.classList.add('removed'); b.disabled = true; } });
+    const hb = document.querySelector('.qmeta .ibtn'); if (hb) hb.remove();
+  },
+
+  answer(i){
+    const s = Battle.s; if (!s || s.answered || s.over) return;
+    if (i >= 0 && (s.removed||[]).includes(i)) return;
+    s.answered = true; Battle.stopTimer();
+    const q = s.questions[s.idx], side = s.sides[s.turn], hero = heroById(side.hero), ok = i === q.answer;
+    const elapsed = (Date.now() - s.startAt)/1000;
+    document.querySelectorAll('.ans').forEach((b,j) => { b.disabled = true; if (j === q.answer) b.classList.add('correct'); else if (j === i) b.classList.add('wrong'); else b.classList.add('dim'); });
+    side.answered++;
+    let dmg = 0, pts = 0, note = '';
+    if (ok){
+      side.correct++; side.streak++; side.bestStreak = Math.max(side.bestStreak, side.streak);
+      dmg = s.baseDmg; pts = 100;
+      const quick = settings.timer ? s.timeLeft >= settings.duration/2 : elapsed <= 10;
+      if (settings.timer) pts += Math.round(50 * s.timeLeft / settings.duration);
+      if (side.streak > 1) pts += Math.min(50, (side.streak-1)*10);
+      if (hero.id === 'raka'){ dmg = Math.ceil(dmg*1.25); note = '⚔️ Tebasan Ksatria +25%'; }
+      if (hero.id === 'kael' && quick){ dmg = Math.ceil(dmg*1.5); pts += 30; note = '🏹 Panah Kilat! +50%'; }
+      if (hero.id === 'luna' && side.streak % 3 === 0){ dmg *= 2; pts += 30; note = '✨ Combo Bintang 2×!'; }
+      side.score += pts;
+      SFX('correct'); setTimeout(()=>SFX(hero.id==='luna'?'magic':'attack'), 250); setTimeout(()=>SFX('hit'), 600);
+      // target
+      if (s.mode === 'duel'){ const t = s.sides[1-s.turn]; t.hp = clamp(t.hp - dmg, 0, t.maxHp); Battle.animAttack(s.turn, 1-s.turn, dmg, hero.proj); }
+      else { s.enemy.hp = clamp(s.enemy.hp - dmg, 0, s.enemy.maxHp); Battle.animAttack(s.turn, 'E', dmg, hero.proj);
+        if (s.enemy.hp === 0 && s.mode === 'team'){ side.score += 200; note += ' 🏆 Serangan pamungkas +200!'; } }
+    } else {
+      side.wrong++; side.streak = 0;
+      dmg = s.enemyDmg; if (hero.id === 'astra'){ dmg = Math.ceil(dmg/2); note = '🛡️ Perisai Cahaya menahan 50%'; }
+      side.hp = clamp(side.hp - dmg, 0, side.maxHp);
+      if (side.hp === 0 && s.mode === 'team') side.ko = true;
+      SFX('wrong'); UI.flash('#e11d4855');
+      setTimeout(()=>SFX('hit'), 450);
+      if (s.mode === 'duel') Battle.animSelfHit(s.turn, dmg);
+      else Battle.animAttack('E', s.turn, dmg, '💥', '#fb7185');
+    }
+    s.log[s.idx] = {q, chosen:i, ok, side:s.turn, who:Battle.currentName(), pts, dmg};
+    Panda.react(ok);
+    setTimeout(() => Battle.refreshBars(), 650);
+    const fb = $('#fb');
+    if (settings.feedback === 'langsung'){
+      fb.innerHTML = `<div class="explain ${ok?'ok':'no'}"><b>${ok?'✅ Benar! +'+pts+' poin':(i<0?'⏰ Waktu habis!':'❌ Kurang tepat.')+' Jawaban benar: '+'ABCD'[q.answer]+'. '+fmt(q.options[q.answer])}</b>${note?`<span style="color:var(--gold);font-weight:800">${note}</span><br>`:''}💡 ${fmt(q.explanation)}</div>`;
+    } else fb.innerHTML = `<div class="explain ${ok?'ok':'no'}"><b>${ok?'✅ Benar! +'+pts+' poin':(i<0?'⏰ Waktu habis!':'❌ Kurang tepat.')}</b>${note?`<span style="color:var(--gold);font-weight:800">${note}</span>`:''}<small class="muted"> Pembahasan ditampilkan di akhir permainan.</small></div>`;
+    const nb = $('#nextBtn'); nb.classList.remove('hide');
+    nb.textContent = Battle.isOver(true) ? 'Lihat Hasil 🏁' : 'Lanjut ➜';
+    setTimeout(()=>{ const mm = $('#main'); if (mm.scrollHeight > mm.clientHeight) mm.scrollTo({top:mm.scrollHeight,behavior:'smooth'}); }, 300);
+  },
+
+  refreshBars(){
+    const s = Battle.s; if (!s) return;
+    s.sides.forEach((sd,i) => { const f = $('#f'+i); if (!f) return; const hp = f.querySelector('.hp'); hp.className = 'hp ' + Battle.hpClass(sd.hp, sd.maxHp); hp.querySelector('i').style.width = sd.hp/sd.maxHp*100+'%';
+      const nm = f.querySelectorAll('.nm'); nm[0].querySelector('em').textContent = sd.score; nm[1].innerHTML = `<span>HP ${sd.hp}/${sd.maxHp}</span><span>${sd.streak>1?'🔥'+sd.streak:''}</span>`; if (sd.ko) f.classList.add('ko'); });
+    if (s.enemy){ const f = $('#fE'); if (f){ f.querySelector('.hp i').style.width = s.enemy.hp/s.enemy.maxHp*100+'%'; f.querySelectorAll('.nm')[1].innerHTML = `<span>HP ${s.enemy.hp}/${s.enemy.maxHp}</span>`; } }
+    document.querySelectorAll('.tchip').forEach((c,i) => { const t = s.sides[i]; c.querySelector('span').textContent = t.score; c.querySelector('.hp i').style.width = t.hp+'%'; });
+  },
+
+  animAttack(from, to, dmg, icon, color='#fde047'){
+    const a = $('#sp'+from), b = $('#sp'+to), stage = document.querySelector('.stage'); if (!a || !b || !stage) return;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), rs = stage.getBoundingClientRect();
+    const dir = rb.left > ra.left ? 'r' : 'l';
+    a.classList.remove('lunge-r','lunge-l'); void a.offsetWidth; a.classList.add('lunge-'+dir);
+    const p = document.createElement('div'); p.className = 'proj'; p.textContent = icon; stage.appendChild(p);
+    const x0 = ra.left - rs.left + ra.width/2, y0 = ra.top - rs.top + ra.height/2, x1 = rb.left - rs.left + rb.width/2, y1 = rb.top - rs.top + rb.height/2;
+    p.animate([{transform:`translate(${x0}px,${y0}px) scale(.6) rotate(0)`},{transform:`translate(${x1}px,${y1}px) scale(1.3) rotate(${dir==='r'?360:-360}deg)`}],{duration:450,delay:150,easing:'ease-in',fill:'forwards'});
+    setTimeout(() => { p.remove(); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); Battle.dmgText(stage, x1, rb.top - rs.top, '-'+dmg, color); }, 600);
+  },
+  animSelfHit(i, dmg){
+    const a = $('#sp'+i), stage = document.querySelector('.stage'); if (!a || !stage) return;
+    const ra = a.getBoundingClientRect(), rs = stage.getBoundingClientRect();
+    setTimeout(()=>{ a.classList.remove('hit'); void a.offsetWidth; a.classList.add('hit'); Battle.dmgText(stage, ra.left-rs.left+ra.width/2, ra.top-rs.top, '-'+dmg, '#fb7185'); }, 200);
+  },
+  dmgText(stage, x, y, t, color){ const d = document.createElement('div'); d.className = 'dmg'; d.textContent = t; d.style.left = (x-20)+'px'; d.style.top = y+'px'; d.style.color = color; stage.appendChild(d); setTimeout(()=>d.remove(), 1200); },
+
+  isOver(afterAnswer=false){
+    const s = Battle.s; if (!s) return true;
+    const nextIdx = afterAnswer ? s.idx + 1 : s.idx;
+    if (nextIdx >= s.questions.length) return true;
+    if (s.mode === 'solo') return s.sides[0].hp <= 0 || s.enemy.hp <= 0;
+    if (s.mode === 'duel') return s.sides.some(x => x.hp <= 0);
+    return s.enemy.hp <= 0 || s.sides.every(x => x.ko);
+  },
+  advanceTurn(skip=false){
+    const s = Battle.s;
+    if (!skip){ const sd = s.sides[s.turn]; if (sd.members) sd.memberIdx++; }
+    if (s.mode !== 'solo') s.turn = (s.turn + 1) % s.sides.length;
+  },
+  next(){
+    const s = Battle.s; if (!s || !s.answered) return;
+    SFX('click');
+    if (Battle.isOver(true)){ s.idx++; return Battle.finish(); }
+    s.idx++; Battle.advanceTurn(); Battle.render();
+  },
+  pause(){
+    const s = Battle.s; if (!s) return; SFX('click'); s.paused = true;
+    const m = UI.modal(`<div style="text-align:center"><div style="font-size:3em">⏸️</div><h2>Permainan Dijeda</h2><p class="muted">Timer dihentikan sementara.</p>
+      <div class="grid" style="gap:.5em"><button class="btn gold big" data-r>▶ Lanjutkan</button><button class="btn" data-s>🔊 Suara</button><button class="btn danger" data-q>🚪 Keluar pertandingan</button></div></div>`);
+    const resume = () => { m.remove(); s.paused = false; SFX('click'); };
+    m.onclick = e => { if (e.target === m) resume(); };
+    m.querySelector('[data-r]').onclick = resume;
+    m.querySelector('[data-s]').onclick = () => { m.remove(); UI.soundPanel(); s.paused = false; };
+    m.querySelector('[data-q]').onclick = () => { m.remove(); UI.confirm('Keluar dari pertandingan?', 'Progres pertandingan ini tidak akan disimpan.', 'Keluar', () => { Battle.stopTimer(); Battle.s = null; Screens.lobby(); }); s.paused = false; };
+  },
+
+  /* ---------- hasil ---------- */
+  finish(){
+    const s = Battle.s; if (!s || s.over) return; s.over = true; Battle.stopTimer();
+    const total = s.sides.map(sd => sd.answered);
+    let winners = [], banner = '', win = false;
+    if (s.mode === 'solo'){
+      const sd = s.sides[0]; win = s.enemy.hp <= 0 && sd.hp > 0;
+      banner = win ? 'VICTORY!' : sd.hp <= 0 ? 'DEFEAT' : 'MONSTER KABUR!';
+      if (win) winners = [0];
+    } else if (s.mode === 'duel'){
+      const [a,b] = s.sides;
+      if (a.hp <= 0 && b.hp > 0) winners = [1]; else if (b.hp <= 0 && a.hp > 0) winners = [0];
+      else if (a.score !== b.score) winners = [a.score > b.score ? 0 : 1];
+      else if (a.hp !== b.hp) winners = [a.hp > b.hp ? 0 : 1];
+      else winners = [0,1];
+      banner = winners.length === 2 ? 'SERI!' : `${esc(s.sides[winners[0]].name)} MENANG!`; win = true;
+    } else {
+      const max = Math.max(...s.sides.map(x=>x.score)); winners = s.sides.map((x,i)=>x.score===max?i:-1).filter(i=>i>=0);
+      banner = s.enemy.hp <= 0 ? 'GUARDIAN DIKALAHKAN!' : 'PERTANDINGAN SELESAI'; win = true;
+    }
+    // rewards
+    const rewards = s.sides.map((sd,i) => {
+      const isWin = winners.includes(i) && (s.mode !== 'solo' || win);
+      let xp = sd.correct * 10 + (isWin ? 50 : 10) + sd.bestStreak * 2;
+      let dia = sd.correct * 2 + (isWin ? 15 : 0);
+      if (s.isBoss && (s.mode === 'solo' ? win : s.enemy.hp <= 0)){ xp += 100; dia += 30; }
+      if (s.mode === 'team' && s.enemy.hp <= 0) dia += 10;
+      const key = sd.name;
+      const p = players[key] || (players[key] = {xp:0,diamonds:0,wins:0,losses:0,games:0,best:0});
+      const lvBefore = levelOf(p.xp);
+      p.xp += xp; p.diamonds += dia; p.games++; isWin ? p.wins++ : p.losses++; p.best = Math.max(p.best, sd.score);
+      return {xp, dia, isWin, lvUp: levelOf(p.xp) > lvBefore, lv: levelOf(p.xp), p};
+    });
+    if (s.mode === 'solo' && win) progress.cleared[s.worldId] = true;
+    if (s.isBoss && ((s.mode === 'solo' && win) || (s.mode !== 'solo' && s.enemy && s.enemy.hp <= 0))) progress.cleared.boss = true;
+    const date = Date.now();
+    s.sides.forEach((sd,i) => leaderboard.push({name:sd.name, hero:sd.hero, mode:s.mode, world:s.world.name, score:sd.score, correct:sd.correct, total:total[i], acc: total[i] ? Math.round(sd.correct/total[i]*100) : 0, win:rewards[i].isWin, date}));
+    leaderboard = leaderboard.sort((a,b)=>b.score-a.score).slice(0,200);
+    history.unshift({date, mode:s.mode, world:s.world.name, results:s.sides.map((sd,i)=>({name:sd.name, score:sd.score, correct:sd.correct, total:total[i], win:rewards[i].isWin}))});
+    history = history.slice(0,100);
+    saveAll();
+
+    const good = s.mode !== 'solo' || win;
+    Audio.play('result'); setTimeout(()=>SFX(good ? 'victory' : 'defeat'), 150);
+    if (good) setTimeout(()=>UI.confetti(), 300);
+    if (rewards.some(r=>r.lvUp)) setTimeout(()=>SFX('levelup'), 1900);
+    setTimeout(()=>SFX('diamond'), 1300);
+
+    const order = s.sides.map((sd,i)=>i).sort((a,b)=>s.sides[b].score - s.sides[a].score);
+    const resultRows = order.map((i,rank) => { const sd = s.sides[i], r = rewards[i]; return `<div class="rank-row ${winners.includes(i)&&good?'top1':''}"><span class="no">${winners.includes(i)&&good?'🏆':rank+1}</span>
+      <span class="row" style="flex-wrap:nowrap;gap:.6em"><span style="width:44px;flex:0 0 auto">${Art.hero(sd.hero)}</span><span><b>${esc(sd.name)}</b> <small class="muted">Lv ${r.lv}${r.lvUp?' <b style="color:var(--green)">▲ NAIK LEVEL!</b>':''}</small><br>
+      <small class="muted">✅ ${sd.correct} benar • ❌ ${sd.wrong} salah • 🎯 ${total[i]?Math.round(sd.correct/total[i]*100):0}% • 🔥 streak ${sd.bestStreak} • ❤️ HP ${sd.hp}</small></span></span>
+      <span style="text-align:right"><b style="color:var(--gold);font-size:1.3em">${sd.score}</b><br><small>+${r.xp} EXP • +${r.dia} 💎</small></span></div>`; }).join('');
+    const sd0 = s.sides[0], r0 = rewards[0];
+    const review = s.log.filter(Boolean).map((l,k) => `<div class="review-item ${l.ok?'':'no'}"><div class="row between"><b>${k+1}. ${fmt(l.q.question)}</b><span class="pill lv-${l.q.level}">${l.q.level}</span></div>
+      <small class="muted">${s.mode!=='solo'?esc(l.who)+' • ':''}Jawaban: ${l.chosen<0?'(waktu habis)':'ABCD'[l.chosen]+'. '+fmt(l.q.options[l.chosen])} ${l.ok?'✅':'❌ • Kunci: '+'ABCD'[l.q.answer]+'. '+fmt(l.q.options[l.q.answer])}</small><br><small>💡 ${fmt(l.q.explanation)}</small></div>`).join('');
+    UI.render(`<div class="panel result" style="max-width:1100px;margin:auto">
+      <div class="eyebrow">${MODE_NAME[s.mode]} • ${esc(s.world.name)}</div>
+      <div class="banner ${good?'win':'lose'}">${banner}</div>
+      ${s.mode==='solo'?`<p class="muted">${win?`${esc(s.world.monster.name)} berhasil dikalahkan! ${s.isBoss?'Kamu adalah <b style="color:var(--gold)">Legenda Angka</b>! 👑':''}`:sd0.hp<=0?'HP hero habis. Pelajari pembahasan lalu coba lagi!':'Soal habis sebelum monster kalah. Sedikit lagi!'}</p>
+        <div class="row" style="justify-content:center;margin:1em 0"><div class="reward"><span>✨ EXP</span><b id="rxp">+0</b></div><div class="reward"><span>💎 Diamond</span><b id="rdia">+0</b></div><div class="reward"><span>⭐ Level</span><b>${r0.lv}</b></div></div>
+        <div style="max-width:420px;margin:0 auto"><div class="xpbar"><i style="width:${Math.round((r0.p.xp - xpFor(r0.lv))/(xpFor(r0.lv+1)-xpFor(r0.lv))*100)}%"></i></div><small class="muted">${r0.p.xp - xpFor(r0.lv)}/${xpFor(r0.lv+1)-xpFor(r0.lv)} EXP menuju Level ${r0.lv+1}</small></div>`:''}
+      <div style="margin-top:1em">${resultRows}</div>
+      <div class="footer-nav" style="justify-content:center">
+        <button class="btn gold big" onclick="UI.click();Battle.again()">🔁 Main Lagi</button>
+        <button class="btn" onclick="UI.click();Screens.leaderboard()">🏆 Leaderboard</button>
+        <button class="btn" onclick="UI.click();Screens.arena()">🗺️ Arena Lain</button>
+        <button class="btn" onclick="UI.click();Screens.lobby()">🏠 Lobby</button>
+      </div>
+      <details style="margin-top:1em;text-align:left" ${settings.feedback==='akhir'?'open':''}><summary class="btn block" style="list-style:none">📖 Pembahasan semua soal (${s.log.filter(Boolean).length})</summary>${review}</details>
+    </div>`);
+    if (s.mode === 'solo') Battle.countUp(['#rxp', r0.xp], ['#rdia', r0.dia]);
+    Panda.autoHide = 8000;
+    Panda.say(good ? (s.mode==='solo' ? 'Luar biasa! 🎉 Kamu dapat EXP dan Diamond. Lanjut ke dunia berikutnya?' : 'Pertandingan seru! Selamat untuk sang juara! 🎉') : 'Jangan menyerah! Baca pembahasan, lalu tantang lagi monsternya. 💪', true);
+  },
+  countUp(...pairs){ pairs.forEach(([sel, val]) => { const el = $(sel); if (!el) return; let t0 = null; const step = ts => { if (!t0) t0 = ts; const p = Math.min(1, (ts-t0)/1200); el.textContent = '+' + Math.round(val*p); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); },
+  again(){ if (!setup) return Screens.lobby(); Battle.start(setup); }
+};
+
+/* keyboard: 1-4 / A-D menjawab, Enter lanjut, Esc jeda */
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const s = Battle.s; if (!s || s.over || !$('.battle')) return;
+  if (document.querySelector('.modal-bg')) return;
+  const k = e.key.toLowerCase(), map = {'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3};
+  if (k in map && !s.answered){ e.preventDefault(); Battle.answer(map[k]); }
+  else if ((k === 'enter' || k === ' ') && s.answered){ e.preventDefault(); Battle.next(); }
+  else if (k === 'escape') Battle.pause();
+});
+
+/* tombol Kembali HP/browser: tetap di dalam game */
+function initBackButton(){
+  const H = window.history; if (!H || !H.pushState) return;
+  let lastBack = 0, armed = false;
+  // Chrome melewati entri riwayat yang dibuat tanpa interaksi, jadi pasang saat sentuhan pertama
+  const arm = () => { if (armed) return; armed = true; H.pushState({mba:1}, ''); };
+  addEventListener('pointerdown', arm, true); addEventListener('keydown', arm, true);
+  addEventListener('popstate', () => {
+    const modals = document.querySelectorAll('.modal-bg'), modal = modals[modals.length-1], s = Battle.s;
+    if (modal){ const x = modal.querySelector('[data-r],[data-x]'); x ? x.click() : modal.remove(); }
+    else if (s && !s.over && $('.battle')) Battle.pause();
+    else if (UI.root){
+      if (Date.now() - lastBack < 2000){ H.back(); return; }
+      lastBack = Date.now(); UI.toast('Tekan <b>Kembali</b> sekali lagi untuk keluar');
+    } else {
+      const b = document.querySelector('#main .footer-nav .btn');
+      if (b) b.click(); else { UI.click(); Screens.lobby(); }
+    }
+    H.pushState({mba:1}, '');
+  });
+}
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+(function boot(){
+  const sky = $('#sky'); let st = '';
+  for (let i=0;i<70;i++) st += `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;${Math.random()>.8?'width:4px;height:4px':''}"></i>`;
+  sky.innerHTML = st;
+  Panda.init(); UI.soundIcon();
+  if (location.protocol.startsWith('http') && 'serviceWorker' in navigator && window.__SW__) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  ['lobby','opening'].forEach(n => { const f = Screens[n]; Screens[n] = function(...a){ const r = f.apply(this, a); UI.root = true; return r; }; });
+  Screens.opening();
+  initBackButton();
+})();
+</script>
+</body>
+</html>
